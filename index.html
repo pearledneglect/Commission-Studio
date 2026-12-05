@@ -1,21 +1,32 @@
 <!DOCTYPE html>
-<html class="void">
+<html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Commission Studio</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<meta name="theme-color" content="#FDFEFD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#091128" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Commission">
+<meta name="apple-mobile-web-app-title" content="Commission Lab">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Heebo:wght@400;500;600;800&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="BlackOak Solutions GmbH · Commission Lab">
+<meta name="theme-color" content="#FDFEFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:"Anton";src:url("fonts/Anton-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-var.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("fonts/Montserrat-var.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+/* Hebrew: only Hebrew letters, so Latin and figures stay in Anton/Montserrat. Interim faces (Open Sans Hebrew, Cardo)
+   until the website files (Heebo, Frank Ruhl Libre, Hebrew display face) are dropped in under the same family names. */
+@font-face{font-family:"BO Hebrew Sans";src:url("fonts/hebrew-sans-var.woff") format("woff");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+20AA,U+200E-200F}
+@font-face{font-family:"BO Hebrew Serif";src:url("fonts/hebrew-serif.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+20AA,U+200E-200F}
+</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: iPhone = Settings-style inset-grouped lists under a collapsing large title, with a results bar at the bottom.
@@ -225,7 +236,7 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
 .sheet textarea{width:100%;height:220px;border-radius:10px;border:.5px solid var(--sep);background:var(--field);color:var(--label);padding:10px;font:13px/1.45 ui-monospace,"SF Mono",Menlo,monospace;resize:vertical}
 .sheet .done{margin-top:10px;width:100%;height:46px;border-radius:12px;background:var(--tint);color:var(--on-tint);font-weight:600}
 
-/* Deal slider with − / + */
+/* Deal slider with − / + */
 .slide-step{display:flex;align-items:center;gap:10px}
 .slide-step input[type=range]{flex:1;min-width:0}
 .round-btn{width:32px;height:32px;border-radius:999px;background:var(--fill);display:grid;place-items:center;color:var(--label);flex:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -560,260 +571,221 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 @media (min-width:900px){.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.chips .chip{width:100%}}
 /* Large screens: content not endlessly wide */
 @media (min-width:1500px){.hero,.rest{max-width:1240px}}
-
-/* ===== Helix V9 Void (website identity) =====
-   Grounds: Cotton Ball page, Polar Snow cards, Void for the result card, top bar and bottom bar.
-   Type: Anton for headline and figures, Playfair Display for lead text, Montserrat for everything else;
-   Hebrew: Heebo (display weight) and Frank Ruhl Libre. Gold #C6A86B only as fine lines and small labels on Void. */
-:root.void{
-  --bg:#F1F7FD; --card:#FDFEFD; --side:#E4ECF6; --field:#FDFEFD; --raised:#FDFEFD;
-  --label:#091128; --label2:#626775; --label3:rgba(9,17,40,.32);
-  --sep:rgba(9,17,40,.13); --fill:#E4ECF6; --fill2:rgba(9,17,40,.16); --seg:#FDFEFD;
-  --tint:#091128; --tint-soft:rgba(9,17,40,.12); --on-tint:#F2F3F3; --switch:#091128;
-  --bar:#091128; --glass:#091128; --glass-edge:rgba(242,243,243,.08); --float-shadow:0 14px 36px rgba(9,17,40,.28);
-  --hero:#091128; --hero2:#091128; --hero-fg:#F2F3F3; --hero-fg2:rgba(242,243,243,.62); --hero-sep:rgba(242,243,243,.12); --hero-edge:rgba(242,243,243,.06); --hero-track:#121A30;
-  --c1:#F1F7FD; --c2:#A7B6D6; --c3:#7588B1; --c4:#53669A; --c5:#C9D3E8;
-  --pc1:#091128; --pc2:#34497A; --pc3:#5F739F; --pc4:#8593B2; --pc5:#AEB9CF;
-  --i-blue:#091128; --i-orange:#091128; --i-green:#091128; --i-indigo:#091128; --i-gray:#626775; --i-fg:#F1F7FD;
-  --tile:#091128; --tile-fg:#F2F3F3; --shadow:none;
-  --font:"Montserrat","Heebo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --num-font:"Montserrat","Heebo",-apple-system,sans-serif;
-  --display:"Anton","Heebo",Impact,sans-serif; --serif:"Playfair Display","Frank Ruhl Libre",Georgia,serif;
-  --gold:#C6A86B; --radius:4px; --radius2:4px;
+</style>
+<style>
+/* ===== Website-Design Helix V15 Black, gebaut wie die Void-Fassung, wie im Wohnungsankauf-Rechner ("wenig Dunkel") =====
+   Helle Kopfzeile und Eroeffnung, nur die Ergebnis-Karte ist Void; Eingaben auf Cotton Ball, Ergebnisse auf Polar Snow; Fusszeile Void.
+   Gold nur auf Void als feine Linie und kleine Beschriftung. Logo nur auf hellem Grund. Anton, Playfair Display, Montserrat. */
+:root{
+  --gold:#C6A86B;--display:"Anton","BO Hebrew Sans","Arial Narrow",Impact,sans-serif;--serif:"Playfair Display","BO Hebrew Serif",Georgia,serif;
+  --bg:#FDFEFD;--card:#FDFEFD;--side:#E7DBC5;--field:#FDFEFD;--raised:#FDFEFD;
+  --label:#0B0B0B;--label2:#666561;--label3:rgba(11,11,11,.32);--sep:rgba(11,11,11,.13);--fill:#DDD0B7;--fill2:rgba(11,11,11,.16);--seg:#FDFEFD;
+  --tint:#0B0B0B;--tint-soft:rgba(11,11,11,.08);--on-tint:#F5F5F3;--bar:#FDFEFD;--glass:#FDFEFD;--glass-edge:rgba(11,11,11,.12);--float-shadow:0 10px 30px rgba(11,11,11,.14);
+  --hero:#0B0B0B;--hero2:#0B0B0B;--hero-fg:#F5F5F3;--hero-fg2:rgba(245,245,243,.62);--hero-sep:rgba(245,245,243,.12);--hero-edge:transparent;--hero-track:rgba(245,245,243,.05);
+  --i-blue:#0B0B0B;--i-orange:#0B0B0B;--i-green:#0B0B0B;--i-indigo:#0B0B0B;--i-gray:#666561;--i-fg:#E7DBC5;
+  --shadow:none;--radius:4px;--font:"Montserrat","BO Hebrew Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--num-font:"Montserrat","BO Hebrew Sans",-apple-system,sans-serif;
+  --topbar:#FDFEFD;--top-fg:#0B0B0B;--top-quiet:#666561;--top-chip:#E7DBC5;--restlist:#F3F2EE;--sidelist:#FDFEFD;--chipbg:#DDD0B7;--uline:rgba(11,11,11,.3);
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root.void:not([data-theme=light]){
-  --bg:#0E162D; --card:#1C2339; --side:#121A30; --field:#121A30; --raised:#1C2339;
-  --label:#F2F3F3; --label2:rgba(242,243,243,.62); --label3:rgba(242,243,243,.3);
-  --sep:rgba(242,243,243,.12); --fill:#121A30; --fill2:rgba(242,243,243,.14); --seg:#1C2339;
-  --tint:#F1F7FD; --tint-soft:rgba(241,247,253,.14); --on-tint:#091128; --switch:#F1F7FD;
-  --pc1:#F1F7FD; --pc2:#A7B6D6; --pc3:#7588B1; --pc4:#8593B2; --pc5:#C9D3E8;
-  --i-blue:#F1F7FD; --i-orange:#F1F7FD; --i-green:#F1F7FD; --i-indigo:#F1F7FD; --i-fg:#091128; --tile:#091128;
-}}
-:root.void[data-theme=dark]{
-  --bg:#0E162D; --card:#1C2339; --side:#121A30; --field:#121A30; --raised:#1C2339;
-  --label:#F2F3F3; --label2:rgba(242,243,243,.62); --label3:rgba(242,243,243,.3);
-  --sep:rgba(242,243,243,.12); --fill:#121A30; --fill2:rgba(242,243,243,.14); --seg:#1C2339;
-  --tint:#F1F7FD; --tint-soft:rgba(241,247,253,.14); --on-tint:#091128; --switch:#F1F7FD;
-  --pc1:#F1F7FD; --pc2:#A7B6D6; --pc3:#7588B1; --pc4:#8593B2; --pc5:#C9D3E8;
-  --i-blue:#F1F7FD; --i-orange:#F1F7FD; --i-green:#F1F7FD; --i-indigo:#F1F7FD; --i-fg:#091128; --tile:#091128;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111110;--card:#211F1B;--side:#211F1B;--field:#151514;--raised:#211F1B;
+  --label:#F5F5F3;--label2:rgba(245,245,243,.62);--label3:rgba(245,245,243,.3);--sep:rgba(245,245,243,.12);--fill:#151514;--fill2:rgba(245,245,243,.14);--seg:#211F1B;
+  --tint:#E7DBC5;--tint-soft:rgba(231,219,197,.12);--on-tint:#0B0B0B;--bar:#0B0B0B;--glass:#0B0B0B;--glass-edge:rgba(245,245,243,.08);--float-shadow:0 14px 36px rgba(0,0,0,.5);
+  --i-blue:#E7DBC5;--i-orange:#E7DBC5;--i-green:#E7DBC5;--i-indigo:#E7DBC5;--i-gray:#E7DBC5;--i-fg:#0B0B0B;
+  --topbar:#0B0B0B;--top-fg:#F5F5F3;--top-quiet:#C6A86B;--top-chip:#151514;--restlist:#211F1B;--sidelist:#111110;--chipbg:#151514;--uline:rgba(245,245,243,.3);color-scheme:dark;}
+  :root:not([data-theme="light"]) .tb-logo{display:none}}
+:root[data-theme="dark"]{
+  --bg:#111110;--card:#211F1B;--side:#211F1B;--field:#151514;--raised:#211F1B;
+  --label:#F5F5F3;--label2:rgba(245,245,243,.62);--label3:rgba(245,245,243,.3);--sep:rgba(245,245,243,.12);--fill:#151514;--fill2:rgba(245,245,243,.14);--seg:#211F1B;
+  --tint:#E7DBC5;--tint-soft:rgba(231,219,197,.12);--on-tint:#0B0B0B;--bar:#0B0B0B;--glass:#0B0B0B;--glass-edge:rgba(245,245,243,.08);--float-shadow:0 14px 36px rgba(0,0,0,.5);
+  --i-blue:#E7DBC5;--i-orange:#E7DBC5;--i-green:#E7DBC5;--i-indigo:#E7DBC5;--i-gray:#E7DBC5;--i-fg:#0B0B0B;
+  --topbar:#0B0B0B;--top-fg:#F5F5F3;--top-quiet:#C6A86B;--top-chip:#151514;--restlist:#211F1B;--sidelist:#111110;--chipbg:#151514;--uline:rgba(245,245,243,.3);color-scheme:dark}
+:root[data-theme="dark"] .tb-logo{display:none}
+body{letter-spacing:0;padding-bottom:0!important}
+/* Kopfzeile */
+.toolbar,.toolbar.scrolled{background:var(--topbar);color:var(--top-fg);border-bottom:1px solid var(--sep);-webkit-backdrop-filter:none;backdrop-filter:none}
+body::before{background:var(--topbar)}
+.tb-logo{box-shadow:none}
+.tb-brand small{color:var(--top-quiet);font-weight:600;letter-spacing:.18em}
+.tb-brand b{color:var(--top-fg);font-weight:400;letter-spacing:0}
+.w1{font-weight:600}
+.pill-select select{background:var(--top-chip);color:var(--top-fg);box-shadow:none;border-radius:2px;font:600 12px var(--font);letter-spacing:.12em;text-transform:uppercase}
+.pill-select svg{color:var(--top-fg)}
+.tb-btn{background:var(--top-chip);color:var(--top-fg);box-shadow:none;border-radius:2px;font:600 11px var(--font);letter-spacing:.12em;text-transform:uppercase;height:30px;padding:0 13px}
+.tb-btn:hover{background:var(--fill)}
+.tb-btn.primary{background:var(--tint);color:var(--on-tint)}
+/* Eroeffnung: hell, Anton-Titel, Playfair-Leittext */
+.hero{background:var(--bg);padding-top:30px;padding-bottom:34px}
+.hero h1{font:400 52px/1 var(--display);letter-spacing:.005em;text-transform:uppercase;color:var(--label)}
+.hero .sub{font:400 18px/1.45 var(--serif);color:var(--label2);max-width:34em;margin:16px 0 26px}
+.seg2{border-radius:3px;background:var(--chipbg);margin-bottom:18px}
+.seg2 button{border-radius:2px;font:600 12px var(--font);letter-spacing:.12em;text-transform:uppercase;min-height:38px}
+.seg2 button[aria-checked=true]{background:var(--tint);color:var(--on-tint);box-shadow:none}
+/* Ergebnis-Karte: das eine dunkle Element */
+.hcard{background:#0B0B0B;border-radius:0;box-shadow:none;border-top:1px solid var(--gold);padding:20px 20px 22px}
+.brand{font:400 14px/1 var(--font);letter-spacing:0;color:#F5F5F3}
+.mode-badge{background:transparent;border:1px solid rgba(245,245,243,.24);border-radius:2px;color:#F5F5F3;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.proj{background:rgba(245,245,243,.05);border-radius:2px}
+.hcard .k{color:var(--gold);font:600 12px var(--font);letter-spacing:.16em;text-transform:uppercase;margin-top:22px}
+.hcard .big{font:400 clamp(46px,14vw,64px)/1 var(--display);letter-spacing:.01em;margin-top:10px}
+.hcard .big .cents{font:500 .32em var(--font);letter-spacing:0;color:rgba(245,245,243,.5);opacity:1;margin-inline-start:4px}
+.hstats{background:transparent;border-radius:0;border-top:1px solid rgba(245,245,243,.12);border-bottom:1px solid rgba(245,245,243,.12);padding:0;margin-top:20px}
+.hstats b{font:600 17px var(--font)}
+.xbtn{background:transparent;color:var(--label);box-shadow:inset 0 0 0 1px var(--uline);border-radius:2px;font:600 12px var(--font);letter-spacing:.14em;text-transform:uppercase}
+.xbtn:hover{background:var(--tint);color:var(--on-tint)}
+/* Abschnitte: Eingaben getoent, Ergebnisse weiss; roemisch gezaehlt */
+.layout{counter-reset:sec}
+.side{background:var(--side);padding-top:34px;padding-bottom:30px}
+.rest{background:var(--bg);padding-top:34px;padding-bottom:40px}
+.group-h{font:600 12px var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--label2);padding-bottom:10px}
+.group-h>span:first-child::before{counter-increment:sec;content:counter(sec,upper-roman) "\00a0\00a0\00a0";color:var(--label)}
+.group-h .tools{font:600 11px var(--font);letter-spacing:.06em;text-transform:none;color:var(--label)}
+.list{border-radius:4px;box-shadow:0 0 0 1px rgba(11,11,11,.08)}
+.side .list{background:var(--sidelist)}
+.rest .list,.chartbox{background:var(--restlist);box-shadow:none;border-radius:4px}
+.ico{border-radius:2px}
+.lblw .t{font-weight:500}
+.foot{font-size:13px;line-height:1.55}
+.field input{font-weight:600;color:var(--label)}
+.field input:focus{color:var(--label)}
+.round-btn,.stepper,.stepper button:first-child,.stepper button:last-child{border-radius:2px}
+.chips{background:transparent;gap:6px;padding:0;border-radius:0}
+.chip{background:var(--chipbg);border-radius:2px;font-size:12px;font-weight:600;letter-spacing:.08em}
+.chip[aria-pressed=true]{background:var(--tint);color:var(--on-tint);box-shadow:none}
+.trow .tv b{font:400 22px/1.1 var(--display);letter-spacing:.01em}
+.trow[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--tint)}
+.srow.total .val{font:400 26px/1 var(--display);letter-spacing:.01em}
+.mark{font:400 15px var(--display)}
+.stamp{display:none}
+.reset-link{font:600 11px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+/* Schwebende Leiste am iPhone: hell (im Dunkelmodus Void) */
+.bbar{background:var(--glass);border:1px solid var(--glass-edge);border-radius:4px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bbar>div span,.bbar>.grow span{color:var(--top-quiet);font:600 10.5px var(--font);letter-spacing:.14em;text-transform:uppercase}
+.bbar>div span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bbar>div b{color:var(--label);font-weight:600;flex:none;overflow:visible}
+@media (max-width:359px){.bbar>div span,.bbar>.grow span{font-size:9.5px;letter-spacing:.1em}.bbar>div b{font-size:14px}.bbar>.grow b{font-size:20px}}
+.bbar>.grow b{font:400 22px/1 var(--display);letter-spacing:.01em}
+.bbar .cta{background:var(--tint);color:var(--on-tint);border-radius:2px}
+.toast{background:#0B0B0B;color:#F5F5F3;border-radius:2px}
+/* Fusszeile: Void, Gold als kleine Zeile und 1px-Linie, nur Schriftzug */
+.vfoot{background:#0B0B0B;color:#F5F5F3;padding:40px max(16px,env(safe-area-inset-right,0px)) calc(128px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.vfoot b{display:block;font:400 18px/1.2 var(--font)}
+.vfoot small{display:block;margin-top:6px;font:600 11px/1 var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.vfoot .fa{margin-top:22px;font:400 14px/1.6 var(--font);color:rgba(245,245,243,.72)}
+.vfoot .fc{margin-top:26px;padding-top:14px;border-top:1px solid var(--gold);font:500 11px/1.4 var(--font);letter-spacing:.12em;text-transform:uppercase;color:rgba(245,245,243,.6);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+@media (max-width:899px){
+  .deal-row .field input{background:transparent!important;border-radius:0!important;border-bottom:1px solid var(--uline);font:400 38px/1 var(--display)!important;letter-spacing:.01em;height:64px!important;box-shadow:none!important}
+  .deal-row .field input:focus{border-bottom:2px solid var(--label)}
 }
-:root.void body{font-family:var(--font);letter-spacing:0}
-/* top bar: Void, like the website */
-:root.void .toolbar,:root.void .toolbar.scrolled{background:#091128;color:#F2F3F3;border-bottom:1px solid #091128;-webkit-backdrop-filter:none;backdrop-filter:none}
-:root.void body::before{background:#091128}
-:root.void .tb-logo{box-shadow:0 0 0 2px #FDFEFD;overflow:visible}
-:root.void .brand img{box-shadow:0 0 0 1.5px #FDFEFD}
-:root.void .vfoot img{box-shadow:0 0 0 2px #FDFEFD!important}
-:root.void .tb-brand small{color:var(--gold);font-weight:600;letter-spacing:.18em}
-:root.void .tb-brand b{color:#F2F3F3;font-weight:400}
-:root.void .tb-brand b .w1,:root.void .brand .w1{font-weight:600}
-:root.void .pill-select select{background:#121A30;color:#F2F3F3;box-shadow:none;border-radius:2px}
-:root.void .pill-select svg{color:#F2F3F3}
-:root.void .tb-btn{background:#121A30;color:#F2F3F3;box-shadow:none;border-radius:2px;font-family:var(--font);font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-:root.void .tb-btn:hover{background:#1C2339}
-:root.void .tb-btn.primary{background:#F1F7FD;color:#091128}
-/* headline Anton, lead text Playfair Display */
-:root.void .hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:1;font-size:44px}
-:root.void .hero .sub{font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--label);margin-top:12px}
-:root.void[dir=rtl] .hero h1{font-family:"Heebo",sans-serif;font-weight:800;letter-spacing:0}
-:root.void[dir=rtl] .hero .sub{font-family:"Frank Ruhl Libre",Georgia,serif}
-/* section labels: Montserrat semibold, capitals, wide spacing */
-:root.void .group-h{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--label2)}
-:root.void .group-h .tools,:root.void .group-h button{letter-spacing:.06em;font-weight:600;color:var(--label)}
-:root.void .foot{color:var(--label2)}
-/* lists and cards: Polar Snow on Cotton Ball, fine edge, square corners */
-:root.void .list,:root.void #pList .cell{border-radius:4px;box-shadow:0 0 0 1px rgba(9,17,40,.07)}
-:root.void .ico{border-radius:2px}
-:root.void .chip,:root.void .seg2 button,:root.void .stepper,:root.void .xbtn{border-radius:2px}
-:root.void .seg2,:root.void .chips{border-radius:3px}
-:root.void .chip[aria-pressed=true],:root.void .seg2 button[aria-checked=true]{background:#091128;color:#F2F3F3;box-shadow:none}
-:root.void .p-tiles>div{border-radius:2px}
-:root.void .p-tiles .tot{background:#091128;color:#F2F3F3}
-:root.void .p-tiles .tot b{font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:24px}
-:root.void .srow.total .val{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.01em}
-:root.void .add-row{border-radius:4px;border-color:rgba(9,17,40,.22)}
-/* result card: Void section, Anton figure, gold only as fine lines and small labels */
-:root.void .hcard{background:#091128;border-radius:4px;box-shadow:0 0 0 1px var(--hero-edge),0 18px 40px rgba(9,17,40,.22)}
-:root.void .brand{font-family:"Montserrat",var(--font);font-weight:400}
-:root.void .mode-badge{background:transparent;border:1px solid rgba(242,243,243,.24);border-radius:2px;color:#F2F3F3;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
-:root.void .proj{background:#121A30;border-radius:2px}
-:root.void .hcard .k{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-:root.void .hcard .big{font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:clamp(46px,14vw,64px);line-height:1;margin-top:10px}
-:root.void .hcard .big .cents{font-family:var(--display);color:rgba(242,243,243,.5)}
-:root.void .hstats{background:#121A30;border-radius:2px;border-top:1px solid var(--gold)}
-:root.void .hstats b{font-family:"Montserrat",var(--font);font-weight:600}
-:root.void .split{background:#121A30;border-radius:2px}
-:root.void .split-cap b{font-family:"Montserrat",var(--font);font-weight:600}
-:root.void .stbl .h{color:var(--gold);letter-spacing:.16em}
-:root.void .stbl b{font-family:"Montserrat",var(--font)}
-:root.void .stbl .pc small{border-radius:2px;background:rgba(242,243,243,.08)}
-:root.void .stbl .pc.mine small{background:rgba(242,243,243,.16)}
-:root.void .ring-c b{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:.01em}
-:root.void .ring-c b.sm{font-size:14px}
-:root.void .ring-c span{font-size:8.5px}
-:root.void[dir=rtl] .hcard .k,:root.void[dir=rtl] .bbar>div span,:root.void[dir=rtl] .stbl .h,:root.void[dir=rtl] .group-h,:root.void[dir=rtl] .tb-btn,:root.void[dir=rtl] .mode-badge{letter-spacing:0}
-/* bottom bar on the phone: Void, gold small labels */
-:root.void .bbar{background:#091128;border-color:transparent;border-radius:4px}
-:root.void .bbar>div span{color:var(--gold);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-:root.void .bbar>.grow span{color:var(--gold);font-size:10.5px}
-:root.void .bbar b,:root.void .bbar>div:nth-child(2) b{color:#F2F3F3}
-:root.void .bbar>.grow b{font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:22px}
-:root.void .bbar .cta{background:#F1F7FD;color:#091128;border-radius:2px}
-:root.void .toast{background:#091128;border-radius:2px}
-@media (min-width:900px){
-  :root.void .hero h1{font-size:56px}
-  :root.void .hero .sub{font-size:19px}
-  :root.void .hcard .big{font-size:88px}
-  :root.void .hstats{background:transparent;border-top:0}
-  :root.void .hstats>div,:root.void .hstats>div:first-child{background:#121A30;border-radius:0;border-top:1px solid var(--gold)}
-  :root.void .group-h{font-size:11px}
-  :root.void .side{background:#E4ECF6}
-}
-@media (min-width:900px) and (prefers-color-scheme:dark){:root.void:not([data-theme=light]) .side{background:#121A30}}
-:root.void[data-theme=dark] .side{background:#121A30}
-@media (max-width:359px){:root.void .hero h1{font-size:36px}}
-/* ===== v2: sections alternate like the website (Void opening, tinted inputs, white results, Void footer) ===== */
-:root.void .layout{counter-reset:sec}
-:root.void .hero{background:#091128;color:#F2F3F3;padding-top:30px;padding-bottom:34px}
-:root.void .hero h1{color:#F2F3F3;font-size:52px}
-:root.void .hero .sub{color:rgba(242,243,243,.74);font-size:18px;line-height:1.45;max-width:34em;margin:16px 0 26px}
-:root.void .hero .sub em{display:block;font-style:italic;color:#F2F3F3;font-size:1.12em;line-height:1.3;margin-bottom:2px}
-:root.void .hero .sub span{display:block;text-wrap:balance}
-:root.void[dir=rtl] .hero .sub em{font-style:normal;font-weight:500}
-@media (min-width:900px){:root.void .hero .sub{font-size:19px;margin:18px 0 30px}}
-:root.void .side{background:#F1F7FD;padding-top:34px;padding-bottom:30px}
-:root.void .rest{background:#FDFEFD;padding-top:34px;padding-bottom:40px}
-:root.void .group-h>span:first-child::before{counter-increment:sec;content:counter(sec,upper-roman) "\00a0\00a0\00a0";color:var(--label)}
-/* result card = card on Void with the gold top line */
-:root.void .hcard{background:#121A30;box-shadow:none;border-top:1px solid var(--gold);border-radius:0}
-:root.void .proj,:root.void .hstats,:root.void .split,:root.void .hstats>div,:root.void .hstats>div:first-child{background:#091128}
-:root.void .hstats{border-top:0}
-:root.void .hcard .big .cents{font-family:"Montserrat",var(--font);font-weight:500;font-size:.32em;letter-spacing:0;color:rgba(242,243,243,.5);margin-inline-start:4px}
-/* inputs like the website form: quiet label, underline field */
-:root.void .deal-row .field input{background:transparent;border-radius:0;border-bottom:1px solid rgba(9,17,40,.35);font-family:var(--display);font-weight:400;letter-spacing:.01em;font-size:38px;height:64px}
-:root.void .deal-row .field input:focus{background:transparent;box-shadow:none;border-bottom:2px solid #091128}
-:root.void .chips{background:transparent;gap:6px}
-:root.void .chip{background:#E4ECF6;font-size:12px;font-weight:600;letter-spacing:.08em}
-:root.void .lblw .t{font-weight:500}
-:root.void .list{box-shadow:0 0 0 1px rgba(9,17,40,.08)}
-:root.void .rest .list,:root.void #pList .cell{background:#F1F7FD;box-shadow:none}
-:root.void .rest .p-tiles>div:not(.tot){background:#E4ECF6}
-:root.void .stamp{display:none}
-:root.void .reset-link{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
-/* footer: Void, gold column head and the 1px gold line above the copyright row */
-.vfoot{display:none}
-:root.void .vfoot{display:block;background:#091128;color:#F2F3F3;padding:40px max(16px,env(safe-area-inset-right,0px)) calc(128px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.vfoot .fb{display:flex;align-items:center;gap:14px}
-.vfoot img{width:44px;height:44px;box-shadow:0 0 0 1px rgba(242,243,243,.16)}
-.vfoot b{display:block;font:400 18px/1.2 "Montserrat",var(--font)}.vfoot b .w1{font-weight:600}
-.vfoot small{display:block;margin-top:6px;font:600 11px/1 "Montserrat",var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.vfoot .fa{margin-top:22px;font:400 14px/1.6 "Montserrat",var(--font);color:rgba(242,243,243,.72)}
-.vfoot .fc{margin-top:26px;padding-top:14px;border-top:1px solid var(--gold);font:500 11px/1.4 "Montserrat",var(--font);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,243,243,.6)}
-:root.void[dir=rtl] .vfoot small,:root.void[dir=rtl] .vfoot .fc{letter-spacing:0}
+@media (max-width:359px){.hero h1{font-size:40px}}
 @media (min-width:600px) and (max-width:899px){
-  :root.void .hero,:root.void .side,:root.void .rest{max-width:none;margin-inline:0;padding-left:max(16px,calc((100% - 680px)/2 + 16px));padding-right:max(16px,calc((100% - 680px)/2 + 16px))}
-  :root.void .vfoot{padding-left:max(16px,calc((100% - 680px)/2 + 16px));padding-right:max(16px,calc((100% - 680px)/2 + 16px))}
+  .hero,.side,.rest,.vfoot{max-width:none;margin-inline:0;padding-left:max(16px,calc((100% - 680px)/2 + 16px));padding-right:max(16px,calc((100% - 680px)/2 + 16px))}
 }
 @media (min-width:900px){
-  :root.void .hero{padding-top:44px;padding-bottom:44px}
-  :root.void .hero h1{font-size:72px}
-  :root.void .side{background:#F1F7FD;border-inline-end:1px solid rgba(9,17,40,.08);padding-top:28px}
-  :root.void .deal-row .field input{font-family:"Montserrat",var(--font);font-size:13px;height:auto;border-bottom:1px solid rgba(9,17,40,.25);background:transparent;box-shadow:none;border-radius:0}
-  :root.void .field input{background:transparent;box-shadow:none;border-radius:0;border-bottom:1px solid rgba(9,17,40,.25)}
-  :root.void .field input:focus{box-shadow:none;border-bottom:2px solid #091128}
-  :root.void .vfoot{padding:44px 32px 36px;display:grid;grid-template-columns:auto 1fr;gap:0 48px;align-items:end}
-  :root.void .vfoot .fa{margin-top:0;text-align:end}
-  :root.void .vfoot .fc{grid-column:1/-1}
-}
-@media (max-width:359px){:root.void .hero h1{font-size:40px}}
-@media (prefers-color-scheme:dark){:root.void:not([data-theme=light]) .side{background:#1C2339}:root.void:not([data-theme=light]) .rest{background:#0E162D}:root.void:not([data-theme=light]) .rest .list,:root.void:not([data-theme=light]) #pList .cell{background:#1C2339}:root.void:not([data-theme=light]) .chip{background:#121A30}:root.void:not([data-theme=light]) .rest .p-tiles>div:not(.tot){background:#121A30}:root.void:not([data-theme=light]) .deal-row .field input,:root.void:not([data-theme=light]) .field input{border-bottom-color:rgba(242,243,243,.3)}}
-:root.void[data-theme=dark] .side{background:#1C2339}:root.void[data-theme=dark] .rest{background:#0E162D}:root.void[data-theme=dark] .rest .list,:root.void[data-theme=dark] #pList .cell{background:#1C2339}:root.void[data-theme=dark] .chip{background:#121A30}
-/* ===== v3: calmer light sections, one strong element per screen ===== */
-:root.void .avatar{border-radius:0;font-family:"Montserrat",var(--font);font-weight:600;font-size:13px;letter-spacing:.04em}
-:root.void .avatar.me{box-shadow:none}
-:root.void .p-name{font-weight:600}
-/* partner total: a navy rule and an Anton figure instead of a heavy navy slab */
-:root.void .p-tiles .tot{background:transparent;color:var(--label);border-top:2px solid var(--label);border-radius:0;padding:10px 2px 2px}
-:root.void .p-tiles .tot span{color:var(--label2);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:1}
-:root.void .p-tiles .tot b{color:var(--label);font-size:26px}
-:root.void .p-tiles>div:not(.tot) span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-:root.void .p-tiles .vat-menu{color:var(--label)}
-/* add partner: an outline button in capitals, like the website's buttons */
-:root.void #pList .add-row{border:1px solid rgba(9,17,40,.28);border-radius:0;min-height:50px;color:var(--label);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;gap:10px}
-:root.void #pList .add-row .plus svg{width:18px;height:18px}
-:root.void #pList .add-row .cnt{font-size:11px;letter-spacing:.1em;color:var(--label2)}
-:root.void #pList .add-row:not(:disabled):hover{background:#091128;color:#F2F3F3}
-:root.void .link-btn{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
-:root.void .p-open{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-:root.void .foot{font-size:13px;line-height:1.55}
-/* footer copyright row in two parts */
-.vfoot .fc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
-:root.void[dir=rtl] .p-tiles .tot span,:root.void[dir=rtl] .p-tiles>div:not(.tot) span,:root.void[dir=rtl] #pList .add-row,:root.void[dir=rtl] .link-btn,:root.void[dir=rtl] .p-open{letter-spacing:0}
-@media (min-width:900px){
-  :root.void .p-tiles .tot{padding-top:8px}
-  :root.void .p-tiles .tot b{font-size:22px}
-  :root.void #pList .add-row{min-height:40px}
-}
-@media (prefers-color-scheme:dark){:root.void:not([data-theme=light]) #pList .add-row{border-color:rgba(242,243,243,.28)}:root.void:not([data-theme=light]) #pList .add-row:not(:disabled):hover{background:#F1F7FD;color:#091128}}
-@media (prefers-color-scheme:light){
-/* ===== v4: less dark. Light top bar, light opening, light floating bar; the result card is the one dark element ===== */
-:root.void:not([data-theme=dark]) .toolbar,:root.void:not([data-theme=dark]) .toolbar.scrolled{background:#FDFEFD;color:#091128;border-bottom:1px solid rgba(9,17,40,.10)}
-:root.void:not([data-theme=dark]) body::before{background:#FDFEFD}
-:root.void:not([data-theme=dark]) .tb-logo{box-shadow:none}
-:root.void:not([data-theme=dark]) .tb-brand small{color:#5D6271}
-:root.void:not([data-theme=dark]) .tb-brand b{color:#091128}
-:root.void:not([data-theme=dark]) .tb-btn{background:#F1F7FD;color:#091128}
-:root.void:not([data-theme=dark]) .tb-btn:hover{background:#E4ECF6}
-:root.void:not([data-theme=dark]) .tb-btn.primary{background:#091128;color:#F2F3F3}
-:root.void:not([data-theme=dark]) .toolbar .pill-select select{background:#F1F7FD;color:#091128}
-:root.void:not([data-theme=dark]) .toolbar .pill-select svg{color:#091128}
-:root.void:not([data-theme=dark]) .hero{background:#FDFEFD;color:#091128}
-:root.void:not([data-theme=dark]) .hero h1{color:#091128}
-:root.void:not([data-theme=dark]) .hero .sub{color:#5D6271}
-:root.void:not([data-theme=dark]) .hero .sub em{color:#091128}
-:root.void:not([data-theme=dark]) .hcard{background:#091128;border-top:1px solid var(--gold)}
-:root.void:not([data-theme=dark]) .proj{background:rgba(242,243,243,.05)}
-:root.void:not([data-theme=dark]) .hstats,:root.void:not([data-theme=dark]) .hstats>div,:root.void:not([data-theme=dark]) .hstats>div:first-child,:root.void:not([data-theme=dark]) .split{background:transparent}
-:root.void:not([data-theme=dark]) .hstats{border-top:1px solid rgba(242,243,243,.12);border-bottom:1px solid rgba(242,243,243,.12);border-radius:0}
-:root.void:not([data-theme=dark]) .split{border-radius:0;padding-inline:0}
-:root.void:not([data-theme=dark]) .bbar{background:#FDFEFD;border:1px solid rgba(9,17,40,.12);box-shadow:0 10px 30px rgba(9,17,40,.14)}
-:root.void:not([data-theme=dark]) .bbar>div span,:root.void:not([data-theme=dark]) .bbar>.grow span{color:#5D6271}
-:root.void:not([data-theme=dark]) .bbar b,:root.void:not([data-theme=dark]) .bbar>div:nth-child(2) b{color:#091128}
-:root.void:not([data-theme=dark]) .bbar .cta{background:#091128;color:#F2F3F3}
+  .hero{padding-top:44px;padding-bottom:44px}
+  .hero h1{font-size:72px}.hero .sub{font-size:19px;margin:18px 0 30px}
+  .seg2{max-width:380px}.seg2 button{min-height:32px;font-size:11px}
+  .hcard{padding:24px 28px 26px}.hcard .big{font-size:88px}
+  .hstats{border:0;gap:10px}
+  .hstats>div,.hstats>div+div{background:transparent;border-radius:0;border-top:1px solid var(--gold);padding:12px 0 0}
+  .hstats span{font:600 11px var(--font);letter-spacing:.14em;text-transform:uppercase}
+  .hstats b{font-size:19px;margin-top:6px}
+  .xrow{max-width:380px}.xbtn{height:34px;font-size:11px;box-shadow:inset 0 0 0 1px var(--uline)}
+  .side{border-inline-end:1px solid rgba(11,11,11,.08);padding-top:28px}
+  .group-h{font-size:11px;color:var(--label2)}
+  .list{box-shadow:0 0 0 1px rgba(11,11,11,.08)}
+  .field input{background:transparent;box-shadow:none;border-radius:0;border-bottom:1px solid var(--uline);padding:4px 2px}
+  .field input:focus{box-shadow:none;border-bottom:2px solid var(--label)}
+  .round-btn,.stepper{box-shadow:none;background:var(--chipbg)}
+  .chip{background:var(--chipbg)}
+  .trow .tv b{font-size:20px}.srow.total .val{font-size:22px}
+  .vfoot{padding:44px 32px 36px;display:grid;grid-template-columns:auto 1fr;gap:0 48px;align-items:end}
+  .vfoot .fa{margin-top:0;text-align:end}.vfoot .fc{grid-column:1/-1}
 }
 
-/* ===== v4: less dark. Light top bar, light opening, light floating bar; the result card is the one dark element ===== */
-:root.void[data-theme=light] .toolbar,:root.void[data-theme=light] .toolbar.scrolled{background:#FDFEFD;color:#091128;border-bottom:1px solid rgba(9,17,40,.10)}
-:root.void[data-theme=light] body::before{background:#FDFEFD}
-:root.void[data-theme=light] .tb-logo{box-shadow:none}
-:root.void[data-theme=light] .tb-brand small{color:#5D6271}
-:root.void[data-theme=light] .tb-brand b{color:#091128}
-:root.void[data-theme=light] .tb-btn{background:#F1F7FD;color:#091128}
-:root.void[data-theme=light] .tb-btn:hover{background:#E4ECF6}
-:root.void[data-theme=light] .tb-btn.primary{background:#091128;color:#F2F3F3}
-:root.void[data-theme=light] .toolbar .pill-select select{background:#F1F7FD;color:#091128}
-:root.void[data-theme=light] .toolbar .pill-select svg{color:#091128}
-:root.void[data-theme=light] .hero{background:#FDFEFD;color:#091128}
-:root.void[data-theme=light] .hero h1{color:#091128}
-:root.void[data-theme=light] .hero .sub{color:#5D6271}
-:root.void[data-theme=light] .hero .sub em{color:#091128}
-:root.void[data-theme=light] .hcard{background:#091128;border-top:1px solid var(--gold)}
-:root.void[data-theme=light] .proj{background:rgba(242,243,243,.05)}
-:root.void[data-theme=light] .hstats,:root.void[data-theme=light] .hstats>div,:root.void[data-theme=light] .hstats>div:first-child,:root.void[data-theme=light] .split{background:transparent}
-:root.void[data-theme=light] .hstats{border-top:1px solid rgba(242,243,243,.12);border-bottom:1px solid rgba(242,243,243,.12);border-radius:0}
-:root.void[data-theme=light] .split{border-radius:0;padding-inline:0}
-:root.void[data-theme=light] .bbar{background:#FDFEFD;border:1px solid rgba(9,17,40,.12);box-shadow:0 10px 30px rgba(9,17,40,.14)}
-:root.void[data-theme=light] .bbar>div span,:root.void[data-theme=light] .bbar>.grow span{color:#5D6271}
-:root.void[data-theme=light] .bbar b,:root.void[data-theme=light] .bbar>div:nth-child(2) b{color:#091128}
-:root.void[data-theme=light] .bbar .cta{background:#091128;color:#F2F3F3}
+/* Jede Beschriftung bleibt einzeilig; fitLines() verkleinert, was nicht passt */
+.srow .lbl{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcard .k,.lblw .t,.lblw .s,.hstats span,.unit-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit-tag{flex:none;max-width:40%}
+.group-h{display:flex;align-items:baseline;gap:12px}
+.group-h>span:first-child{flex:none;white-space:nowrap}
+.group-h .tools{flex:1 1 auto;min-width:0;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:899px){.pill-select select{height:23px;font-size:9.5px;letter-spacing:.1em;padding:0 18px 0 8px}.pill-select svg{right:6px;width:8px;height:8px}}
+/* Euro-Zeichen: in beiden Sprachen derselbe kleine Abstand zur Zahl */
+/* Firmenname: beide Woerter semibold (von Oz gewaehlt 05.12.2026) */
+.tb-brand b,.brand,.vfoot b{font-weight:600}
+.cur{margin-inline-end:.13em}
+.bbar>div b .cur,.bbar>.grow b .cur{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;overflow:visible}
+@media (max-width:359px){.side .row>.ico{display:none}.side .row{gap:8px}.group-h{letter-spacing:.07em;gap:8px;font-size:11px}.group-h .tools{letter-spacing:0}}
 
+/* ===== Commission Lab: partner split, ring and partner cards in the same style (only colours from the block above) ===== */
+:root{--c1:#F5F5F3;--c2:#DDD0B7;--c3:#B5AFA3;--c4:#8F8C85;--c5:#E7DBC5;--pc1:#0B0B0B;--pc2:#3A3936;--pc3:#666561;--pc4:#8F8C85;--pc5:#B5AFA3;
+  --tile:#0B0B0B;--tile-fg:#F5F5F3;--switch:#0B0B0B;--knob:#FDFEFD;--radius2:4px;--hero-track:rgba(245,245,243,.09)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pc1:#E7DBC5;--pc2:#DDD0B7;--pc3:#B5AFA3;--pc4:#8F8C85;--pc5:#E7DBC5;--switch:#E7DBC5;--knob:#0B0B0B;--tile:#151514}
+  :root:not([data-theme="light"]) .seg2 button[aria-checked=true]{background:var(--tint);color:var(--on-tint)}}
+:root[data-theme="dark"]{--pc1:#E7DBC5;--pc2:#DDD0B7;--pc3:#B5AFA3;--pc4:#8F8C85;--pc5:#E7DBC5;--switch:#E7DBC5;--knob:#0B0B0B;--tile:#151514}
+:root[data-theme="dark"] .seg2 button[aria-checked=true]{background:var(--tint);color:var(--on-tint)}
+body{font-family:var(--font)}
+.split{background:transparent;border-radius:0;padding-inline:0}
+.split-cap b{font-weight:600;color:#F5F5F3}
+.stbl .h{color:var(--gold);letter-spacing:.16em}
+.stbl .pc small{border-radius:2px;background:rgba(245,245,243,.08)}
+.stbl .pc.mine small{background:rgba(245,245,243,.16)}
+.stbl .pc.op small{box-shadow:inset 0 0 0 1px rgba(245,245,243,.16)}
+.stbl .nm i{border-radius:0}
+.ring-c b{font:400 17px/1 var(--display);letter-spacing:.01em}
+.ring-c b.sm{font-size:14px}
+.ring-c span{font-size:8.5px}
+.avatar{border-radius:0;font:600 13px var(--font);letter-spacing:.04em}
+.avatar.me{box-shadow:none}
+.p-name{font-weight:600}
+.p-name:focus{border-bottom-color:var(--label)}
+#pList .cell{background:var(--restlist);border-radius:4px;box-shadow:none}
+.p-tiles>div{border-radius:2px;background:var(--chipbg)}
+.p-tiles .tot{background:transparent;color:var(--label);border-top:2px solid var(--label);border-radius:0;padding:10px 2px 2px}
+.p-tiles .tot span{color:var(--label2);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:1}
+.p-tiles .tot b{color:var(--label);font:400 26px/1.1 var(--display);letter-spacing:.01em}
+.p-tiles>div:not(.tot) span{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.p-tiles .vat-menu,.vat-menu{color:var(--label)}
+.p-share{border-radius:2px;background:var(--chipbg)}
+.p-bar,.p-bar span{border-radius:0}
+.p-del{border-radius:2px}
+#pList .add-row{border:1px solid var(--uline);border-radius:0;min-height:50px;color:var(--label);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;gap:10px}
+#pList .add-row .cnt{font-size:11px;letter-spacing:.1em;color:var(--label2)}
+#pList .add-row:not(:disabled):hover{background:var(--tint);color:var(--on-tint)}
+.link-btn{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+#pList .p-open{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.switch input{border-radius:2px}.switch input::after{border-radius:1px;box-shadow:none}
+.as-box,.as-cancel{border-radius:2px}.as-item .ico{border-radius:2px}
+@media (min-width:900px){.p-tiles .tot{padding-top:8px}.p-tiles .tot b{font-size:22px}#pList .add-row{min-height:40px}}
+/* PC: the three key values all as columns with the gold rule (the base styles boxed the first one) */
+@media (min-width:900px){.hstats>div:first-child{background:transparent;border-radius:0;border-top:1px solid var(--gold);padding:12px 0 0}}
+/* language selector in right-to-left: chevron on the left */
+[dir=rtl] .pill-select select{padding-left:18px;padding-right:8px}
+[dir=rtl] .pill-select svg{right:auto;left:6px}
+/* PDF and Excel buttons under the result card, on every device */
+.xrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.xbtn{height:46px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-width:0;padding:0 8px}
+.xbtn svg{flex:none}.xbtn span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:359px){.xbtn{font-size:10.5px;letter-spacing:.08em;gap:6px}.xrow{gap:8px}}
+@media (min-width:900px){.xrow{max-width:380px}}
+/* small notes justified (Oz, 05.12.2026) */
+.foot{text-align:justify}
+/* euro sign in large figures: always inline, same size as the figure */
+.cur{display:inline!important}
+.p-tiles b .cur,.bbar>div b .cur,.bbar>.grow b .cur{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;overflow:visible;display:inline}
+/* the official logo only on light ground: in dark mode the BlackOak avatar shows its letters */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .avatar.me{background:var(--pc1);color:var(--on-tint)}:root:not([data-theme="light"]) .avatar.me img{display:none}:root:not([data-theme="light"]) .avatar.me::after{content:"BO"}}
+:root[data-theme="dark"] .avatar.me{background:var(--pc1);color:var(--on-tint)}:root[data-theme="dark"] .avatar.me img{display:none}:root[data-theme="dark"] .avatar.me::after{content:"BO"}
+/* Hebrew: heavy Hebrew title, upright subtitle, no letter-spacing on Hebrew capitals labels */
+[dir=rtl] .hero h1{font-weight:800;letter-spacing:0}
+[dir=rtl] .hero .sub{font-style:normal}
+[dir=rtl] .hcard .k,[dir=rtl] .group-h,[dir=rtl] .group-h .tools,[dir=rtl] .bbar>div span,[dir=rtl] .bbar>.grow span,[dir=rtl] .stbl .h,[dir=rtl] .mode-badge,[dir=rtl] .tb-btn,[dir=rtl] .hstats span,[dir=rtl] .seg2 button,[dir=rtl] .chip,[dir=rtl] .xbtn,[dir=rtl] .reset-link,[dir=rtl] .p-tiles span,[dir=rtl] #pList .add-row,[dir=rtl] #pList .add-row .cnt,[dir=rtl] .link-btn,[dir=rtl] #pList .p-open,[dir=rtl] .vfoot small{letter-spacing:0}
 
-/* title always on one line; fitH1 shrinks it to the width */
-:root.void .hero h1{white-space:nowrap}
-/* no logo on a dark background: result card, footer, and the top bar in dark mode */
-:root.void .hcard .brand img,:root.void .vfoot img{display:none}
-@media (prefers-color-scheme:dark){:root.void:not([data-theme=light]) .tb-logo{display:none}}
-:root.void[data-theme=dark] .tb-logo{display:none}
+.side{--label2:#5A5347}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .side{--label2:#B5AFA3}}
+:root[data-theme="dark"] .side{--label2:#B5AFA3}
+.hcard .big .cents{color:#B5AFA3}
 </style>
 </head>
 <body>
@@ -825,7 +797,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4 5 6.5 7.5 4"/></svg>
   </div>
   <button class="tb-btn" id="resetTop" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5H5"/></svg><span data-i="reset"></span></button>
-  <button class="tb-btn" id="copyTop" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span data-i="copy"></span></button>
+  <button class="tb-btn" id="copyTop" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span data-i="copyShort"></span></button>
   <button class="tb-btn primary" id="exportTop" type="button" aria-haspopup="menu"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v8.4M5 4.6 8 1.8l3 2.8"/><path d="M5.2 7H4a1.5 1.5 0 0 0-1.5 1.5v4.7A1.5 1.5 0 0 0 4 14.7h8a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 12 7h-1.2"/></svg><span data-i="export"></span></button>
 </header>
 
@@ -834,7 +806,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
     <h1 id="bigTitle" data-i="title"></h1>
     <p class="sub" data-i="sub"></p>
     <div class="hcard" aria-live="polite">
-      <div class="brandrow"><span class="brand"><img src="data:image/png;base64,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" alt=""><span><span class="w1">BlackOak</span> Solutions</span></span><span class="mode-badge" id="hMode"></span></div>
+      <div class="brandrow"><span class="brand"><span><span class="w1">BlackOak</span> Solutions</span></span><span class="mode-badge" id="hMode"></span></div>
       <label class="proj"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.6s-4.7-4.4-4.7-8a4.7 4.7 0 0 1 9.4 0c0 3.6-4.7 8-4.7 8Z"/><circle cx="8" cy="6.5" r="1.7"/></svg><input id="project" dir="auto" type="text" autocomplete="off" enterkeyhint="done" maxlength="90"></label>
       <div class="k"><span data-i="netComm"></span></div>
       <div class="big num" id="hNet"></div>
@@ -848,6 +820,10 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
         <div class="split-cap"><b data-i="splitTitle"></b><span id="splitSub"></span></div>
         <div class="stbl" id="splitTbl"></div>
       </div>
+    </div>
+    <div class="xrow" id="xrow">
+      <button type="button" class="xbtn" id="xPdf"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 2h5.5L13 5.5V14H4z"/><path d="M9.5 2v3.5H13"/></svg><span data-i="pdfBtn"></span></button>
+      <button type="button" class="xbtn" id="xXls"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6.5h11M2.5 10h11M6.5 2.5v11"/></svg><span data-i="xlsBtn"></span></button>
     </div>
   </section>
 
@@ -918,7 +894,11 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   </div>
 </div>
 
-<footer class="vfoot"><div class="fb"><img src="data:image/png;base64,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" alt=""><div><b><span class="w1">BlackOak</span> Solutions GmbH</b><small>Strategic Advisory</small></div></div><div class="fa">Lichtenauergasse 6/8, 1020 Wien<br>FN 659435 h · UID ATU82434849</div><div class="fc"><span>© 2026 BlackOak Solutions GmbH</span><span>Commission Lab</span></div></footer>
+<footer class="vfoot">
+  <div class="fb"><div><b><span class="w1">BlackOak</span> Solutions</b><small>Strategic Advisory</small></div></div>
+  <div class="fa">Lichtenauergasse 6/8, 1020 Wien<br>FN 659435 h · UID ATU82434849</div>
+  <div class="fc"><span>© 2026 BlackOak Solutions GmbH</span><span>Commission Lab</span></div>
+</footer>
 <nav class="bbar">
   <div class="grow"><span id="bLabel"></span><b class="num" id="bMain"></b></div>
   <div><span id="bVatL"></span><b class="num" id="bVat"></b></div>
@@ -932,6 +912,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
     <button type="button" class="as-item" id="exPdf" role="menuitem"><span class="ico" style="--ic:var(--i-indigo)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.8h5.5L13 5.3v8.9H4z"/><path d="M9.3 1.8v3.6H13"/><path d="M6.3 9h4.4M6.3 11.4h3" stroke-linecap="round"/></svg></span><span class="lblw"><span class="t" data-i="pdf"></span><span class="s" data-i="pdfSub"></span></span></button>
     <button type="button" class="as-item" id="exXls" role="menuitem"><span class="ico" style="--ic:var(--i-green)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.3" y="2.8" width="11.4" height="10.4" rx="1.6"/><path d="M2.3 6.3h11.4M2.3 9.8h11.4M6.2 2.8v10.4"/></svg></span><span class="lblw"><span class="t" data-i="xlsx"></span><span class="s" data-i="xlsxSub"></span></span></button>
     <button type="button" class="as-item" id="exCopy" role="menuitem"><span class="ico" style="--ic:var(--i-blue)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></span><span class="lblw"><span class="t" data-i="copy"></span><span class="s" data-i="copySub"></span></span></button>
+    <button type="button" class="as-item" id="exApp" role="menuitem" hidden><span class="ico" style="--ic:var(--i-gray)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="9" rx="1"/><path d="M5.5 14h5M8 11.5V14" stroke-linecap="round"/></svg></span><span class="lblw"><span class="t" id="exAppT"></span><span class="s" data-i="appSub"></span></span></button>
     <p class="as-na" id="exNA" data-i="exportNA" hidden></p>
   </div>
   <button type="button" class="as-cancel" id="exCancel" data-i="cancel"></button>
@@ -943,30 +924,34 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 <script id="hebfonts">var HEB_FONTS={"hr":{"n":"BOSHebrew-Regular","g":{"1488":1,"1489":2,"1490":3,"1491":4,"1492":5,"1493":6,"1494":7,"1495":8,"1496":9,"1497":10,"1498":11,"1499":12,"1500":13,"1501":14,"1502":15,"1503":16,"1504":17,"1505":18,"1506":19,"1507":20,"1508":21,"1509":22,"1510":23,"1511":24,"1512":25,"1513":26,"1514":27,"1470":28},"w":{"1488":588,"1489":523,"1490":405,"1491":504,"1492":628,"1493":253,"1494":266,"1495":628,"1496":626,"1497":240,"1498":493,"1499":484,"1500":484,"1501":625,"1502":621,"1503":249,"1504":431,"1505":599,"1506":589,"1507":611,"1508":594,"1509":483,"1510":557,"1511":595,"1512":500,"1513":707,"1514":635,"1470":322},"bb":[1,-240,671,764],"a":1069,"d":-293,"c":714,"s":80,"f":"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DwgDA/y6N1wmOiIcGwAAAQBSBIMCQgULAAMAAFM1IRVSAfAEg4iIAAAAABAAxgADAAEECQAAAKwAAAADAAEECQABABIArAADAAEECQACAA4AvgADAAEECQADADYAzAADAAEECQAEACIBAgADAAEECQAFABoBJAADAAEECQAGACABPgADAAEECQAHAKQBXgADAAEECQAIACoCAgADAAEECQAJACgCLAADAAEECQAKAEICVAADAAEECQALAD4ClgADAAEECQAMADwC1AADAAEECQANASIDEAADAAEECQAOADQEMgADAAEECQAZABoEZgBDAG8AcAB5AHIAaQBnAGgAdAAgADIAMAAyADAAIABUAGgAZQAgAE8AcABlAG4AIABTAGEAbgBzACAAUAByAG8AagBlAGMAdAAgAEEAdQB0AGgAbwByAHMAIAAoAGgAdAB0AHAAcwA6AC8ALwBnAGkAdABoAHUAYgAuAGMAbwBtAC8AZwBvAG8AZwBsAGUAZgBvAG4AdABzAC8AbwBwAGUAbgBzAGEAbgBzACkATwBwAGUAbgAgAFMAYQBuAHMAUgBlAGcAdQBsAGEAcgAzAC4AMAAwADMAOwBHAE8ATwBHADsATwBwAGUAbgBTAGEAbgBzAC0AUgBlAGcAdQBsAGEAcgBPAHAAZQBuACAAUwBhAG4AcwAgAFIAZQBnAHUAbABhAHIAVgBlAHIAcwBpAG8AbgAgADMALgAwADAAMwBPAHAAZQBuAFMAYQBuAHMALQBSAGUAZwB1AGwAYQByAE8AcABlAG4AIABTAGEAbgBzACAAaQBzACAAYQAgAHQAcgBhAGQAZQBtAGEAcgBrACAAbwBmACAARwBvAG8AZwBsAGUAIABhAG4AZAAgAG0AYQB5ACAAYgBlACAAcgBlAGcAaQBzAHQAZQByAGUAZAAgAGkAbgAgAGMAZQByAHQAYQBpAG4AIABqAHUAcgBpAHMAZABpAGMAdABpAG8AbgBzAC4ATQBvAG4AbwB0AHkAcABlACAASQBtAGEAZwBpAG4AZwAgAEkAbgBjAC4ATQBvAG4AbwB0AHkAcABlACAARABlAHMAaQBnAG4AIABUAGUAYQBtAEQAZQBzAGkAZwBuAGUAZAAgAGIAeQAgAE0AbwBuAG8AdAB5AHAAZQAgAGQAZQBzAGkAZwBuACAAdABlAGEAbQAuAGgAdAB0AHAAOgAvAC8AdwB3AHcALgBnAG8AbwBnAGwAZQAuAGMAbwBtAC8AZwBlAHQALwBuAG8AdABvAC8AaAB0AHQAcAA6AC8ALwB3AHcAdwAuAG0AbwBuAG8AdAB5AHAAZQAuAGMAbwBtAC8AcwB0AHUAZABpAG8AVABoAGkAcwAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIABpAHMAIABsAGkAYwBlAG4AcwBlAGQAIAB1AG4AZABlAHIAIAB0AGgAZQAgAFMASQBMACAATwBwAGUAbgAgAEYAbwBuAHQAIABMAGkAYwBlAG4AcwBlACwAIABWAGUAcgBzAGkAbwBuACAAMQAuADEALgAgAFQAaABpAHMAIABsAGkAYwBlAG4AcwBlACAAaQBzACAAYQB2AGEAaQBsAGEAYgBsAGUAIAB3AGkAdABoACAAYQAgAEYAQQBRACAAYQB0ADoAIABoAHQAdABwAHMAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBPAEYATABoAHQAdABwADoALwAvAHMAYwByAGkAcAB0AHMALgBzAGkAbAAuAG8AcgBnAC8ATwBGAEwATwBwAGUAbgBTAGEAbgBzAFIAbwBtAGEAbgAAAAMAAAAAAAD/nAAyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQADAAgACgANAAf//wAP"},"hb":{"n":"BOSHebrew-Bold","g":{"1488":1,"1489":2,"1490":3,"1491":4,"1492":5,"1493":6,"1494":7,"1495":8,"1496":9,"1497":10,"1498":11,"1499":12,"1500":13,"1501":14,"1502":15,"1503":16,"1504":17,"1505":18,"1506":19,"1507":20,"1508":21,"1509":22,"1510":23,"1511":24,"1512":25,"1513":26,"1514":27,"1470":28},"w":{"1488":649,"1489":577,"1490":464,"1491":547,"1492":657,"1493":305,"1494":342,"1495":657,"1496":649,"1497":289,"1498":534,"1499":515,"1500":544,"1501":657,"1502":690,"1503":294,"1504":429,"1505":619,"1506":633,"1507":639,"1508":620,"1509":573,"1510":622,"1511":640,"1512":528,"1513":784,"1514":701,"1470":322},"bb":[4,-240,730,760],"a":1069,"d":-293,"c":714,"s":120,"f":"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AGQAZQBzAGkAZwBuACAAdABlAGEAbQAuAGgAdAB0AHAAOgAvAC8AdwB3AHcALgBnAG8AbwBnAGwAZQAuAGMAbwBtAC8AZwBlAHQALwBuAG8AdABvAC8AaAB0AHQAcAA6AC8ALwB3AHcAdwAuAG0AbwBuAG8AdAB5AHAAZQAuAGMAbwBtAC8AcwB0AHUAZABpAG8AVABoAGkAcwAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIABpAHMAIABsAGkAYwBlAG4AcwBlAGQAIAB1AG4AZABlAHIAIAB0AGgAZQAgAFMASQBMACAATwBwAGUAbgAgAEYAbwBuAHQAIABMAGkAYwBlAG4AcwBlACwAIABWAGUAcgBzAGkAbwBuACAAMQAuADEALgAgAFQAaABpAHMAIABsAGkAYwBlAG4AcwBlACAAaQBzACAAYQB2AGEAaQBsAGEAYgBsAGUAIAB3AGkAdABoACAAYQAgAEYAQQBRACAAYQB0ADoAIABoAHQAdABwAHMAOgAvAC8AcwBjAHIAaQBwAHQAcwAuAHMAaQBsAC4AbwByAGcALwBPAEYATABoAHQAdABwADoALwAvAHMAYwByAGkAcAB0AHMALgBzAGkAbAAuAG8AcgBnAC8ATwBGAEwATwBwAGUAbgBTAGEAbgBzAFIAbwBtAGEAbgAAAAMAAAAAAAD/nAAyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQADAAgACgANAAf//wAP"}};</script>
 <script>
 const T={
-he:{export:'ייצוא',exportHead:'שמירה ושיתוף',pdf:'שמור כ-PDF',pdfSub:'דוח עמוד אחד עם החותמת',xlsx:'שמור כ-Excel',xlsxSub:'עם נוסחאות חיות',copySub:'טקסט לוואטסאפ או מייל',cancel:'ביטול',preparing:'מכין קובץ…',saved:'הקובץ נשמר',notSaved:'הקובץ לא נשמר',busy:'נסה שוב בעוד רגע',exportNA:'שמירת קבצים לא זמינה בתצוגה הזו. אפשר עדיין להעתיק את הסיכום.',exportFail:'לא הצלחתי ליצור את הקובץ',created:'הופק',yes:'כן',no:'לא',details:'פרטי העסקה',name:'שם',sheet:'עמלה',incl01:'השיעור כולל מע״מ (1 = כן, 0 = לא)',inputs:'שדות אפורים: ערכים שאפשר לשנות',step:'צעד',title:'מחשבון עמלות',sub:'חלוקת העמלה בין שותפים.',dealH:'עסקה',deal:'סכום העסקה',dealHint:'מחיר רכישה או בסיס העסקה. − / + משנים ב-€ 10.000, הסליידר מכסה €100k עד €100M.',commH:'עמלה',rate:'שיעור עמלה',inclVat:'השיעור כולל מע״מ',vatRate:'מע״מ',footNet:'המע״מ מתווסף על העמלה',footGross:'הנטו מחושב אחורה מהסכום',netComm:'עמלה נטו',netMode:'נטו + מע״מ',grossMode:'כולל מע״מ',vat:'מע״מ',totalGross:'סה״כ כולל מע״מ',totalShort:'סה״כ',net:'נטו',yours:'החלק שלך',eff:'שיעור אפקטיבי',partners:'שותפים',count:'{n} מתוך 5',equal:'חלוקה שווה',add:'הוסף שותף',full:'מקסימום 5 שותפים',me:'אני',partner:'שותף {n}',remainder:'מקבל את היתרה',solo:'100% מהעמלה',share:'חלק',pNet:'נטו',pVat:'מע״מ',pTotal:'סה״כ',vatSame:'מע״מ העסקה',exempt:'0% · פטור',remove:'הסר',pFoot:'עם שותף אחד: מכוונים את האחוז של BlackOak והשותף מקבל את היתרה. משלושה ומעלה: כולם מתחילים בחלוקה שווה ולכל אחד יש − / +. המע״מ לכל שותף הוא המחשה ותלוי בחשבונית שלו.',open:'לא חולק: {p}',splitDone:'חולק במלואו · 100 %',openShort:'לא חולק',summary:'סיכום',legal:'המחשה בלבד. שיעורי עמלה ומע״מ בפועל תלויים בהסכם, במעמד הצדדים ובכללי המס באוסטריה.',copy:'העתק סיכום',copied:'הסיכום הועתק',copyFail:'ההעתקה נחסמה כאן. הטקסט מסומן, אפשר להעתיק אותו ידנית.',done:'סיום',reset:'איפוס',resetDone:'הנתונים אופסו',removed:'{name} הוסר',undo:'ביטול',sumTitle:'סיכום עמלה',splitTitle:'חלוקת העמלה',modeShare:'חלק מהעמלה',modeDeal:'% ממחיר העסקה',shareDealCol:'% מהעסקה',dealNote:'האחוזים הם ממחיר העסקה',splitSub:'נטו = לפני מע״מ · ברוטו = כולל מע״מ',grossCol:'ברוטו',project:'פרויקט',projectPh:'שם הפרויקט או כתובת'},
-en:{export:'Export',exportHead:'Save and share',pdf:'Save as PDF',pdfSub:'One-page report with the stamp',xlsx:'Save as Excel',xlsxSub:'With live formulas',copySub:'Text for WhatsApp or email',cancel:'Cancel',preparing:'Preparing file…',saved:'File saved',notSaved:'File not saved',busy:'Try again in a moment',exportNA:'Saving files isn’t available in this view. You can still copy the summary.',exportFail:'Couldn’t create the file',created:'Created',yes:'Yes',no:'No',details:'Deal details',name:'Name',sheet:'Commission',incl01:'Rate includes VAT (1 = yes, 0 = no)',inputs:'Grey cells are inputs you can change',step:'Step',title:'Commission calculator',sub:'Commission split between partners.',dealH:'Deal',deal:'Deal value',dealHint:'Purchase price or deal base. − / + change it by € 10,000; the slider covers €100k to €100M.',commH:'Commission',rate:'Commission rate',inclVat:'Rate includes VAT',vatRate:'VAT',footNet:'VAT is added on top',footGross:'Net is worked back out',netComm:'Net commission',netMode:'Net + VAT',grossMode:'Incl. VAT',vat:'VAT',totalGross:'Total incl. VAT',totalShort:'Total',net:'Net',yours:'Your share',eff:'Effective rate',partners:'Partners',count:'{n} of 5',equal:'Split equally',add:'Add partner',full:'Maximum of 5 partners',me:'Me',partner:'Partner {n}',remainder:'Gets the remainder',solo:'100% of the commission',share:'Share',pNet:'Net',pVat:'VAT',pTotal:'Total',vatSame:'Deal VAT',exempt:'0% · exempt',remove:'Remove',pFoot:'With one partner: set the BlackOak share and the partner gets the rest. From three on: everyone starts with an equal split and each has − / +. Partner VAT is illustrative and depends on their own invoice.',open:'Not assigned: {p}',splitDone:'Fully split · 100 %',openShort:'Not assigned',summary:'Summary',legal:'Illustration only. Actual commission and VAT depend on the agreement, the parties’ status and Austrian tax rules.',copy:'Copy summary',copied:'Summary copied',copyFail:'Copying is blocked here. The text is selected so you can copy it yourself.',done:'Done',reset:'Reset',resetDone:'Calculator reset',removed:'{name} removed',undo:'Undo',sumTitle:'Commission summary',splitTitle:'Commission split',modeShare:'Share of commission',modeDeal:'% of deal value',shareDealCol:'% of deal',dealNote:'Percentages are of the deal value',splitSub:'Net = before VAT · Gross = incl. VAT',grossCol:'Gross',project:'Project',projectPh:'Project name or address'},
-de:{export:'Exportieren',exportHead:'Sichern und teilen',pdf:'Als PDF sichern',pdfSub:'Einseitiger Bericht mit Stempel',xlsx:'Als Excel sichern',xlsxSub:'Mit Formeln',copySub:'Text für WhatsApp oder E-Mail',cancel:'Abbrechen',preparing:'Datei wird erstellt…',saved:'Datei gesichert',notSaved:'Nicht gesichert',busy:'Bitte gleich nochmal versuchen',exportNA:'Dateien sichern ist in dieser Ansicht nicht möglich. Kopieren geht weiterhin.',exportFail:'Datei konnte nicht erstellt werden',created:'Erstellt',yes:'Ja',no:'Nein',details:'Transaktionsdaten',name:'Name',sheet:'Provision',incl01:'Satz inkl. USt. (1 = ja, 0 = nein)',inputs:'Graue Zellen sind Eingaben, die du ändern kannst',step:'Schritt',title:'Provisionsrechner',sub:'Courtage Aufteilung unter Partnern.',dealH:'Transaktion',deal:'Transaktionswert',dealHint:'Kaufpreis oder Transaktionsbasis. − / + ändern um € 10.000, der Regler reicht von €100k bis €100M.',commH:'Provision',rate:'Provisionssatz',inclVat:'Satz inkl. USt.',vatRate:'USt.',footNet:'USt. kommt dazu',footGross:'Netto wird zurückgerechnet',netComm:'Provision netto',netMode:'Netto + USt.',grossMode:'Inkl. USt.',vat:'USt.',totalGross:'Gesamt inkl. USt.',totalShort:'Gesamt',net:'Netto',yours:'Dein Anteil',eff:'Effektiver Satz',partners:'Partner',count:'{n} von 5',equal:'Gleich aufteilen',add:'Partner hinzufügen',full:'Maximal 5 Partner',me:'Ich',partner:'Partner {n}',remainder:'Erhält den Rest',solo:'100 % der Provision',share:'Anteil',pNet:'Netto',pVat:'USt.',pTotal:'Gesamt',vatSame:'USt. der Transaktion',exempt:'0 % · befreit',remove:'Entfernen',pFoot:'Mit einem Partner: BlackOak-Anteil einstellen, der Partner erhält den Rest. Ab drei: alle starten gleich aufgeteilt und jeder hat − / +. Die Partner-USt. ist ein Richtwert und hängt von seiner Rechnung ab.',open:'Nicht verteilt: {p}',splitDone:'Vollständig verteilt · 100 %',openShort:'Nicht verteilt',summary:'Zusammenfassung',legal:'Nur zur Veranschaulichung. Tatsächliche Provision und USt. hängen von Vereinbarung, Status der Parteien und österreichischem Steuerrecht ab.',copy:'Zusammenfassung kopieren',copied:'Zusammenfassung kopiert',copyFail:'Kopieren ist hier blockiert. Der Text ist markiert, du kannst ihn selbst kopieren.',done:'Fertig',reset:'Zurücksetzen',resetDone:'Zurückgesetzt',removed:'{name} entfernt',undo:'Rückgängig',sumTitle:'Provisionsübersicht',splitTitle:'Aufteilung der Provision',modeShare:'Anteil an Provision',modeDeal:'% vom Kaufpreis',shareDealCol:'% v. Kaufpreis',dealNote:'Prozente vom Kaufpreis',splitSub:'Netto = ohne USt. · Brutto = inkl. USt.',grossCol:'Brutto',project:'Projekt',projectPh:'Projektname oder Adresse'}
+he:{copyShort:'העתקה',sumTotal:'סה״כ כולל מע״מ',pdfBtn:'יצירת PDF',xlsBtn:'יצירת Excel',docName:'חלוקת עמלה',xIn:'נתונים',xNote:'הערכים בחלק I הם נתונים שאפשר לשנות. כל השאר מחושב מחדש.',yes:'כן',no:'לא',xRange:'ערך בין {a} ל-{b}',appInstall:'התקנה כאפליקציה',appOpen:'פתיחת האפליקציה',appSub:'באפליקציית Claude למחשב',export:'ייצוא',exportHead:'שמירה ושיתוף',pdf:'שמור כ-PDF',pdfSub:'דוח עמוד אחד עם החותמת',xlsx:'שמור כ-Excel',xlsxSub:'עם נוסחאות חיות',copySub:'טקסט לוואטסאפ או מייל',cancel:'ביטול',preparing:'מכין קובץ…',saved:'הקובץ נשמר',notSaved:'הקובץ לא נשמר',busy:'נסה שוב בעוד רגע',exportNA:'שמירת קבצים לא זמינה בתצוגה הזו. אפשר עדיין להעתיק את הסיכום.',exportFail:'לא הצלחתי ליצור את הקובץ',created:'הופק',yes:'כן',no:'לא',details:'פרטי העסקה',name:'שם',sheet:'עמלה',incl01:'השיעור כולל מע״מ (1 = כן, 0 = לא)',inputs:'שדות אפורים: ערכים שאפשר לשנות',step:'צעד',title:'מחשבון עמלות',sub:'חלוקת העמלה בין שותפים.',dealH:'עסקה',deal:'סכום העסקה',dealHint:'מחיר רכישה או בסיס העסקה. − / + משנים ב-10.000, הסליידר מכסה 100k עד 100M.',commH:'עמלה',rate:'שיעור עמלה',inclVat:'השיעור כולל מע״מ',vatRate:'מע״מ',footNet:'המע״מ מתווסף על העמלה',footGross:'הנטו מחושב אחורה מהסכום',netComm:'עמלה נטו',netMode:'נטו + מע״מ',grossMode:'כולל מע״מ',vat:'מע״מ',totalGross:'סה״כ כולל מע״מ',totalShort:'סה״כ',net:'נטו',yours:'החלק שלך',eff:'שיעור אפקטיבי',partners:'שותפים',count:'{n} מתוך 5',equal:'חלוקה שווה',add:'הוסף שותף',full:'מקסימום 5 שותפים',me:'אני',partner:'שותף {n}',remainder:'מקבל את היתרה',solo:'100% מהעמלה',share:'חלק',pNet:'נטו',pVat:'מע״מ',pTotal:'סה״כ',vatSame:'מע״מ העסקה',exempt:'0% · פטור',remove:'הסר',pFoot:'שותף אחד: קובעים את חלק BlackOak, השותף מקבל את היתרה. משלושה: חלוקה שווה ולכל אחד − / +. מע״מ השותף משוער ולפי החשבונית שלו.',open:'לא חולק: {p}',splitDone:'חולק במלואו · 100 %',openShort:'לא חולק',summary:'סיכום',legal:'המחשה בלבד. שיעורי עמלה ומע״מ בפועל תלויים בהסכם, במעמד הצדדים ובכללי המס באוסטריה.',copy:'העתק סיכום',copied:'הסיכום הועתק',copyFail:'ההעתקה נחסמה כאן. הטקסט מסומן, אפשר להעתיק אותו ידנית.',done:'סיום',reset:'איפוס',resetDone:'הנתונים אופסו',removed:'{name} הוסר',undo:'ביטול',sumTitle:'סיכום עמלה',splitTitle:'חלוקת העמלה',modeShare:'חלק מהעמלה',modeDeal:'% ממחיר העסקה',shareDealCol:'% מהעסקה',dealNote:'האחוזים הם ממחיר העסקה',splitSub:'נטו = לפני מע״מ · ברוטו = כולל מע״מ',grossCol:'ברוטו',project:'פרויקט',projectPh:'שם הפרויקט או כתובת'},
+en:{copyShort:'Copy',sumTotal:'Total including VAT',pdfBtn:'Create PDF',xlsBtn:'Create Excel',docName:'Commission Split',xIn:'Inputs',xNote:'The values in section I are inputs and can be changed. Everything else recalculates.',yes:'Yes',no:'No',xRange:'Value between {a} and {b}',appInstall:'Install as app',appOpen:'Open app',appSub:'In the Claude desktop app',export:'Export',exportHead:'Save and share',pdf:'Save as PDF',pdfSub:'One-page report with the stamp',xlsx:'Save as Excel',xlsxSub:'With live formulas',copySub:'Text for WhatsApp or email',cancel:'Cancel',preparing:'Preparing file…',saved:'File saved',notSaved:'File not saved',busy:'Try again in a moment',exportNA:'Saving files isn’t available in this view. You can still copy the summary.',exportFail:'Couldn’t create the file',created:'Created',yes:'Yes',no:'No',details:'Deal details',name:'Name',sheet:'Commission',incl01:'Rate includes VAT (1 = yes, 0 = no)',inputs:'Grey cells are inputs you can change',step:'Step',title:'Commission calculator',sub:'Commission split between partners.',dealH:'Deal',deal:'Deal value',dealHint:'Purchase price or deal base. − / + change it by 10.000, the slider covers 100k to 100M.',commH:'Commission',rate:'Commission rate',inclVat:'Rate includes VAT',vatRate:'VAT',footNet:'VAT is added on top',footGross:'Net is worked back out',netComm:'Net commission',netMode:'Net + VAT',grossMode:'Incl. VAT',vat:'VAT',totalGross:'Total incl. VAT',totalShort:'Total',net:'Net',yours:'Your share',eff:'Effective rate',partners:'Partners',count:'{n} of 5',equal:'Split equally',add:'Add partner',full:'Maximum of 5 partners',me:'Me',partner:'Partner {n}',remainder:'Gets the remainder',solo:'100% of the commission',share:'Share',pNet:'Net',pVat:'VAT',pTotal:'Total',vatSame:'Deal VAT',exempt:'0% · exempt',remove:'Remove',pFoot:'One partner: set the BlackOak share, the partner gets the rest. From three: equal split, each with − / +. Partner VAT is an estimate per invoice.',open:'Not assigned: {p}',splitDone:'Fully split · 100 %',openShort:'Not assigned',summary:'Summary',legal:'Illustration only. Actual commission and VAT depend on the agreement, the parties’ status and Austrian tax rules.',copy:'Copy summary',copied:'Summary copied',copyFail:'Copying is blocked here. The text is selected so you can copy it yourself.',done:'Done',reset:'Reset',resetDone:'Calculator reset',removed:'{name} removed',undo:'Undo',sumTitle:'Commission summary',splitTitle:'Commission split',modeShare:'Share of commission',modeDeal:'% of deal value',shareDealCol:'% of deal',dealNote:'Percentages are of the deal value',splitSub:'Net = before VAT · Gross = incl. VAT',grossCol:'Gross',project:'Project',projectPh:'Project name or address'},
+de:{copyShort:'Kopieren',sumTotal:'Gesamt inklusive USt.',pdfBtn:'PDF erstellen',xlsBtn:'Excel erstellen',docName:'Provisionsaufteilung',xIn:'Eingaben',xNote:'Die Werte in Abschnitt I sind Eingaben und können geändert werden. Alles andere rechnet mit.',yes:'Ja',no:'Nein',xRange:'Wert zwischen {a} und {b}',appInstall:'Als App installieren',appOpen:'App öffnen',appSub:'In der Claude-Desktop-App',export:'Exportieren',exportHead:'Sichern und teilen',pdf:'Als PDF sichern',pdfSub:'Einseitiger Bericht mit Stempel',xlsx:'Als Excel sichern',xlsxSub:'Mit Formeln',copySub:'Text für WhatsApp oder E-Mail',cancel:'Abbrechen',preparing:'Datei wird erstellt…',saved:'Datei gesichert',notSaved:'Nicht gesichert',busy:'Bitte gleich nochmal versuchen',exportNA:'Dateien sichern ist in dieser Ansicht nicht möglich. Kopieren geht weiterhin.',exportFail:'Datei konnte nicht erstellt werden',created:'Erstellt',yes:'Ja',no:'Nein',details:'Transaktionsdaten',name:'Name',sheet:'Provision',incl01:'Satz inkl. USt. (1 = ja, 0 = nein)',inputs:'Graue Zellen sind Eingaben, die du ändern kannst',step:'Schritt',title:'Provisionsrechner',sub:'Courtage Aufteilung unter Partnern.',dealH:'Transaktion',deal:'Transaktionswert',dealHint:'Kaufpreis oder Transaktionsbasis. − / + ändern um 10.000, der Regler reicht von 100k bis 100M.',commH:'Provision',rate:'Provisionssatz',inclVat:'Satz inkl. USt.',vatRate:'USt.',footNet:'USt. kommt dazu',footGross:'Netto wird zurückgerechnet',netComm:'Provision netto',netMode:'Netto + USt.',grossMode:'Inkl. USt.',vat:'USt.',totalGross:'Gesamt inkl. USt.',totalShort:'Gesamt',net:'Netto',yours:'Dein Anteil',eff:'Effektiver Satz',partners:'Partner',count:'{n} von 5',equal:'Gleich aufteilen',add:'Partner hinzufügen',full:'Maximal 5 Partner',me:'Ich',partner:'Partner {n}',remainder:'Erhält den Rest',solo:'100 % der Provision',share:'Anteil',pNet:'Netto',pVat:'USt.',pTotal:'Gesamt',vatSame:'USt. der Transaktion',exempt:'0 % · befreit',remove:'Entfernen',pFoot:'Ein Partner: BlackOak-Anteil einstellen, der Partner erhält den Rest. Ab drei: gleiche Aufteilung, jeder mit − / +. Partner-USt. ist ein Richtwert laut seiner Rechnung.',open:'Nicht verteilt: {p}',splitDone:'Vollständig verteilt · 100 %',openShort:'Nicht verteilt',summary:'Zusammenfassung',legal:'Nur zur Veranschaulichung. Tatsächliche Provision und USt. hängen von Vereinbarung, Status der Parteien und österreichischem Steuerrecht ab.',copy:'Zusammenfassung kopieren',copied:'Zusammenfassung kopiert',copyFail:'Kopieren ist hier blockiert. Der Text ist markiert, du kannst ihn selbst kopieren.',done:'Fertig',reset:'Zurücksetzen',resetDone:'Zurückgesetzt',removed:'{name} entfernt',undo:'Rückgängig',sumTitle:'Provisionsübersicht',splitTitle:'Aufteilung der Provision',modeShare:'Anteil an Provision',modeDeal:'% vom Kaufpreis',shareDealCol:'% v. Kaufpreis',dealNote:'Prozente vom Kaufpreis',splitSub:'Netto = ohne USt. · Brutto = inkl. USt.',grossCol:'Brutto',project:'Projekt',projectPh:'Projektname oder Adresse'}
 };
 const LOGO='data:image/png;base64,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';
+var KEY='blackoak-commission-black';
 const $=id=>document.getElementById(id);
 const DEF={deal:2500000,rate:3,vat:20,gross:false,project:''};
 const ME_DEFAULT='BlackOak Solutions';
-let meName=ME_DEFAULT;try{const v=localStorage.getItem('cs-me');if(v)meName=v}catch(e){}
+let meName=ME_DEFAULT;try{const v=localStorage.getItem(KEY+':me');if(v)meName=v}catch(e){}
 const S={...DEF,partners:[{name:meName,share:100,vat:'same'}]};
-S.split='share';try{if(localStorage.getItem('cs-split')==='deal')S.split='deal'}catch(e){}
+S.split='share';try{if(localStorage.getItem(KEY+':split')==='deal')S.split='deal'}catch(e){}
 const DM=()=>S.split==='deal'&&S.rate>0&&S.partners.length>1;
 const toDeal=sh=>sh*S.rate/100, fromDeal=dp=>S.rate>0?dp/S.rate*100:0;
 const rs=x=>S.split==='deal'?Math.round(x*1e9)/1e9:r2(x);
 const nfp3=new Intl.NumberFormat('de-DE',{maximumFractionDigits:3});
 const sharePct=sh=>DM()?nfp3.format(r2(toDeal(sh)*1000)/1000)+' %':pct(sh);
 let lang='he';
-try{const l=localStorage.getItem('cs-lang');if(l&&T[l])lang=l}catch(e){}
+try{const l=localStorage.getItem(KEY+':lang');if(l&&T[l])lang=l}catch(e){}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const tr=k=>T[lang][k]??T.en[k]??k;
 const nf2=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
 const nfp=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
 const money=n=>'€ '+nf2.format(n||0);
+/* large figures in the display font: the euro sign gets one small gap, the same in every language (as in the calculator) */
+const dsp=x=>String(x).replace(/^€\s?/,'<span class="cur">€</span>');
+const DSP=el=>el.id==='bMain'||el.id==='sGross'||/^pgr\d/.test(el.id);
 const pct=n=>nfp.format(n||0)+' %';
 const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
 const parse=v=>{let s=String(v??'').trim().replace(/[\s€% ]/g,'');if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.')}else if((s.match(/\./g)||[]).length>1){s=s.replace(/\./g,'')}const n=parseFloat(s);return Number.isFinite(n)?n:0};
@@ -1016,7 +1001,7 @@ function fitGroup(els){els=els.filter(Boolean);if(!els.length)return;if(els.some
   while(over()&&fs>11){fs-=.5;els.forEach(e=>e.style.fontSize=fs+'px')}}
 const fitBar=()=>{[$('bMain'),$('bVat'),$('bGross')].forEach(e=>e&&fitGroup([e]))};
 const fitHero=()=>fitGroup([$('hNet')]);
-const FIT_SEL='.hstats b,.stbl b,.p-tiles b,.bbar b,.tb-brand b';
+const FIT_SEL='.hstats b,.stbl b,.p-tiles b,.bbar b';
 const fitAll=()=>{document.querySelectorAll(FIT_SEL).forEach(e=>{if(e.offsetParent)fitGroup([e]);else e.style.fontSize=''});fitHero();fitDeal();document.querySelectorAll('.p-name').forEach(e=>fitInput(e,13))};
 /* big deal number on the phone: measure the text and size it to the box */
 const _cv=document.createElement('canvas').getContext('2d');
@@ -1028,7 +1013,7 @@ function fitDeal(){const el=$('deal');if(!el)return;el.style.fontSize='';if(!PHO
   const w=f=>{_cv.font=`${cs.fontWeight} ${f}px ${cs.fontFamily}`;return _cv.measureText(el.value).width};
   while(w(fs)>avail&&fs>16)fs-=1;el.style.fontSize=fs+'px'}
 function setMoney(el,val,big){
-  const draw=v=>{if(big){const s=nf2.format(v),k=s.lastIndexOf(',');el.innerHTML='€ '+s.slice(0,k)+'<span class="cents">'+s.slice(k)+'</span>'}else el.textContent=money(v);
+  const draw=v=>{if(big){const s=nf2.format(v),k=s.lastIndexOf(',');el.innerHTML='<span class="cur">€</span>'+s.slice(0,k)+'<span class="cents">'+s.slice(k)+'</span>'}else if(DSP(el))el.innerHTML=dsp(money(v));else el.textContent=money(v);
     if(el.id==='hNet')fitHero();else fitGroup([el])};
   const from=anim[el.id]?.cur??val;cancelAnimationFrame(anim[el.id]?.raf);
   if(reduce||from===val){anim[el.id]={cur:val};draw(val);return}
@@ -1092,19 +1077,19 @@ function render(){
     const pill=(v,cls)=>`<span class="pc${cls}"><small class="num">${v}</small></span>`;
     $('splitTbl').innerHTML=`<span class="h"></span><span class="h hp">${esc(DM()?tr('shareDealCol'):tr('share'))}</span><span class="h hn">${esc(tr('pNet'))}</span><span class="h">${esc(tr('grossCol'))}</span>`
       +c.rows.map((r,i)=>`<span class="nm${i?'':' mine'}"><i style="background:var(--c${i+1})"></i><em>${esc(pname(i))}</em></span>${pill(sharePct(r.share),i?'':' mine')}<b class="num n${i?'':' mine'}">${money(r.net)}</b><b class="num g${i?'':' mine'}">${money(r.gross)}</b>`).join('')
-      +(c.open>0?`<span class="nm op"><i style="background:var(--hero-track)"></i><em>${esc(tr('openShort'))}</em></span>${pill(sharePct(c.open),' op')}<b class="num n op">${money(c.openNet)}</b><b class="num g op">—</b>`:'');
+      +(c.open>0?`<span class="nm op"><i style="background:var(--hero-track)"></i><em>${esc(tr('openShort'))}</em></span>${pill(sharePct(c.open),' op')}<b class="num n op">${money(c.openNet)}</b><b class="num g op"></b>`:'');
   }
   // bottom bar: your share when partners exist
   $('bLabel').textContent=n>1?tr('yours'):tr('pNet');
   setMoney($('bMain'),n>1?c.rows[0].net:c.net);setMoney($('bGross'),n>1?c.rows[0].gross:c.gross);setMoney($('bVat'),n>1?c.rows[0].vat:c.vat);$('bVatL').textContent=tr('vat')+' '+pct(n>1?pvat(S.partners[0]):S.vat);
   $('sDeal').textContent=money(S.deal);
   $('sRate').innerHTML=`<span class="num">${pct(S.rate)}</span> · ${esc(S.gross?tr('grossMode'):tr('netMode'))}`;
-  $('sNet').textContent=money(c.net);$('sVatL').textContent=tr('vat')+' '+pct(S.vat);$('sVat').textContent=money(c.vat);$('sGross').textContent=money(c.gross);
+  $('sNet').textContent=money(c.net);$('sVatL').textContent=tr('vat')+' '+pct(S.vat);$('sVat').textContent=money(c.vat);$('sGross').innerHTML=dsp(money(c.gross));
   $('modeFoot').textContent=S.gross?tr('footGross'):tr('footNet');
   $('grossSw').checked=S.gross;
   $('equalBtn').hidden=n<2;
   c.rows.forEach((r,i)=>{
-    $('pnet'+i).textContent=money(r.net);$('pvat'+i).textContent=money(r.vat);$('pgr'+i).textContent=money(r.gross);
+    $('pnet'+i).textContent=money(r.net);$('pvat'+i).textContent=money(r.vat);$('pgr'+i).innerHTML=dsp(money(r.gross));
     $('pvl'+i).textContent=tr('pVat')+' '+pct(pvat(S.partners[i]));
     $('pv'+i).options[0].textContent=tr('vatSame')+' ('+pct(S.vat)+')';
     if(editable(i)){
@@ -1136,7 +1121,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(el=>{if(T.en[el.dataset.i]!==undefined)el.textContent=tr(el.dataset.i)});
   $('toastAct').textContent=tr('undo');
   $('project').placeholder=tr('projectPh');$('project').setAttribute('aria-label',tr('project'));
-  buildPartners();render();
+  buildPartners();render();if(typeof appLabel==='function')appLabel();
 }
 
 let toastFn=null;
@@ -1146,24 +1131,53 @@ function toast(s,action,busy){
 }
 $('toastAct').addEventListener('click',()=>{if(toastFn)toastFn();$('toast').classList.remove('show');toastFn=null});
 
+/* Copy summary (Oz, 05.12.2026): clean financial-report style. The total incl. VAT is the strongest element;
+   bold for amounts and key figures, italic for explanations like (Net + VAT), dividers and spacing instead of underlines.
+   The clipboard gets two versions: formatted (e-mail, Notes, Word) and plain text with WhatsApp marks (*bold*, _italic_). */
+function summaryData(){
+  const c=calc(),n=S.partners.length,rtl=lang==='he';
+  return {rtl,head:'BLACKOAK SOLUTIONS · COMMISSION STUDIO',title:tr('sumTitle'),project:S.project.trim(),
+    a:[[tr('deal'),money(S.deal),''],[tr('rate'),pct(S.rate),'('+(S.gross?tr('grossMode'):tr('netMode'))+')']],
+    b:[[tr('netComm'),money(c.net)],[tr('vat')+' ('+pct(S.vat)+')',money(c.vat)]],
+    total:[tr('sumTotal'),money(c.gross)],
+    split:n>1?{title:tr('splitTitle')+(DM()?' · '+tr('modeDeal'):''),rows:c.rows.map((r,i)=>[pname(i),sharePct(r.share),money(r.net),money(r.gross)])
+      .concat(c.open>0?[[tr('openShort'),sharePct(c.open),money(c.openNet),'']]:[])}:null};
+}
 function summaryText(){
-  const c=calc(),L=[];
-  L.push('Commission Studio · BlackOak Solutions GmbH',tr('sumTitle'));if(S.project.trim())L.push(`${tr('project')}: ${S.project.trim()}`);L.push('');
-  L.push(`${tr('deal')}: ${money(S.deal)}`);
-  L.push(`${tr('rate')}: ${pct(S.rate)} (${S.gross?tr('grossMode'):tr('netMode')})`);
-  L.push(`${tr('netComm')}: ${money(c.net)}`);
-  L.push(`${tr('vat')} ${pct(S.vat)}: ${money(c.vat)}`);
-  L.push(`${tr('totalGross')}: ${money(c.gross)}`);
-  if(S.partners.length>1){L.push('',tr('partners')+':');
-    if(DM())L.push(tr('dealNote')+':');
-    c.rows.forEach((r,i)=>L.push(`• ${pname(i)} (${sharePct(r.share)}): ${tr('pNet')} ${money(r.net)} · ${tr('pVat')} ${pct(pvat(S.partners[i]))} ${money(r.vat)} · ${tr('pTotal')} ${money(r.gross)}`));
-    if(c.open>0)L.push(`• ${tr('open').replace('{p}',sharePct(c.open))} · ${money(c.openNet)}`)}
+  const d=summaryData(),Z=v=>d.rtl&&v?'\u200E'+v+'\u200E':v,L=[d.head,'*'+d.title+'*'];if(d.project)L.push(d.project);L.push('');
+  d.a.forEach(([l,v,x])=>L.push(l+': *'+Z(v)+'*'+(x?' _'+x+'_':'')));L.push('');
+  d.b.forEach(([l,v])=>L.push(l+': '+Z(v)));L.push('');
+  L.push(d.total[0].toUpperCase(),'*'+Z(d.total[1])+'*');
+  if(d.split){L.push('',d.split.title.toUpperCase());d.split.rows.forEach(([nm,sh,net,gr])=>L.push(nm+' _'+Z('('+sh+')')+'_: *'+Z(net)+'*'+(gr?' · '+tr('pTotal')+' '+Z(gr):'')))}
   return L.join('\n');
 }
+function summaryHtml(){
+  const d=summaryData(),dir=d.rtl?'rtl':'ltr',al=d.rtl?'left':'right',st=d.rtl?'right':'left';
+  const V=v=>'<span dir="ltr" style="unicode-bidi:embed">'+esc(v)+'</span>';
+  const F="font-family:Montserrat,'Segoe UI',Helvetica,Arial,sans-serif;color:#0B0B0B";
+  const hr='<tr><td colspan="2" style="padding:14px 0"><div style="border-top:1px solid #E3E2DD;height:0;line-height:0">&nbsp;</div></td></tr>';
+  const row=(l,v,b,x)=>'<tr><td style="'+F+';font-size:15px;padding:5px 0;text-align:'+st+'">'+esc(l)+'</td><td style="'+F+';font-size:15px;padding:5px 0;text-align:'+al+';white-space:nowrap">'+(b?'<b>'+V(v)+'</b>':V(v))+(x?' <i style="color:#4A4A47">'+esc(x)+'</i>':'')+'</td></tr>';
+  let h='<div dir="'+dir+'" style="'+F+';max-width:520px;border:1px solid #E3E2DD;border-radius:12px;padding:22px 26px">'+
+    '<div style="'+F+';font-size:11px;font-weight:600;letter-spacing:.06em;color:#666561">'+esc(d.head)+'</div>'+
+    '<div style="'+F+';font-size:26px;font-weight:700;margin:6px 0 2px">'+esc(d.title)+'</div>'+
+    (d.project?'<div style="'+F+';font-size:13px;color:#666561">'+esc(d.project)+'</div>':'')+
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:6px">'+hr+
+    d.a.map(([l,v,x])=>row(l,v,1,x)).join('')+hr+d.b.map(([l,v])=>row(l,v,0)).join('')+hr+
+    '<tr><td colspan="2" style="'+F+';font-size:11px;font-weight:600;letter-spacing:.06em;color:#666561;padding-bottom:4px;text-align:'+st+'">'+esc(d.total[0].toUpperCase())+'</td></tr>'+
+    '<tr><td colspan="2" style="'+F+';font-size:34px;font-weight:700;text-align:'+st+'">'+V(d.total[1])+'</td></tr>';
+  if(d.split){h+=hr+'<tr><td colspan="2" style="'+F+';font-size:11px;font-weight:600;letter-spacing:.06em;color:#666561;padding-bottom:4px;text-align:'+st+'">'+esc(d.split.title.toUpperCase())+'</td></tr>'+
+    d.split.rows.map(([nm,sh,net,gr])=>'<tr><td style="'+F+';font-size:15px;padding:5px 0;text-align:'+st+'">'+esc(nm)+' <i style="color:#4A4A47">'+V('('+sh+')')+'</i></td><td style="'+F+';font-size:15px;padding:5px 0;text-align:'+al+';white-space:nowrap"><b>'+V(net)+'</b>'+(gr?' <i style="color:#4A4A47">'+esc(tr('pTotal'))+' '+V(gr)+'</i>':'')+'</td></tr>').join('')}
+  return h+'</table></div>';
+}
 function copy(){
-  const txt=summaryText();
+  const txt=summaryText(),html=summaryHtml();
   const fail=()=>{$('sheetText').value=txt;$('sheet').hidden=false;const ta=$('sheetText');ta.focus();ta.select()};
-  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast(tr('copied')),fail)}else fail()}catch(e){fail()}
+  try{
+    if(navigator.clipboard&&window.ClipboardItem&&navigator.clipboard.write){
+      navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})])
+        .then(()=>toast(tr('copied')),()=>navigator.clipboard.writeText(txt).then(()=>toast(tr('copied')),fail))}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast(tr('copied')),fail)}else fail()
+  }catch(e){fail()}
 }
 function reset(){Object.assign(S,DEF);$('project').value='';S.partners=[{name:S.partners[0].name,share:100,vat:'same'}];buildPartners();render();toast(tr('resetDone'))}
 
@@ -1196,7 +1210,7 @@ $('project').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()})
 const L=$('pList');
 L.addEventListener('input',e=>{
   const t=e.target,i=+t.dataset.p;if(Number.isNaN(i))return;
-  if(t.classList.contains('p-name')){S.partners[i].name=t.value;fitInput(t,13);if(i===0){try{localStorage.setItem('cs-me',t.value.trim()||ME_DEFAULT)}catch(err){}}render()}
+  if(t.classList.contains('p-name')){S.partners[i].name=t.value;fitInput(t,13);if(i===0){try{localStorage.setItem(KEY+':me',t.value.trim()||ME_DEFAULT)}catch(err){}}render()}
   else if(t.type==='range'||t.id.startsWith('psi')){const raw=parse(t.value);let v=DM()?fromDeal(t.type==='range'?Math.round(raw*20)/20:raw):(t.type==='range'?Math.round(raw):r2(raw));S.partners[i].share=Math.max(0,Math.min(maxShare(i),v));normShares();
     if(t.type==='range'){const want=DM()?toDeal(S.partners[i].share):Math.round(S.partners[i].share);if(Math.abs(+t.value-want)>1e-6)t.value=String(want)}render()}
 });
@@ -1214,13 +1228,13 @@ L.addEventListener('click',e=>{
   }
 });
 $('equalBtn').addEventListener('click',()=>{equalSplit();render()});
-L.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;const m=b.dataset.mode;if(m===S.split)return;S.split=m;try{localStorage.setItem('cs-split',m)}catch(err){}
+L.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;const m=b.dataset.mode;if(m===S.split)return;S.split=m;try{localStorage.setItem(KEY+':split',m)}catch(err){}
   if(m==='share')normShares();buildPartners();render()});
 
-$('lang').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('cs-lang',lang)}catch(err){}applyLang()});
+$('lang').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem(KEY+':lang',lang)}catch(err){}applyLang()});
 $('copyTop').addEventListener('click',copy);
 
-/* deal − / + (hold to repeat) */
+/* deal − / + (hold to repeat) */
 const dealStep=v=>10000;
 const stepDeal=d=>{const st=dealStep(d>0?S.deal:Math.max(0,S.deal-1));S.deal=Math.max(0,Math.round((S.deal+d*st)/st)*st);render()};
 function holdRepeat(btn,fn){
@@ -1237,6 +1251,9 @@ holdRepeat($('rateDown'),()=>stepRate(-.25));holdRepeat($('rateUp'),()=>stepRate
 let downloads=null;
 (window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)).then(d=>{downloads=d}).catch(()=>{downloads=null});
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
+let appSt='';const appLabel=()=>{if(appSt)$('exAppT').textContent=tr(appSt==='installed'?'appOpen':'appInstall')};
+if(IN_CLAUDE)window.claude.use('desktop').then(d=>{if(!d||!d.install||d.fs)return;return Promise.resolve(d.install.state()).then(st=>{if(st!=='available'&&st!=='installed')return;appSt=st;appLabel();$('exApp').hidden=false;
+  $('exApp').addEventListener('click',()=>{closeSheet();try{const p=appSt==='installed'&&d.install.open?d.install.open():d.install.request();if(p&&p.catch)p.catch(()=>{})}catch(e){}})})}).catch(()=>{});
 function openSheet(){const na=!downloads&&IN_CLAUDE;$('exPdf').hidden=na;$('exXls').hidden=na;$('exNA').hidden=!na;$('asheet').hidden=false;setTimeout(()=>(na?$('exCopy'):$('exPdf')).focus(),30)}
 const closeSheet=()=>{$('asheet').hidden=true};
 $('exportTop').addEventListener('click',()=>$('asheet').hidden?openSheet():closeSheet());
@@ -1247,15 +1264,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('exCopy').addEventListener('click',()=>{closeSheet();copy()});
 $('exPdf').addEventListener('click',()=>{closeSheet();runExport('pdf')});
 $('exXls').addEventListener('click',()=>{closeSheet();runExport('xlsx')});
+$('xPdf').addEventListener('click',()=>runExport('pdf'));$('xXls').addEventListener('click',()=>runExport('xlsx'));
 
 const today=()=>{const d=new Date();return {de:d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'}),iso:d.toISOString().slice(0,10)}};
 async function runExport(kind){
+  if(!(S.deal>0&&S.rate>0))return;
   if(!downloads&&IN_CLAUDE){toast(tr('exportNA'));return}
   toast(tr('preparing'),null,true);
   let data;
   try{data=kind==='pdf'?await buildPdf():buildXlsx()}catch(err){console.error(err);toast(tr('exportFail'));return}
-  const slug=S.project.trim().normalize('NFC').replace(/[\\/:*?"<>|#%&{}$!'@+`=,;]+/g,'').replace(/\s+/g,'_').slice(0,48);
-  const name=`BlackOak_${lang==='de'?'Provision':'Commission'}_${slug?slug+'_':''}${today().iso}.${kind}`;
+  const base=S.project.trim().normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60);
+  const name='BlackOak '+tr('docName')+(base?' '+base:'')+'.'+kind;
   if(!downloads){await saveLocal(name,data,kind==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return}
   try{await downloads.save({filename:name,data});toast(tr('saved'))}
   catch(e){const c=e&&e.code;toast(c==='declined'?tr('notSaved'):c==='rate_limited'?tr('busy'):tr('exportNA'))}
@@ -1296,11 +1315,14 @@ function visual(s,rtl){
 }
 function logoJpeg(){try{const im=document.querySelector('.tb-logo img'),cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
   g.fillStyle='#000';g.fillRect(0,0,256,256);g.drawImage(im,0,0,256,256);const u=cv.toDataURL('image/jpeg',.92);return atob(u.slice(u.indexOf(',')+1))}catch(e){return null}}
+/* ===PDF-LAYOUT=== */
 function buildPdf(){
-  const c=calc(),n=S.partners.length,rtl=lang==='he',PW=595,PH=842,L=56,R=539,ops=[],used={hr:false,hb:false};
+  // Same order and look as the Excel sheet (Wohnungsankauf-Rechner, 05.12.2026): header, black result band,
+  // I inputs (shaded), II commission step by step, III partner split, company line. One A4 page.
+  // Hebrew: the page is mirrored, Hebrew letters come from the embedded Hebrew subset (HEB_FONTS), text order by visual().
+  const c=calc(),n=S.partners.length,rtl=lang==='he',PW=595,PH=842,L=56,R=539,W=R-L,ops=[],used={hr:false,hb:false},dm=DM();
   const f2=v=>(+v).toFixed(2),MX=x=>rtl?PW-x:x;
   const penc=t=>{let o='';for(const ch of t){const k=wcode(ch);o+=ch==='('||ch===')'||ch==='\\'?'\\'+ch:String.fromCharCode(k)}return o};
-  // draw a string that is already in visual order, left to right from x
   function draw(x,y,v,size,f,gray){
     let i=0;const cs=[...v];
     while(i<cs.length){const h=isHeb(cs[i]);let j=i;while(j<cs.length&&isHeb(cs[j])===h)j++;const part=cs.slice(i,j).join('');
@@ -1312,44 +1334,79 @@ function buildPdf(){
   }
   // x and align are given for German/English; Hebrew mirrors the page
   function T(x,y,s,size,f,gray,align){f=f||'r';const v=visual(s,rtl),w=ptw(v,size,f);let a=align||'l';if(rtl)a=a==='r'?'l':'r';let ax=MX(x);if(a==='r')ax-=w;draw(ax,y,v,size,f,gray||0)}
-  function HL(y,gray,wd){ops.push((gray==null?0.8:gray)+' G '+(wd||0.5)+' w '+L+' '+f2(PH-y)+' m '+R+' '+f2(PH-y)+' l S')}
+  function RECT(x,yTop,w,h,g){ops.push(g+' g '+f2(rtl?PW-x-w:x)+' '+f2(PH-yTop-h)+' '+f2(w)+' '+f2(h)+' re f')}
+  function LN(yy,g,wd){ops.push(g+' G '+wd+' w '+L+' '+f2(PH-yy)+' m '+R+' '+f2(PH-yy)+' l S')}
   function IMG(x,yBottom,sz){ops.push('q '+sz+' 0 0 '+sz+' '+f2(rtl?PW-x-sz:x)+' '+f2(PH-yBottom)+' cm /Im1 Do Q')}
-  const jpg=logoJpeg(),dt=today().de;let y=78;const hx=jpg?L+46:L;
-  // header like the app: square logo, small spaced capitals, wordmark on the lower edge
+  const fit=(s,size,f,maxW,min)=>{while(ptw(s,size,f)>maxW&&size>min)size-=0.25;return size};
+  const cut=(s,size,f,maxW)=>{if(ptw(s,size,f)<=maxW)return s;let t=[...s];while(t.length>1&&ptw(t.join('')+'…',size,f)>maxW)t.pop();return t.join('').trimEnd()+'…'};
+  const UP=s=>rtl?s:s.toUpperCase();
+  const jpg=logoJpeg(),dt=today().de;let y=68;const hx=jpg?L+46:L;
+  const mode=(S.gross?tr('grossMode'):tr('netMode'))+(n>1&&dm?' · '+tr('modeDeal'):'');
+  // header: logo, lab line, wordmark; date and mode on the other side; black line
   if(jpg)IMG(L,y,34);
   const lab='COMMISSION LAB',lw=ptw(lab,7.5,'r')+1.3*(lab.length-1);
   ops.push('BT /F1 7.5 Tf 0.45 g 1.3 Tc '+f2(rtl?PW-hx-lw:hx)+' '+f2(PH-y+26.5)+' Td ('+lab+') Tj 0 Tc ET');
   T(hx,y,'BlackOak Solutions',15,'m');
-  T(R,y,dt,10,'r',0.4,'r');
-  y+=44;T(L,y,tr('sumTitle'),20,'b');
-  y+=20;T(L,y,(S.gross?tr('grossMode'):tr('netMode'))+' · '+tr('rate')+' '+pct(S.rate),10,'r',0.4);
-  const pj=S.project.trim();if(pj){y+=22;T(L,y,tr('project')+': '+pj,12)}
-  y+=28;T(L,y,tr('netComm'),10,'r',0.4);
-  y+=26;const big=money(c.net);T(L,y,big,24,'b');T(L+ptw(big,24,'b')+8,y,'+ '+tr('vat')+' '+pct(S.vat)+' · '+tr('totalGross')+' '+money(c.gross),10,'r',0.4);
-  function section(title){y+=23;T(L,y,lang==='he'?title:title.toUpperCase(),8.5,'b',0.4);y+=7;HL(y,0,0.8)}
-  function rows(list){list.forEach(r=>{y+=14.2;const tot=r[3]==='total';T(L,y,(r[0]?r[0]+'  ':'')+r[1],10,tot?'b':'r');T(R,y,r[2],10,tot?'b':'r',tot||r[3]==='sum'?0:0.3,'r');y+=4.2;HL(y,tot?0:0.85,tot?0.8:0.4)})}
-  section(tr('details'));
-  const vl=tr('vat')+' '+pct(S.vat);
-  rows([['',tr('deal'),money(S.deal)],['×',tr('rate'),pct(S.rate)]].concat(S.gross
-    ?[['=',tr('totalGross'),money(c.gross),'sum'],['-',vl,money(c.vat)],['=',tr('netComm'),money(c.net),'total']]
-    :[['=',tr('netComm'),money(c.net),'sum'],['+',vl,money(c.vat)],['=',tr('totalGross'),money(c.gross),'total']]).concat([['',tr('eff'),pct(c.eff)]]));
+  T(R,y-26.5,dt,8,'r',0.45,'r');
+  T(R,y,UP(mode),7.5,'b',0,'r');
+  y+=11;LN(y,0,0.8);
+  y+=29;T(L,y,UP(tr('sumTitle')),19,'b');
+  const pj=S.project.trim();if(pj){y+=16;const sz=fit(pj,10.5,'r',W,8.5);T(L,y,cut(pj,sz,'r',W),sz,'r',0.4)}
+  y+=14;
+  // black band: net commission large, then three key values
+  const bt=y,bh=127;RECT(L,bt,W,bh,0.043);
+  T(L+11,bt+19,UP(tr('netComm')),7.5,'b',0.7);
+  T(L+11,bt+48,money(c.net),26,'b',0.96);
+  T(L+11,bt+62,mode,8.5,'r',0.7);
+  const third=n>1?[pname(0)+' · '+tr('pNet'),money(c.rows[0].net)]:[tr('eff'),pct(c.eff)];
+  [[tr('vat')+' '+pct(S.vat),money(c.vat)],[tr('totalGross'),money(c.gross)],third].forEach((q,i)=>{
+    const ly=bt+72+i*16;LN(ly,0.23,0.5);T(L+11,ly+11.2,cut(q[0],8.8,'r',W*0.62),8.8,'r',0.7);T(R-11,ly+11.2,q[1],9.6,'b',0.96,'r')});
+  LN(bt+120,0.23,0.5);
+  y=bt+bh;
+  const ROM=['I','II','III','IV'];let sn=0;const RH=9.7,RG=4,FS=8.7;
+  function section(title){y+=19;T(L,y,ROM[sn++]+'    '+UP(title),7.4,'b',0.4);y+=4.6;LN(y,0,0.8)}
+  function irow(lb,val){y+=RH;T(L,y,lb,FS);T(R-8,y,val,FS,'b',0,'r');y+=RG;LN(y,0.85,0.4)}
+  function crow(op,lb,val,tot){if(tot)LN(y,0,0.8);const g=tot||op==='='?0:0.45;y+=tot?RH+2.4:RH;
+    T(L,y,(op?op+'   ':'')+lb,tot?9.6:FS,tot?'b':'r',g);T(R-8,y,val,tot?10.6:FS,tot||op==='='?'b':'r',g,'r');y+=tot?4.8:RG;LN(y,tot?0:0.85,tot?0.8:0.4)}
+  const vl=tr('vat')+' '+pct(S.vat),yes=tr('yes'),no=tr('no');
+  // I inputs
+  section(tr('xIn'));
+  irow(tr('deal'),money(S.deal));irow(tr('rate'),pct(S.rate));irow(tr('inclVat'),S.gross?yes:no);irow(tr('vatRate'),pct(S.vat));
   if(n>1){
-    section(tr('partners')+(DM()?' · '+tr('dealNote'):''));
-    const dm=DM(),sv=k=>r2(c.rows.reduce((a,r)=>a+r[k],0)),hd=[tr('name'),dm?tr('shareDealCol'):tr('share'),tr('pNet'),tr('pVat')+' %',tr('pVat'),tr('pTotal')];
-    const body=c.rows.map((r,i)=>[pname(i),sharePct(r.share),money(r.net),pct(pvat(S.partners[i])),money(r.vat),money(r.gross)]);
-    if(c.open>0)body.push([tr('openShort'),sharePct(c.open),money(c.openNet),'','','']);
-    const foot=[tr('totalShort'),sharePct(sumShares()),money(sv('net')),'',money(sv('vat')),money(sv('gross'))];
-    // columns sized to their widest entry, placed from the right edge with an even gap
-    const cx=[L,0,0,0,0,R];for(let k=5;k>1;k--){const w=Math.max(ptw(hd[k],8,'r'),...body.map(r=>ptw(r[k],9.5,'r')),ptw(foot[k],9.5,'b'));cx[k-1]=cx[k]-w-16}
-    y+=14;hd.forEach((h,i)=>T(cx[i],y,h,8,'r',0.4,i?'r':'l'));
-    y+=5;HL(y,0.85,0.4);
-    const line=(v,f,g)=>{y+=13.4;v.forEach((t,i)=>{if(t!=='')T(cx[i],y,t,9.5,i===0&&f==='r'?'r':f,g,i?'r':'l')});y+=5;HL(y,f==='b'?0:0.85,f==='b'?0.8:0.4)};
-    body.forEach((r,i)=>line(r,'r',i>=c.rows.length?0.45:0));
-    line(foot,'b',0);
+    // partner inputs: name, share (or % of the deal value), VAT rate; shaded where the value is an input
+    const cS=400,cV=R-8;
+    y+=8;RECT(L,y+0.4,W,14.6,0.95);y+=10.2;T(L+8,y,tr('partners'),7.3,'b',0.4);T(cS,y,dm?tr('shareDealCol'):tr('share'),7.3,'b',0.4,'r');T(cV,y,tr('pVat'),7.3,'b',0.4,'r');y+=4.8;LN(y,0.85,0.4);
+    S.partners.forEach((p,i)=>{const shIn=n>2||i===0,vIn=p.vat!=='same';
+      
+      y+=RH;T(L+8,y,cut(pname(i),FS,'r',300-L-14),FS,'r');T(cS,y,sharePct(p.share),FS,'r',shIn?0:0.45,'r');
+      T(cV,y,pct(pvat(p))+(vIn?'':' · '+tr('vatSame')),FS,'r',vIn?0:0.45,'r');y+=RG;LN(y,0.85,0.4)});
   }
-  // company stamp, version A, at the foot of the page
-  if(jpg){IMG(L,818,26);ops.push('0.2 G 0.9 w '+f2(MX(L+31))+' '+f2(PH-818)+' m '+f2(MX(L+31))+' '+f2(PH-792)+' l S')}
-  const sx=jpg?L+36:L;T(sx,800,STAMP[0],8.5,'b');T(sx,809.5,STAMP[1],7,'r',0.3);T(sx,818,STAMP[2],7,'r',0.3);T(R,818,APP,7,'r',0.45,'r');
+  y+=9.5;T(L,y,tr('xNote'),7,'r',0.45);
+  // II commission step by step
+  section(tr('commH'));
+  crow('',tr('deal'),money(S.deal));crow('×',tr('rate'),pct(S.rate));
+  if(S.gross){crow('=',tr('totalGross'),money(c.gross));crow('−',vl,money(c.vat));crow('',tr('netComm'),money(c.net),1)}
+  else{crow('=',tr('netComm'),money(c.net));crow('+',vl,money(c.vat));crow('',tr('totalGross'),money(c.gross),1)}
+  crow('',tr('eff'),pct(c.eff));
+  // III partner split
+  if(n>1){
+    section(tr('splitTitle')+(dm?' · '+tr('modeDeal'):''));
+    const sv=k=>r2(c.rows.reduce((a,r)=>a+r[k],0));
+    const hd=[tr('name'),dm?tr('shareDealCol'):tr('share'),tr('pNet'),tr('pVat'),tr('pTotal')];
+    const body=c.rows.map((r,i)=>[pname(i),sharePct(r.share),money(r.net),money(r.vat),money(r.gross)]);
+    const foot=[tr('totalShort'),sharePct(sumShares()),money(sv('net')),money(sv('vat')),money(sv('gross'))];
+    const openRow=c.open>0?[tr('openShort'),sharePct(c.open),money(c.openNet),'','']:null;
+    // columns sized to their widest entry, placed from the right edge with an even gap
+    const cx=[L+8,0,0,0,R-8];for(let k=4;k>1;k--){const w=Math.max(ptw(hd[k],7.3,'b'),...body.map(r=>ptw(r[k],FS,'r')),ptw(foot[k],FS,'b'));cx[k-1]=cx[k]-w-16}
+    const nameW=cx[1]-Math.max(ptw(hd[1],7.3,'b'),...body.map(r=>ptw(r[1],FS,'r')))-cx[0]-12;
+    RECT(L,y+0.4,W,14.6,0.95);y+=10.2;hd.forEach((h,i)=>T(cx[i],y,h,7.3,'b',0.4,i?'r':'l'));y+=4.8;LN(y,0.85,0.4);
+    body.forEach((r,i)=>{const b=false;y+=RH;r.forEach((t,k)=>T(cx[k],y,k?t:cut(t,FS,b?'b':'r',nameW),FS,b?'b':'r',0,k?'r':'l'));y+=RG;LN(y,0.85,0.4)});
+    if(openRow){y+=RH;openRow.forEach((t,k)=>{if(t)T(cx[k],y,t,FS,'r',0.45,k?'r':'l')});y+=RG;LN(y,0.85,0.4)}
+    LN(y,0,0.8);y+=RH+2.4;foot.forEach((t,k)=>T(cx[k],y,t,k?FS+0.6:9.6,'b',0,k?'r':'l'));y+=4.8;LN(y,0,0.8);
+  }
+  buildPdf.end=y;
+  // company line at the foot of the page (no logo stamp, as in the calculator)
+  LN(796,0,0.8);T(L,808,STAMP[0],8,'b');T(L,818,STAMP[1]+' · '+STAMP[2].replace(' - ',' · '),7,'r',0.4);
   // ---- assemble ----
   const O=[];const id=()=>{O.push('');return O.length};const set=(k,b)=>{O[k-1]=b};
   const cat=id(),pages=id(),page=id(),cont=id(),fonts={};
@@ -1381,76 +1438,183 @@ function buildPdf(){
 }
 
 /* ---------- XLSX: hand-built workbook with styles and live formulas ---------- */
+/* ===XLSX=== */
+function logoPng(){try{const im=document.querySelector('.tb-logo img'),cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
+  g.fillStyle='#000';g.fillRect(0,0,256,256);g.drawImage(im,0,0,256,256);const b=atob(cv.toDataURL('image/png').split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}catch(e){return null}}
+const xesc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function buildXlsx(){
-  const c=calc(),n=S.partners.length,dt=today().de;
-  const xe=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-  const rows={};const put=(ref,cell)=>{const r=+ref.match(/\d+/)[0];(rows[r]=rows[r]||[]).push([ref,cell])};
-  const str=(ref,v,s=0)=>put(ref,`<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${xe(v)}</t></is></c>`);
-  const num=(ref,v,s=0)=>put(ref,`<c r="${ref}" s="${s}"><v>${v}</v></c>`);
-  const fx=(ref,f,v,s=0)=>put(ref,`<c r="${ref}" s="${s}"><f>${xe(f)}</f><v>${v}</v></c>`);
-  // styles: 1 title, 2 grey, 3 money, 4 pct, 5 header, 6 money-total, 7 label-total, 8 pct-total, 9 money-input, 10 pct-input, 11 int-input, 12 bold label
-  str('A1',APP,1);
-  str('A2',tr('sumTitle')+(S.project.trim()?' · '+tr('project')+': '+S.project.trim():'')+' · '+dt,2);
-  str('A4',tr('deal'));num('B4',S.deal,9);
-  str('A5',tr('rate'));num('B5',S.rate/100,10);
-  str('A6',tr('incl01'));num('B6',S.gross?1:0,11);
-  str('A7',tr('vatRate'));num('B7',S.vat/100,10);
-  str('A3',tr('inputs'),2);
-  str('A9',tr('netComm'),12);fx('B9','IF(B6=1,B4*B5/(1+B7),B4*B5)',c.net,3);
-  str('A10',tr('vat'));fx('B10','B9*B7',c.vat,3);
-  str('A11',tr('totalGross'),7);fx('B11','B9+B10',c.gross,6);
-  str('A12',tr('eff'));fx('B12','IF(B4=0,0,B9/B4)',c.eff/100,4);
-  const H=14,dm=DM();[tr('name'),dm?tr('shareDealCol'):tr('share'),tr('pNet'),tr('pVat')+' %',tr('pVat'),tr('pTotal')].forEach((h,k)=>str('ABCDEF'[k]+H,h,5));
-  const first=H+1,last=H+n;
-  c.rows.forEach((r,i)=>{const R=first+i;
-    str('A'+R,pname(i),i?0:12);
-    const r8=x=>Math.round(x*1e8)/1e8;
-    if(dm){if(n===2&&i===1)fx('B'+R,`$B$5-B${first}`,r8(toDeal(r.share)/100),4);else num('B'+R,r8(toDeal(r.share)/100),10);
-      fx('C'+R,`IF($B$6=1,$B$4*B${R}/(1+$B$7),$B$4*B${R})`,r.net,3)}
-    else{if(n===2&&i===1)fx('B'+R,`1-B${first}`,r.share/100,4);else num('B'+R,r.share/100,10);
-      fx('C'+R,`$B$9*B${R}`,r.net,3)}num('D'+R,pvat(S.partners[i])/100,10);fx('E'+R,`C${R}*D${R}`,r.vat,3);fx('F'+R,`C${R}+E${R}`,r.gross,3)});
-  const T=last+1,sm=k=>r2(c.rows.reduce((a,r)=>a+r[k],0)),bs=Math.round(c.rows.reduce((a,r)=>a+(dm?toDeal(r.share):r.share),0)/100*1e8)/1e8;
-  str('A'+T,tr('totalShort'),7);fx('B'+T,`SUM(B${first}:B${last})`,bs,8);fx('C'+T,`SUM(C${first}:C${last})`,sm('net'),6);str('D'+T,'',7);fx('E'+T,`SUM(E${first}:E${last})`,sm('vat'),6);fx('F'+T,`SUM(F${first}:F${last})`,sm('gross'),6);
-  let LG=T+2;
-  if(c.open>0){str('A'+(T+1),tr('openShort'),2);fx('B'+(T+1),dm?`$B$5-B${T}`:`1-B${T}`,Math.round((dm?S.rate/100:1)*1e8-bs*1e8)/1e8,4);fx('C'+(T+1),`$B$9-C${T}`,c.openNet,3);LG=T+3}
-  const colN=ref=>{const L=ref.match(/[A-Z]+/)[0];return L.charCodeAt(0)};
-  const sd=Object.keys(rows).map(Number).sort((a,b)=>a-b).map(r=>`<row r="${r}">${rows[r].sort((a,b)=>colN(a[0])-colN(b[0])).map(x=>x[1]).join('')}</row>`).join('');
-  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"${lang==='he'?' rightToLeft="1"':''}/></sheetViews><cols><col min="1" max="1" width="40" customWidth="1"/><col min="2" max="3" width="18" customWidth="1"/><col min="4" max="4" width="10" customWidth="1"/><col min="5" max="6" width="18" customWidth="1"/></cols><sheetData>${sd}</sheetData><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>`;
-  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;€ &quot;#,##0.00"/></numFmts>
-<fonts count="4"><font><sz val="10"/><name val="Century Gothic"/></font><font><b/><sz val="14"/><name val="Century Gothic"/></font><font><sz val="9"/><color rgb="FF6E6E73"/><name val="Century Gothic"/></font><font><b/><sz val="10"/><name val="Century Gothic"/></font></fonts>
-<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDEDED"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF4F4F4"/><bgColor indexed="64"/></patternFill></fill></fills>
-<borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FF1C1C1E"/></bottom><diagonal/></border><border><left/><right/><top style="thin"><color rgb="FF1C1C1E"/></top><bottom/><diagonal/></border></borders>
-<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="13"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="3" fillId="0" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="2" xfId="0" applyFont="1" applyBorder="1"/><xf numFmtId="10" fontId="3" fillId="0" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/><xf numFmtId="10" fontId="0" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/><xf numFmtId="1" fontId="0" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>
-<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
-  const files={
-    '[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
-    '_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
-    'xl/workbook.xml':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="${xe(tr('sheet'))}" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`,
-    'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
-    'xl/worksheets/sheet1.xml':sheet,
-    'xl/styles.xml':styles
-  };
+  // Built like the calculator's sheet (05.12.2026): one A4 page, header with the logo, black band, I inputs (shaded,
+  // the only cells to edit), II commission, III partner split. Every value outside I is a live formula on the inputs.
+  const c=calc(),n=S.partners.length,rtl=lang==='he',dm=DM();
+  const INK='0B0B0B',GREY='666561',LINE='D9D7D0',SOFT='F3F2EE',ON='F5F5F3',QUIET='B5AFA3',DLINE='3A3A38';
+  const EUR='"€ "#,##0.00',P2='0.00" %"',PV=Number.isInteger(S.vat)?'0" %"':'0.0" %"',YN='"'+tr('yes')+'";"'+tr('yes')+'";"'+tr('no')+'"';
+  const fonts=[],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],borders=[],nfs=[],xfs=[],cache={};
+  const ix=(a,x)=>{let i=a.indexOf(x);if(i<0){a.push(x);i=a.length-1}return i};
+  const sd=(tag,cl)=>cl?'<'+tag+' style="'+(cl[1]||'thin')+'"><color rgb="FF'+cl[0]+'"/></'+tag+'>':'<'+tag+'/>';
+  // right-to-left sheet: left and right swap, so the layout mirrors like the page
+  const H_=h=>rtl?(h==='right'?'left':h==='left'||!h?'right':h):(h||'left');
+  function st(o){const k=JSON.stringify(o);if(cache[k]!=null)return cache[k];
+    const f=ix(fonts,'<font>'+(o.b?'<b/>':'')+'<sz val="'+(o.sz||10)+'"/><color rgb="FF'+(o.c||INK)+'"/><name val="'+(o.f||'Century Gothic')+'"/></font>');
+    const fl=o.fill?ix(fills,'<fill><patternFill patternType="solid"><fgColor rgb="FF'+o.fill+'"/><bgColor indexed="64"/></patternFill></fill>'):0;
+    const bd=ix(borders,'<border><left/><right/>'+sd('top',o.top)+sd('bottom',o.bot)+'<diagonal/></border>');
+    const nf=o.nf?164+ix(nfs,o.nf):0;
+    xfs.push('<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fl+'" borderId="'+bd+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+H_(o.h)+'" vertical="'+(o.v||'center')+'"'+(o.ind?' indent="'+o.ind+'"':'')+(o.wrap?' wrapText="1"':'')+(o.shrink?' shrinkToFit="1"':'')+'/></xf>');
+    return cache[k]=xfs.length-1}
+  st({});
+  const rows=[],merges=[],at={},COLS='BCDEF'.split('');
+  const mix=(a,b)=>Object.assign({},a,b||{});
+  // Hebrew text: Century Gothic has no Hebrew letters, so Hebrew cells name Arial (installed with every Excel)
+  const heb=v=>typeof v==='string'&&/[֐-׿]/.test(v);
+  function line(h,base,m){m=m||{};const cl={};COLS.forEach(Lc=>{const x=m[Lc]||{};let o=mix(base,x.o);if(heb(x.v)&&!o.f)o=mix(o,{f:'Arial'});cl[Lc]={v:x.v,f:x.f,s:st(o)}});rows.push({h,c:cl});return rows.length}
+  const gap=h=>{rows.push({h,c:{}});return rows.length};
+  const span=(rn,a,b)=>merges.push(a+rn+':'+b+rn);
+  const R=k=>()=>typeof at[k]==='string'?at[k]:'$F$'+at[k];
+  const Fm=fn=>()=>fn(k=>typeof at[k]==='string'?at[k]:'$F$'+at[k]);
+  const dateS=today().de,valid=[],UP=s=>rtl?s:s.toUpperCase();
+  const mode=(S.gross?tr('grossMode'):tr('netMode'))+(n>1&&dm?' · '+tr('modeDeal'):'');
+
+  gap(10);
+  line(17,{},{B:{v:'COMMISSION LAB',o:{sz:8,c:GREY,ind:7,v:'top',f:'Century Gothic'}},F:{v:dateS,o:{sz:8,c:GREY,h:'right',v:'top'}}});
+  line(23,{},{B:{v:'BlackOak Solutions',o:{sz:14,b:1,f:'Montserrat',ind:7,v:'bottom'}},F:{v:UP(mode),o:{sz:8,b:1,h:'right',v:'bottom'}}});
+  line(9,{bot:[INK]});
+  gap(18);
+  span(line(32,{},{B:{v:UP(tr('sumTitle')),o:{sz:20,b:1}}}),'B','F');
+  span(line(18,{},{B:{v:S.project.trim(),o:{sz:11,c:GREY}}}),'B','F');
+  gap(12);
+
+  const BAND={fill:INK,c:ON};
+  line(12,BAND);
+  line(16,BAND,{B:{v:UP(tr('netComm')),o:{sz:8,b:1,c:QUIET,ind:1}}});
+  span(line(46,BAND,{B:{v:c.net,f:R('net'),o:{sz:30,b:1,nf:EUR,ind:1}}}),'B','D');
+  line(16,BAND,{B:{v:mode,o:{sz:9,c:QUIET,ind:1}}});
+  line(10,BAND);
+  const SB=mix(BAND,{top:[DLINE]});
+  const stat=(lb,key,v,nf)=>line(22,SB,{B:{v:lb,o:{sz:9.5,c:QUIET,ind:1}},F:{v,f:R(key),o:{sz:11,b:1,h:'right',nf:nf||EUR,ind:1}}});
+  stat(tr('vat')+' '+pct(S.vat),'vatAmt',c.vat);stat(tr('totalGross'),'gross',c.gross);
+  if(n>1)stat(pname(0)+' · '+tr('pNet'),'pnet0',c.rows[0].net);else stat(tr('eff'),'eff',c.eff,P2);
+  line(10,mix(BAND,{top:[DLINE]}));
+  gap(20);
+
+  let secNo=0;const ROM=['I','II','III','IV'];
+  const sec=(title,note)=>line(19,{bot:[INK]},{B:{v:ROM[secNo++]+'    '+UP(title),o:{sz:8.5,b:1,c:GREY}},F:{v:note||'',o:{sz:8,c:GREY,h:'right'}}});
+  function inp(key,lb,v,nf,lo,hi,whole){at[key]=line(22,{bot:[LINE]},{B:{v:lb},F:{v,o:{nf,h:'right',b:1,ind:1}}});if(lo!=null)valid.push(['F'+at[key],lo,hi,lb,whole])}
+  function calcRow(key,op,lb,v,f,nf,tot){at[key]=line(tot?27:22,tot?{top:[INK],bot:[INK]}:{bot:[LINE]},{B:{v:(op?op+'   ':'')+lb,o:tot?{b:1,sz:11}:(op==='='?{}:{c:GREY})},F:{v,f,o:mix({nf:nf||EUR,h:'right',ind:1},tot?{b:1,sz:13}:(op==='='?{b:1}:{c:GREY}))}})}
+
+  // I inputs
+  sec(tr('xIn'));
+  inp('deal',tr('deal'),S.deal,EUR,0,1e10);
+  inp('rate',tr('rate'),S.rate,P2,0,100);
+  inp('incl',tr('inclVat'),S.gross?1:0,YN,0,1,1);
+  inp('vat',tr('vatRate'),S.vat,PV,0,100);
+  const shCol=[],pvCol=[],nmCol=[];
+  if(n>1){
+    gap(14);
+    const TH={fill:SOFT,sz:8.5,b:1,c:GREY,bot:[LINE]};
+    line(22,TH,{B:{v:tr('partners'),o:{ind:1}},D:{v:dm?tr('shareDealCol'):tr('share'),o:{h:'right'}},F:{v:tr('pVat'),o:{h:'right',ind:1}}});
+    S.partners.forEach((p,i)=>{const rn=rows.length+1,shIn=n>2||i===0,vIn=p.vat!=='same';
+      const shF=shIn?null:(()=>(dm?'$F$'+at.rate:'100')+'-'+shCol[0]);
+      line(22,{bot:[LINE]},{B:{v:pname(i),o:{ind:1,shrink:1}},
+        D:{v:+(dm?toDeal(p.share):p.share).toFixed(dm?4:2),f:shF,o:shIn?{nf:P2,h:'right'}:{nf:P2,h:'right',c:GREY}},
+        F:{v:pvat(p),f:vIn?null:R('vat'),o:vIn?{nf:PV,h:'right',ind:1}:{nf:PV,h:'right',c:GREY,ind:1}}});
+      nmCol.push('$B$'+rn);shCol.push('$D$'+rn);pvCol.push('$F$'+rn);
+      if(shIn)valid.push(['D'+rn,0,100,dm?tr('shareDealCol'):tr('share')]);if(vIn)valid.push(['F'+rn,0,100,tr('pVat')]);});
+  }
+  span(line(17,{},{B:{v:tr('xNote'),o:{sz:8,c:GREY}}}),'B','F');
+  gap(16);
+
+  // II commission
+  sec(tr('commH'));
+  calcRow('w1','',tr('deal'),S.deal,R('deal'));
+  calcRow('w2','×',tr('rate'),S.rate,R('rate'),P2);
+  const NET=k=>'ROUND(IF('+k('incl')+'=1,'+k('deal')+'*'+k('rate')+'/100/(1+'+k('vat')+'/100),'+k('deal')+'*'+k('rate')+'/100),2)';
+  const vlb=tr('vat')+' '+pct(S.vat);
+  if(S.gross){
+    calcRow('gross','=',tr('totalGross'),c.gross,Fm(k=>k('net')+'+'+k('vatAmt')));
+    calcRow('vatAmt','−',vlb,c.vat,Fm(k=>'ROUND('+k('net')+'*'+k('vat')+'/100,2)'));
+    calcRow('net','',tr('netComm'),c.net,Fm(NET),EUR,1);
+  }else{
+    calcRow('net','=',tr('netComm'),c.net,Fm(NET));
+    calcRow('vatAmt','+',vlb,c.vat,Fm(k=>'ROUND('+k('net')+'*'+k('vat')+'/100,2)'));
+    calcRow('gross','',tr('totalGross'),c.gross,Fm(k=>k('net')+'+'+k('vatAmt')),EUR,1);
+  }
+  calcRow('eff','',tr('eff'),c.eff,Fm(k=>'IF('+k('deal')+'=0,0,'+k('net')+'/'+k('deal')+'*100)'),P2);
+  gap(16);
+
+  // III partner split (live formulas, the BlackOak row is marked by a rule that follows its name)
+  let t0=0,t1=0;
+  if(n>1){
+    sec(tr('splitTitle')+(dm?' · '+tr('modeDeal'):''));
+    const TH={fill:SOFT,sz:8.5,b:1,c:GREY,h:'right',bot:[LINE]};
+    line(24,TH,{B:{v:tr('name'),o:{h:'left',ind:1}},C:{v:dm?tr('shareDealCol'):tr('share')},D:{v:tr('pNet')},E:{v:tr('pVat')},F:{v:tr('pTotal'),o:{ind:1}}});
+    // share of the commission in percent, whatever the split mode
+    const SH=i=>dm?'('+shCol[i]+'/'+'$F$'+at.rate+'*100)':shCol[i];
+    const others=i=>shCol.map((x,k)=>k===i?null:SH(k)).filter(Boolean).join('+');
+    const netRows=[];t0=rows.length+1;
+    c.rows.forEach((r,i)=>{const rn=rows.length+1;netRows.push('$D$'+rn);
+      const netF=i===0?Fm(k=>'IF(ABS('+SH(0)+'+'+others(0)+'-100)<0.005,'+k('net')+'-('+c.rows.map((_,j)=>j?'ROUND('+k('net')+'*'+SH(j)+'/100,2)':null).filter(Boolean).join('+')+'),ROUND('+k('net')+'*'+SH(0)+'/100,2))')
+                         :Fm(k=>'ROUND('+k('net')+'*'+SH(i)+'/100,2)');
+      line(22,{bot:[LINE],h:'right'},{B:{v:pname(i),f:()=>nmCol[i].replace(/\$/g,''),o:{h:'left',ind:1,shrink:1}},C:{v:+(dm?toDeal(r.share):r.share).toFixed(dm?4:2),f:()=>shCol[i],o:{nf:P2}},
+        D:{v:r.net,f:netF,o:{nf:EUR}},E:{v:r.vat,f:()=>'ROUND(D'+rn+'*'+pvCol[i]+'/100,2)',o:{nf:EUR}},F:{v:r.gross,f:()=>'D'+rn+'+E'+rn,o:{nf:EUR,ind:1}}});
+      if(i===0)at.pnet0='$D$'+rn;});
+    t1=rows.length;
+    if(c.open>0){const rn=rows.length+1;line(22,{bot:[LINE],h:'right',c:GREY},{B:{v:tr('openShort'),o:{h:'left',ind:1}},C:{v:+(dm?toDeal(c.open):c.open).toFixed(dm?4:2),f:()=>(dm?'$F$'+at.rate:'100')+'-('+shCol.join('+')+')',o:{nf:P2}},
+      D:{v:c.openNet,f:Fm(k=>k('net')+'-SUM(D'+t0+':D'+t1+')'),o:{nf:EUR}}})}
+    const lastP=rows.length;
+    line(27,{top:[INK],bot:[INK],h:'right',b:1},{B:{v:tr('totalShort'),o:{h:'left',ind:1,sz:11}},C:{v:+(dm?toDeal(sumShares()):sumShares()).toFixed(dm?4:2),f:()=>'SUM(C'+t0+':C'+t1+')',o:{nf:P2}},
+      D:{v:r2(c.rows.reduce((a,r)=>a+r.net,0)),f:()=>'SUM(D'+t0+':D'+t1+')',o:{nf:EUR}},E:{v:r2(c.rows.reduce((a,r)=>a+r.vat,0)),f:()=>'SUM(E'+t0+':E'+t1+')',o:{nf:EUR}},
+      F:{v:r2(c.rows.reduce((a,r)=>a+r.gross,0)),f:()=>'SUM(F'+t0+':F'+t1+')',o:{nf:EUR,ind:1,sz:12}}});
+    gap(16);
+  }
+  line(18,{top:[INK]},{B:{v:'BlackOak Solutions GmbH',o:{sz:8.5,b:1,v:'bottom'}}});
+  span(line(15,{},{B:{v:'Lichtenauergasse 6/8, 1020 Wien · FN 659435 h · UID ATU82434849',o:{sz:8,c:GREY}}}),'B','F');
+  const last=gap(8);
+
+  const data=rows.map((rw,i)=>{const rn=i+1;return '<row r="'+rn+'" ht="'+rw.h+'" customHeight="1">'+COLS.map(Lc=>{const cl=rw.c[Lc];if(!cl)return '';const id=Lc+rn,f=typeof cl.f==='function'?cl.f():cl.f;
+    if(f){const isS=typeof cl.v==='string';return '<c r="'+id+'" s="'+cl.s+'"'+(isS?' t="str"':'')+'><f>'+xesc(f)+'</f>'+(typeof cl.v==='number'&&isFinite(cl.v)?'<v>'+cl.v+'</v>':isS?'<v>'+xesc(cl.v)+'</v>':'')+'</c>'}
+    if(typeof cl.v==='number')return '<c r="'+id+'" s="'+cl.s+'"><v>'+cl.v+'</v></c>';
+    if(cl.v!=null&&cl.v!=='')return '<c r="'+id+'" t="inlineStr" s="'+cl.s+'"><is><t xml:space="preserve">'+xesc(cl.v)+'</t></is></c>';
+    return '<c r="'+id+'" s="'+cl.s+'"/>'}).join('')+'</row>'}).join('');
+  const qa=s=>xesc(s).replace(/"/g,'&quot;');
+  const HX='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',O='http://schemas.openxmlformats.org/officeDocument/2006/relationships',K='http://schemas.openxmlformats.org/package/2006/';
+  const png=logoPng();
+  const dv=valid.map(([ref,lo,hi,lb,whole])=>'<dataValidation type="'+(whole?'whole':'decimal')+'" operator="between" allowBlank="0" showErrorMessage="1" errorTitle="'+qa(lb)+'" error="'+qa(tr('xRange').replace('{a}',lo).replace('{b}',hi>=1e10?'10.000.000.000':hi))+'" sqref="'+ref+'"><formula1>'+lo+'</formula1><formula2>'+hi+'</formula2></dataValidation>').join('');
+  const cf=false?'<conditionalFormatting sqref="B'+t0+':F'+t1+'"><cfRule type="expression" dxfId="0" priority="1"><formula>$B'+t0+'='+nmCol[0]+'</formula></cfRule></conditionalFormatting>':'';
+  const sheet=HX+'<worksheet xmlns="'+M+'" xmlns:r="'+O+'"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0"'+(rtl?' rightToLeft="1"':'')+' workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>'+
+    '<cols><col min="1" max="1" width="2.6" customWidth="1"/><col min="2" max="2" width="36" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="18" customWidth="1"/><col min="5" max="5" width="16" customWidth="1"/><col min="6" max="6" width="20" customWidth="1"/><col min="7" max="7" width="2.6" customWidth="1"/></cols>'+
+    '<sheetData>'+data+'</sheetData><mergeCells count="'+merges.length+'">'+merges.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>'+cf+
+    (valid.length?'<dataValidations count="'+valid.length+'">'+dv+'</dataValidations>':'')+
+    '<printOptions horizontalCentered="1"/><pageMargins left="0.5" right="0.5" top="0.55" bottom="0.55" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="1"/>'+(png?'<drawing r:id="rId1"/>':'')+'</worksheet>';
+  const styles=HX+'<styleSheet xmlns="'+M+'">'+(nfs.length?'<numFmts count="'+nfs.length+'">'+nfs.map((f,i)=>'<numFmt numFmtId="'+(164+i)+'" formatCode="'+qa(f)+'"/>').join('')+'</numFmts>':'')+
+    '<fonts count="'+fonts.length+'">'+fonts.join('')+'</fonts><fills count="'+fills.length+'">'+fills.join('')+'</fills><borders count="'+borders.length+'">'+borders.join('')+'</borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+xfs.length+'">'+xfs.join('')+'</cellXfs>'+
+    '<dxfs count="1"><dxf><font><b/></font><fill><patternFill><bgColor rgb="FFE9E7E0"/></patternFill></fill></dxf></dxfs></styleSheet>';
+  const files=[
+    {name:'[Content_Types].xml',data:HX+'<Types xmlns="'+K+'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+(png?'<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>':'')+'</Types>'},
+    {name:'_rels/.rels',data:HX+'<Relationships xmlns="'+K+'relationships"><Relationship Id="rId1" Type="'+O+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',data:HX+'<workbook xmlns="'+M+'" xmlns:r="'+O+'"><bookViews><workbookView/></bookViews><sheets><sheet name="BlackOak" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">BlackOak!$A$1:$G$'+last+'</definedName></definedNames><calcPr fullCalcOnLoad="1"/></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',data:HX+'<Relationships xmlns="'+K+'relationships"><Relationship Id="rId1" Type="'+O+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+O+'/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml',data:styles},
+    {name:'xl/worksheets/sheet1.xml',data:sheet}];
+  if(png){const DR='http://schemas.openxmlformats.org/drawingml/2006/';files.push(
+    {name:'xl/worksheets/_rels/sheet1.xml.rels',data:HX+'<Relationships xmlns="'+K+'relationships"><Relationship Id="rId1" Type="'+O+'/drawing" Target="../drawings/drawing1.xml"/></Relationships>'},
+    {name:'xl/drawings/_rels/drawing1.xml.rels',data:HX+'<Relationships xmlns="'+K+'relationships"><Relationship Id="rId1" Type="'+O+'/image" Target="../media/image1.png"/></Relationships>'},
+    {name:'xl/drawings/drawing1.xml',data:HX+'<xdr:wsDr xmlns:xdr="'+DR+'spreadsheetDrawing" xmlns:a="'+DR+'main" xmlns:r="'+O+'"><xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="508000" cy="508000"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="BlackOak Solutions" descr="BlackOak Solutions"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="508000" cy="508000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>'},
+    {name:'xl/media/image1.png',data:png});}
   return zipStore(files);
 }
-/* minimal ZIP writer (stored, no compression) */
-const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
-const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+/* ZIP writer from the calculator: stored, no compression, text or bytes */
+const CRC=(()=>{const tb=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;tb[n]=c>>>0}return tb})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
 function zipStore(files){
-  const enc=new TextEncoder(),chunks=[],central=[];let off=0;
-  const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
-  for(const [name,content] of Object.entries(files)){
-    const nb=enc.encode(name),data=enc.encode(content),crc=crc32(data);
-    const head=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0)]);
-    chunks.push(head,nb,data);
-    central.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
-    off+=head.length+nb.length+data.length;
-  }
-  const cdSize=central.reduce((a,b)=>a+b.length,0),cnt=Object.keys(files).length;
-  const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(cnt),...u16(cnt),...u32(cdSize),...u32(off),...u16(0)]);
-  const all=[...chunks,...central,end],out=new Uint8Array(all.reduce((a,b)=>a+b.length,0));let o=0;for(const p of all){out.set(p,o);o+=p.length}return out;
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const hdr=a=>{const b=new Uint8Array(a.reduce((s,x)=>s+x[1],0)),v=new DataView(b.buffer);let p=0;a.forEach(x=>{if(x[1]===2)v.setUint16(p,x[0],true);else v.setUint32(p,x[0],true);p+=x[1]});return b};
+  files.forEach(f=>{const nm=enc.encode(f.name),d=f.data instanceof Uint8Array?f.data:enc.encode(f.data),cr=crc32(d);
+    const lh=hdr([[0x04034b50,4],[20,2],[0x0800,2],[0,2],[0,2],[33,2],[cr,4],[d.length,4],[d.length,4],[nm.length,2],[0,2]]);
+    cd.push(hdr([[0x02014b50,4],[20,2],[20,2],[0x0800,2],[0,2],[0,2],[33,2],[cr,4],[d.length,4],[d.length,4],[nm.length,2],[0,2],[0,2],[0,2],[0,2],[0,4],[off,4]]),nm);
+    parts.push(lh,nm,d);off+=lh.length+nm.length+d.length});
+  const cdLen=cd.reduce((s,x)=>s+x.length,0);
+  const end=hdr([[0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[cdLen,4],[off,4],[0,2]]);
+  const all=parts.concat(cd,[end]),u=new Uint8Array(all.reduce((s,x)=>s+x.length,0));let p=0;all.forEach(x=>{u.set(x,p);p+=x.length});return u;
 }
 $('resetTop').addEventListener('click',reset);$('resetBottom').addEventListener('click',reset);
 $('sheetDone').addEventListener('click',()=>{$('sheet').hidden=true});
@@ -1460,8 +1624,16 @@ const onScroll=()=>{const r=$('bigTitle').getBoundingClientRect();$('toolbar').c
 addEventListener('scroll',onScroll,{passive:true});
 
 applyLang();onScroll();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-{const R=document.documentElement;const fitH1=()=>{const h=$('bigTitle');h.style.fontSize='';if(R.classList.contains('void'))fitGroup([h])};addEventListener('resize',fitH1);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitH1);$('lang').addEventListener('change',()=>setTimeout(fitH1,40));const fmtSub=()=>{const e=document.querySelector('.hero .sub'),t=tr('sub'),i=t.indexOf(':');if(R.classList.contains('void')&&i>0){e.innerHTML='<em>'+esc(t.slice(0,i+1))+'</em><span>'+esc(t.slice(i+1).trim())+'</span>'}else e.innerHTML='<em>'+esc(t)+'</em>'};$('lang').addEventListener('change',()=>setTimeout(fmtSub,0));fitH1();fmtSub();}
+if(!window.claude&&'serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* title always on one line; wordmark and lab line shrink on very narrow phones (fitTitle from the calculator) */
+function fitTitle(){const h=document.querySelector('.hero h1');h.style.whiteSpace='nowrap';h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+0.5&&f>16){f-=0.5;h.style.fontSize=f+'px'}
+  const bx=document.querySelector('.tb-brand'),nb=bx.querySelector('b'),sm=bx.querySelector('small');nb.style.fontSize='';sm.style.fontSize='';sm.style.letterSpacing='';let g=parseFloat(getComputedStyle(nb).fontSize),q=parseFloat(getComputedStyle(sm).fontSize);
+  while(nb.scrollWidth>bx.clientWidth+0.5&&g>12){g-=0.5;nb.style.fontSize=g+'px'}
+  while(sm.scrollWidth>bx.clientWidth+0.5&&q>7.5){q-=0.5;sm.style.fontSize=q+'px';sm.style.letterSpacing='.08em'}}
+function refit(){fitTitle();fitAll()}
+addEventListener('resize',fitTitle);$('lang').addEventListener('change',()=>setTimeout(refit,0));
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',refit);
+addEventListener('load',refit);[300,1200,3000].forEach(ms=>setTimeout(refit,ms));fitTitle();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitAll());
 </script>
 </body>
