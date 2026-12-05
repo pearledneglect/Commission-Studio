@@ -941,8 +941,8 @@ const toDeal=sh=>sh*S.rate/100, fromDeal=dp=>S.rate>0?dp/S.rate*100:0;
 const rs=x=>S.split==='deal'?Math.round(x*1e9)/1e9:r2(x);
 const nfp3=new Intl.NumberFormat('de-DE',{maximumFractionDigits:3});
 const sharePct=sh=>DM()?nfp3.format(r2(toDeal(sh)*1000)/1000)+' %':pct(sh);
-let lang='he';
-try{const l=localStorage.getItem(KEY+':lang');if(l&&T[l])lang=l}catch(e){}
+const SYS=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase();
+let lang=SYS==='iw'?'he':T[SYS]?SYS:'en';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const tr=k=>T[lang][k]??T.en[k]??k;
@@ -1231,7 +1231,7 @@ $('equalBtn').addEventListener('click',()=>{equalSplit();render()});
 L.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;const m=b.dataset.mode;if(m===S.split)return;S.split=m;try{localStorage.setItem(KEY+':split',m)}catch(err){}
   if(m==='share')normShares();buildPartners();render()});
 
-$('lang').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem(KEY+':lang',lang)}catch(err){}applyLang()});
+$('lang').addEventListener('change',e=>{lang=e.target.value;applyLang()});
 $('copyTop').addEventListener('click',copy);
 
 /* deal − / + (hold to repeat) */
