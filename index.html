@@ -932,6 +932,16 @@ button:not(:disabled):active{transform:scale(.955);transition-duration:.09s}
    gives a little; held down for repeat they stay filled; with a mouse they fill on hover (website); a light pulse on the value */
 .round-btn,.stepper button{position:relative;isolation:isolate}
 #pList>.add-row::before{display:block!important}
+.ring-c span{white-space:normal;overflow-wrap:normal;max-width:46px}
+/* touch press look via .prs (see MOTION_JS) */
+button.prs:not(:disabled){transform:scale(.955);transition-duration:.09s}
+.chip.prs,.seg2 button.prs{transform:scale(.94)}
+.as-item.prs:not(:disabled){transform:scale(.985)}
+#pList .add-row.prs:not(:disabled){transform:scale(.98)}
+.xbtn.prs::before,.tb-btn.prs::before,#pList .add-row.prs::before{transform:scaleX(1);transition-duration:.16s}
+.xbtn.prs>span,.tb-btn.prs>span,#pList .add-row.prs>span:not(.plus):not(.cnt){text-shadow:0 -1.6em 0 var(--t1),0 0 0 var(--t2)}
+.xbtn.prs svg,.tb-btn.prs svg,#pList .add-row.prs .plus{color:var(--t2)}
+#pList .add-row.prs .plus path{stroke:var(--tint)}
 #pList .add-row:not(:disabled):hover .plus path,#pList .add-row:not(:disabled):active .plus path{stroke:var(--tint)}
 .round-btn::before,.stepper button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--tint);
   opacity:0;transform:scale(.55);transition:transform .26s var(--spring),opacity .16s ease;pointer-events:none}
@@ -959,6 +969,7 @@ button:not(:disabled):active{transform:scale(.955);transition-duration:.09s}
   .round-btn::before,.stepper button::before{transform:none;transition:opacity .1s ease}
   .round-btn:active,.round-btn.prs,.stepper button:active,.stepper button.prs,.round-btn svg,.stepper button svg{transform:none!important}
   .nudge{animation:none}
+  .prs{transform:none!important}
   #pList .cell.enter,#pList .cell.leave,.swap,.boot .hero h1,.boot .hero .sub,.boot .hcard,.boot .xrow,.boot .side,.boot .rest{animation:none}
   .okmark{animation:none}
   .asheet.out .as-box,.asheet.out .as-cancel{animation:shadeOut .15s ease forwards!important}
@@ -1178,11 +1189,12 @@ function calc(){
 /* animated money (big number gets small cents) */
 const anim={};
 const textW=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};
-const boxW=e=>{const cs=getComputedStyle(e);return e.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)};
+const boxW=e=>{const cs=getComputedStyle(e),pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),p=e.parentElement,pc=p&&getComputedStyle(p);if(p&&p.parentElement&&p.parentElement.classList.contains('hstats')&&/flex/.test(pc.display)&&/^row/.test(pc.flexDirection)&&pc.flexWrap==='nowrap'&&cs.flexGrow==='0'){let a=p.clientWidth-parseFloat(pc.paddingLeft)-parseFloat(pc.paddingRight);const g=parseFloat(pc.columnGap)||0;[...p.children].forEach(c=>{if(c!==e&&c.offsetParent!==null&&getComputedStyle(c).position!=='absolute'){const cc=getComputedStyle(c);a-=Math.min(c.getBoundingClientRect().width,textW(c)+parseFloat(cc.paddingLeft)+parseFloat(cc.paddingRight))+g}});return a-pad}return e.clientWidth-pad};
 /* shrink text until it fits its box (same size for a whole group), never below 11px */
-function fitGroup(els){els=els.filter(Boolean);if(!els.length)return;if(els.some(e=>boxW(e)<40))return;els.forEach(e=>e.style.fontSize='');
+function fitGroup(els){els=els.filter(Boolean);if(!els.length)return;if(els.some(e=>boxW(e)<40))return;els.forEach(e=>{e.style.fontSize='';e.style.lineHeight=''});const LH=els.map(e=>Math.ceil(e.getBoundingClientRect().height));els.forEach((e,i)=>{if(LH[i])e.style.lineHeight=LH[i]+'px'});
   let fs=parseFloat(getComputedStyle(els[0]).fontSize);const over=()=>els.some(e=>textW(e)>boxW(e)-.25);
-  while(over()&&fs>11){fs-=.5;els.forEach(e=>e.style.fontSize=fs+'px')}}
+  while(over()&&fs>11){fs-=.5;els.forEach((e,i)=>{e.style.fontSize=fs+'px';if(LH[i])e.style.lineHeight=LH[i]+'px'})}}
+const grpOf=el=>{const h=el.closest('.hstats');return h?[...h.querySelectorAll('b')]:[el]};
 const fitBar=()=>{[$('bMain'),$('bVat'),$('bGross')].forEach(e=>e&&fitGroup([e]))};
 const fitHero=()=>fitGroup([$('hNet')]);
 const FIT_SEL='.hstats b,.stbl b,.p-tiles b,.bbar b';
@@ -1203,7 +1215,7 @@ function setMoney(el,val,big){
   const draw=v=>{if(big){const s=nf2.format(v),k=s.lastIndexOf(',');el.innerHTML='<span class="cur">€</span>'+s.slice(0,k)+'<span class="cents">'+s.slice(k)+'</span>'}else if(DSP(el))el.innerHTML=dsp(money(v));else el.textContent=money(v);
     if(el.id==='hNet')fitHero();else fitGroup([el])};
   const from=anim[el.id]?.cur??val;cancelAnimationFrame(anim[el.id]?.raf);
-  if(reduce||from===val){anim[el.id]={cur:val};draw(val);return}
+  if(reduce||from===val||matchMedia('(pointer:coarse)').matches){anim[el.id]={cur:val};draw(val);return}
   const t0=performance.now(),D=260;
   const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3),v=from+(val-from)*e;anim[el.id].cur=k<1?v:val;draw(k<1?Math.round(v*100)/100:val);if(k<1)anim[el.id].raf=requestAnimationFrame(step)};
   anim[el.id]={cur:from,raf:requestAnimationFrame(step)};
@@ -1849,16 +1861,25 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitAll());
   let hLab=null,hLast=0;
   function haptic(){const n=performance.now();if(n-hLast<60)return;hLast=n;
     try{if(navigator.vibrate){navigator.vibrate(8);return}}catch(e){}
-    try{if(!hLab){hLab=document.createElement('label');hLab.setAttribute('aria-hidden','true');hLab.style.cssText='position:fixed;left:-200px;top:-200px;opacity:0;pointer-events:none';
-      const hi=document.createElement('input');hi.type='checkbox';hi.setAttribute('switch','');hi.tabIndex=-1;hLab.appendChild(hi);document.body.appendChild(hLab)}
+    try{if(!hLab){hLab=document.createElement('label');hLab.setAttribute('aria-hidden','true');hLab.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;clip-path:inset(50%)';
+      const hi=document.createElement('input');hi.type='checkbox';hi.setAttribute('switch','');hi.tabIndex=-1;hi.addEventListener('focus',()=>hi.blur());hLab.appendChild(hi);document.body.appendChild(hLab)}
       hLab.click()}catch(e){}}
   window.boHaptic=haptic;
-  /* iOS Safari shows :active only with a touch listener */
-  document.addEventListener('touchstart',()=>{},{passive:true});
+  if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){const vp=document.querySelector('meta[name=viewport]');if(vp&&!/maximum-scale/.test(vp.content))vp.content+=',maximum-scale=1'}
+  /* touch press: the pressed look comes from the class .prs, set 70 ms after the finger lands and dropped as soon as
+     the finger moves (a scroll) or lifts; so scrolling over buttons never makes them flash */
+  const PR='button,.chip,.as-item';
+  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const b=e.target.closest(PR);if(!b||b.disabled||b.matches('.round-btn,.stepper button'))return;
+    const x0=e.clientX,y0=e.clientY;let on=0;const t=setTimeout(()=>{b.classList.add('prs');on=performance.now()},70);
+    const mv=ev=>{if(Math.abs(ev.clientX-x0)>8||Math.abs(ev.clientY-y0)>8)end(true)};
+    const end=cancel=>{clearTimeout(t);document.removeEventListener('pointermove',mv,true);['pointerup','pointercancel'].forEach(k=>document.removeEventListener(k,up,true));
+      if(cancel===true||!on){b.classList.remove('prs');if(cancel!==true&&!on){b.classList.add('prs');setTimeout(()=>b.classList.remove('prs'),120)}}else setTimeout(()=>b.classList.remove('prs'),Math.max(0,120-(performance.now()-on)))};
+    const up=ev=>end(ev.type==='pointercancel');
+    document.addEventListener('pointermove',mv,true);['pointerup','pointercancel'].forEach(k=>document.addEventListener(k,up,true))},true);
   /* the small − / +: pressed state that a quick tap still shows for a moment; the value it changes nudges */
   const PM='.round-btn,.stepper button';
   document.addEventListener('pointerdown',e=>{const b=e.target.closest(PM);if(!b||b.disabled)return;clearTimeout(b._pr);b.classList.add('prs');b._t0=performance.now();window.__boHeld=true;
-    const off=()=>{const left=Math.max(0,140-(performance.now()-b._t0));b._pr=setTimeout(()=>b.classList.remove('prs'),left);
+    const off=ev=>{const left=ev&&ev.type==='pointercancel'?0:Math.max(0,140-(performance.now()-b._t0));b._pr=setTimeout(()=>b.classList.remove('prs'),left);
       ['pointerup','pointercancel','pointerleave'].forEach(t=>b.removeEventListener(t,off));setTimeout(()=>{window.__boHeld=false},350)};
     ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,off))},true);
   const TAP='.chip,.seg2 button,.p-del,#addBtn,.as-item,.xbtn,.tb-btn,.bbar .cta,#equalBtn,#exCancel';
@@ -1875,12 +1896,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitAll());
   const _toast=toast;
   toast=function(s,action,busy){_toast(s,action,busy);if(!busy&&(s===tr('saved')||s===tr('copied'))){okTick(lastBtn||null);lastBtn=null}};
   /* figures that change by a tap swap in; not while the slider is dragged or a number is typed */
-  let lastInput=0,booted=false;
+  let lastInput=0,booted=false;const COARSE=matchMedia('(pointer:coarse)').matches;
   document.addEventListener('input',()=>{lastInput=performance.now()},true);
   const FIG='#hNet,#hVat,#hGross,#hEff,#bMain,#bVat,#bGross,#sNet,#sVat,#sGross,#ringPct,[id^=pnet],[id^=pvat],[id^=pgr],#splitTbl b';
   const _render=render;
   render=function(){
-    const live=booted&&!reduce&&!window.__boHeld&&performance.now()-lastInput>400;let before=null;
+    const live=booted&&!reduce&&!COARSE&&!window.__boHeld&&performance.now()-lastInput>400;let before=null;
     if(live){before=new Map();document.querySelectorAll(FIG).forEach(el=>before.set(el,el.textContent))}
     _render.apply(this,arguments);
     if(!live)return;const now=performance.now();
