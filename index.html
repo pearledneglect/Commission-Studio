@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Commission Studio</title>
+<title>BlackOak Commission Lab</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -184,7 +184,7 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
 .p-share.ro{background:transparent;padding:0}
 .p-share.ro b{font-size:17px;font-weight:600}
 .p-del{width:30px;height:30px;border-radius:999px;display:grid;place-items:center;color:var(--label3);flex:none}
-.p-del:hover{color:var(--label2);background:var(--fill)}
+@media (hover:hover) and (pointer:fine){.p-del:hover{color:var(--label2);background:var(--fill)}}
 .p-mid{margin:8px 0 0;padding-inline-start:48px}
 .p-mid input[type=range]{accent-color:var(--pc)}
 .p-bar{height:6px;border-radius:99px;background:var(--fill);overflow:hidden;margin:8px 0 6px}
@@ -250,7 +250,7 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
 .as-head{padding:14px 16px 10px;font-size:13px;color:var(--label2);text-align:center;border-bottom:.5px solid var(--sep)}
 .as-item{width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 16px;text-align:start;position:relative}
 .as-item+.as-item::before{content:"";position:absolute;top:0;inset-inline:calc(16px + 30px + 12px) 0;border-top:.5px solid var(--sep)}
-.as-item:active,.as-item:hover{background:var(--fill)}
+.as-item:active{background:var(--fill)}@media (hover:hover) and (pointer:fine){.as-item:hover{background:var(--fill)}}
 .as-item .ico{width:30px;height:30px}
 .as-item .t{font-weight:500}
 .as-na{margin:0;padding:12px 16px;font-size:13px;color:var(--label2);border-top:.5px solid var(--sep)}
@@ -272,9 +272,9 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
   .pill-select select{height:26px;font-size:13px;font-weight:500;color:var(--label);border-radius:6px;background:var(--raised);box-shadow:0 0 0 .5px var(--sep),0 1px 1px rgba(0,0,0,.05)}
   .pill-select svg{color:var(--label2)}
   .tb-btn{display:flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:6px;font-size:13px;font-weight:500;background:var(--raised);box-shadow:0 0 0 .5px var(--sep),0 1px 1px rgba(0,0,0,.05)}
-  .tb-btn:hover{background:var(--fill)}
+  @media (hover:hover) and (pointer:fine){.tb-btn:hover{background:var(--fill)}}
   .tb-btn.primary{background:var(--tint);color:var(--on-tint);box-shadow:none}
-  .tb-btn.primary:hover{filter:brightness(1.08)}
+  @media (hover:hover) and (pointer:fine){.tb-btn.primary:hover{filter:brightness(1.08)}}
   .tb-btn:active{opacity:.7}
   .layout{display:grid;grid-template-columns:minmax(330px,368px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"side hero" "side rest";min-height:calc(100vh - 52px)}
   .side{grid-area:side;position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow-y:auto;background:var(--side);border-inline-end:.5px solid var(--sep);padding-block:20px}
@@ -297,7 +297,7 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
   .field input:focus{box-shadow:0 0 0 3px var(--tint-soft),0 0 0 1px var(--tint) inset;color:var(--label)}
   .w-deal{width:10.6em}.w-rate{width:4em}.w-vat{width:3.4em}
   .chip{height:22px;font-size:12px;padding:0 9px;border-radius:5px}
-  .chip:hover:not([aria-pressed=true]){background:var(--fill2)}
+  @media (hover:hover) and (pointer:fine){.chip:hover:not([aria-pressed=true]){background:var(--fill2)}}
   .stepper{height:22px;border-radius:5px;background:var(--raised);box-shadow:0 0 0 .5px var(--sep),0 1px 1px rgba(0,0,0,.05)}
   .stepper button{width:24px;height:22px}
   .stepper button svg{width:10px;height:10px}
@@ -337,7 +337,7 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
   .asheet .as-box{animation:none}
 }
 @media (min-width:1240px){.rest{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
-@media (hover:hover){.p-del:hover{color:var(--label)}}
+@media (hover:hover){@media (hover:hover) and (pointer:fine){.p-del:hover{color:var(--label)}}}
 /* ---------- Polish: wallet card, rounded numerals, partner cards, floating bar ---------- */
 .big,.hstats b,.p-share input,.p-share.ro b,.bbar b,.srow.total .val,.split-leg b,.ring-c b,.p-tiles b{font-family:var(--num-font)}
 .hcard{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--hero2) 0%,var(--hero) 62%);border-radius:26px;padding:16px 18px 18px}
@@ -395,7 +395,7 @@ input[type=range]{width:100%;accent-color:var(--tint);margin:2px 0;height:26px;c
 #pList .p-open.is-open{color:var(--label);font-weight:600}
 .split-leg .open span{color:var(--hero-fg2)}
 #pList .add-row{background:transparent;border:1.5px dashed var(--fill2);border-radius:var(--radius2);justify-content:center;min-height:54px}
-#pList .add-row:not(:disabled):hover{background:var(--fill)}
+@media (hover:hover) and (pointer:fine){#pList .add-row:not(:disabled):hover{background:var(--fill)}}
 #pList .add-row .plus{width:auto}
 #pList .add-row .cnt{margin-inline-start:4px}
 /* floating glass bar */
@@ -538,7 +538,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   .w-rate{width:2.4em}
   .seg2 button{white-space:normal;line-height:1.15;height:auto;min-height:32px;padding:4px 6px;font-size:12.5px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition-property:opacity,color,background-color,border-color,box-shadow!important}}
 
 /* ---- Purchase-Lab look (04.12.2026): header lock-up, stamp version A ---- */
 .toolbar{height:72px;padding-top:6px;gap:12px}
@@ -612,7 +612,7 @@ body::before{background:var(--topbar)}
 .pill-select select{background:var(--top-chip);color:var(--top-fg);box-shadow:none;border-radius:2px;font:600 12px var(--font);letter-spacing:.12em;text-transform:uppercase}
 .pill-select svg{color:var(--top-fg)}
 .tb-btn{background:var(--top-chip);color:var(--top-fg);box-shadow:none;border-radius:2px;font:600 11px var(--font);letter-spacing:.12em;text-transform:uppercase;height:30px;padding:0 13px}
-.tb-btn:hover{background:var(--fill)}
+@media (hover:hover) and (pointer:fine){.tb-btn:hover{background:var(--fill)}}
 .tb-btn.primary{background:var(--tint);color:var(--on-tint)}
 /* Eroeffnung: hell, Anton-Titel, Playfair-Leittext */
 .hero{background:var(--bg);padding-top:30px;padding-bottom:34px}
@@ -632,7 +632,7 @@ body::before{background:var(--topbar)}
 .hstats{background:transparent;border-radius:0;border-top:1px solid rgba(245,245,243,.12);border-bottom:1px solid rgba(245,245,243,.12);padding:0;margin-top:20px}
 .hstats b{font:600 17px var(--font)}
 .xbtn{background:transparent;color:var(--label);box-shadow:inset 0 0 0 1px var(--uline);border-radius:2px;font:600 12px var(--font);letter-spacing:.14em;text-transform:uppercase}
-.xbtn:hover{background:var(--tint);color:var(--on-tint)}
+@media (hover:hover) and (pointer:fine){.xbtn:hover{background:var(--tint);color:var(--on-tint)}}
 /* Abschnitte: Eingaben getoent, Ergebnisse weiss; roemisch gezaehlt */
 .layout{counter-reset:sec}
 .side{background:var(--side);padding-top:34px;padding-bottom:30px}
@@ -752,7 +752,7 @@ body{font-family:var(--font)}
 .p-del{border-radius:2px}
 #pList .add-row{border:1px solid var(--uline);border-radius:0;min-height:50px;color:var(--label);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;gap:10px}
 #pList .add-row .cnt{font-size:11px;letter-spacing:.1em;color:var(--label2)}
-#pList .add-row:not(:disabled):hover{background:var(--tint);color:var(--on-tint)}
+@media (hover:hover) and (pointer:fine){#pList .add-row:not(:disabled):hover{background:var(--tint);color:var(--on-tint)}}
 .link-btn{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
 #pList .p-open{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
 .switch input{border-radius:2px}.switch input::after{border-radius:1px;box-shadow:none}
@@ -782,6 +782,65 @@ body{font-family:var(--font)}
 [dir=rtl] .hero .sub{font-style:normal}
 [dir=rtl] .hcard .k,[dir=rtl] .group-h,[dir=rtl] .group-h .tools,[dir=rtl] .bbar>div span,[dir=rtl] .bbar>.grow span,[dir=rtl] .stbl .h,[dir=rtl] .mode-badge,[dir=rtl] .tb-btn,[dir=rtl] .hstats span,[dir=rtl] .seg2 button,[dir=rtl] .chip,[dir=rtl] .xbtn,[dir=rtl] .reset-link,[dir=rtl] .p-tiles span,[dir=rtl] #pList .add-row,[dir=rtl] #pList .add-row .cnt,[dir=rtl] .link-btn,[dir=rtl] #pList .p-open,[dir=rtl] .vfoot small{letter-spacing:0}
 
+/* ===== v19.1 (08.12.2026): device check and review fixes. Only variables, no colour values (Void and Black share it) ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
+/* phone split table: long names wrap inside their column (max two lines), figures always fit */
+@media (max-width:899px){
+  .stbl b{display:block}
+  .stbl .nm{align-items:flex-start}
+  .stbl .nm i{margin-top:5px}
+  .stbl .nm em{white-space:normal;overflow-wrap:break-word;hyphens:auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+}
+/* quick amounts on 320 px phones: "100M" fits its chip */
+@media (max-width:374px){.chips .chip{letter-spacing:.02em}.mode-badge{white-space:nowrap;letter-spacing:.06em;padding-inline:7px}}
+/* ring label readable (was 8.5 px) */
+.ring-c span{font-size:10px}
+/* very wide screens: content centred in its column instead of sitting on one side */
+@media (min-width:1700px){.hero,.rest{margin-inline-start:max(0px,calc((100% - 1240px) / 2));margin-inline-end:0}}
+/* motion (Kowalski): exact properties, strong ease-out, short; press feedback; no layout animation on bars */
+.toast{transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.ring svg circle{transition:stroke-dasharray .25s var(--ease-out),stroke-dashoffset .25s var(--ease-out)}
+.switch input::after{transition:transform .18s var(--ease-out)}
+.p-bar span,.split-bar i{transition:none}
+.asheet .as-box,.asheet .as-cancel{animation:asUp .24s var(--ease-drawer)}
+.xbtn,.tb-btn,.round-btn,.stepper button,.chip,.seg2 button,.p-del,#pList .add-row,.as-item,.link-btn,.bbar button{transition:transform .16s var(--ease-out),background-color .15s ease,color .15s ease,box-shadow .15s ease}
+.xbtn:active,.tb-btn:active,.round-btn:active,.stepper button:active,.chip:active,.seg2 button:active,.p-del:active,#pList .add-row:not(:disabled):active,.link-btn:active,.bbar button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){
+  .xbtn:active,.tb-btn:active,.round-btn:active,.stepper button:active,.chip:active,.seg2 button:active,.p-del:active,#pList .add-row:active,.link-btn:active,.bbar button:active{transform:none}
+  .toast,.toast.show{transform:translate(-50%,0)}
+  .asheet .as-box,.asheet .as-cancel{animation:asFade .2s ease}
+}
+@keyframes asFade{from{opacity:0}}
+/* right-to-left: number fields keep number and unit in reading order ("20 %", "€ 100.000") */
+[dir=rtl] .field,[dir=rtl] .p-share{direction:ltr}
+/* touch: every control at least 44 x 44 px to the finger. Visual size grows a little, an invisible frame does the rest */
+@media (pointer:coarse){
+  .round-btn,.p-del,.stepper button,.chip,.tb-btn,.link-btn,.p-share{position:relative}
+  .round-btn::after,.p-del::after,.stepper button::after,.chip::after,.tb-btn::after,.link-btn::after,.p-share::after{content:"";position:absolute;
+    top:min(0px,calc(50% - 22px));bottom:min(0px,calc(50% - 22px));left:min(0px,calc(50% - 22px));right:min(0px,calc(50% - 22px))}
+  /* language selector stays small to the eye (Oz), but the select itself is 44 px tall: the colour only fills its middle */
+  .pill-select select{height:44px!important;padding-top:10.5px!important;padding-bottom:10.5px!important;margin-block:-10.5px;background-clip:content-box!important}
+  .group-h .tools{overflow:visible}
+  /* the whole "incl. VAT" row switches, like an iPhone settings row (its label covers the row) */
+  .row:has(#grossSw){position:relative}.lblw[for=grossSw]::after{content:"";position:absolute;inset:0}
+  .p-name{min-height:44px}
+  .p-tiles>div{position:relative}.p-tiles .vat-menu{position:static}
+  .stepper{height:36px}.stepper button{width:44px;height:36px}
+  .round-btn{width:36px;height:36px}.sub-row .round-btn{width:40px;height:40px}
+  .p-del{width:36px;height:36px}
+  .chip{height:40px}
+  .p-share{height:36px}
+  .seg2 button{min-height:44px}
+  .field input:not(.w-deal){min-height:44px}
+}
+@media (pointer:coarse) and (min-width:900px){
+  .tb-btn{height:40px}
+  .chip{height:40px}
+  .p-share{height:36px}
+  .side .field input{min-height:44px}
+  #pList .add-row{min-height:44px}
+}
+
 .side{--label2:#5A5347}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .side{--label2:#B5AFA3}}
 :root[data-theme="dark"] .side{--label2:#B5AFA3}
@@ -807,7 +866,7 @@ body{font-family:var(--font)}
     <p class="sub" data-i="sub"></p>
     <div class="hcard" aria-live="polite">
       <div class="brandrow"><span class="brand"><span><span class="w1">BlackOak</span> Solutions</span></span><span class="mode-badge" id="hMode"></span></div>
-      <label class="proj"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.6s-4.7-4.4-4.7-8a4.7 4.7 0 0 1 9.4 0c0 3.6-4.7 8-4.7 8Z"/><circle cx="8" cy="6.5" r="1.7"/></svg><input id="project" dir="auto" type="text" autocomplete="off" enterkeyhint="done" maxlength="90"></label>
+      <label class="proj"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.6s-4.7-4.4-4.7-8a4.7 4.7 0 0 1 9.4 0c0 3.6-4.7 8-4.7 8Z"/><circle cx="8" cy="6.5" r="1.7"/></svg><input id="project" dir="auto" type="text" autocomplete="off" enterkeyhint="done" maxlength="160"></label>
       <div class="k"><span data-i="netComm"></span></div>
       <div class="big num" id="hNet"></div>
       <div class="hstats">
@@ -940,7 +999,7 @@ const DM=()=>S.split==='deal'&&S.rate>0&&S.partners.length>1;
 const toDeal=sh=>sh*S.rate/100, fromDeal=dp=>S.rate>0?dp/S.rate*100:0;
 const rs=x=>S.split==='deal'?Math.round(x*1e9)/1e9:r2(x);
 const nfp3=new Intl.NumberFormat('de-DE',{maximumFractionDigits:3});
-const sharePct=sh=>DM()?nfp3.format(r2(toDeal(sh)*1000)/1000)+' %':pct(sh);
+const sharePct=sh=>DM()?nfp3.format(r2(toDeal(sh)*1000)/1000)+PSFX():pct(sh);
 const SYS=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase();
 let lang=SYS==='iw'?'he':T[SYS]?SYS:'en';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -952,7 +1011,8 @@ const money=n=>'€ '+nf2.format(n||0);
 /* large figures in the display font: the euro sign gets one small gap, the same in every language (as in the calculator) */
 const dsp=x=>String(x).replace(/^€\s?/,'<span class="cur">€</span>');
 const DSP=el=>el.id==='bMain'||el.id==='sGross'||/^pgr\d/.test(el.id);
-const pct=n=>nfp.format(n||0)+' %';
+const PSFX=()=>lang==='he'?'%':' %';
+const pct=n=>nfp.format(n||0)+PSFX();
 const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
 const parse=v=>{let s=String(v??'').trim().replace(/[\s€% ]/g,'');if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.')}else if((s.match(/\./g)||[]).length>1){s=s.replace(/\./g,'')}const n=parseFloat(s);return Number.isFinite(n)?n:0};
 const pname=i=>S.partners[i].name.trim()||(i===0?ME_DEFAULT:tr('partner').replace('{n}',i+1));
@@ -997,7 +1057,7 @@ const textW=e=>{const r=document.createRange();r.selectNodeContents(e);return r.
 const boxW=e=>{const cs=getComputedStyle(e);return e.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)};
 /* shrink text until it fits its box (same size for a whole group), never below 11px */
 function fitGroup(els){els=els.filter(Boolean);if(!els.length)return;if(els.some(e=>boxW(e)<40))return;els.forEach(e=>e.style.fontSize='');
-  let fs=parseFloat(getComputedStyle(els[0]).fontSize);const over=()=>els.some(e=>textW(e)>boxW(e)+.5);
+  let fs=parseFloat(getComputedStyle(els[0]).fontSize);const over=()=>els.some(e=>textW(e)>boxW(e)-.25);
   while(over()&&fs>11){fs-=.5;els.forEach(e=>e.style.fontSize=fs+'px')}}
 const fitBar=()=>{[$('bMain'),$('bVat'),$('bGross')].forEach(e=>e&&fitGroup([e]))};
 const fitHero=()=>fitGroup([$('hNet')]);
@@ -1009,9 +1069,12 @@ function fitInput(el,min){el.style.fontSize='';const cs=getComputedStyle(el);let
   const w=f=>{_cv.font=`${cs.fontWeight} ${f}px ${cs.fontFamily}`;return _cv.measureText(el.value||el.placeholder).width};
   while(w(fs)>avail&&fs>min)fs-=.5;if(fs!==parseFloat(cs.fontSize))el.style.fontSize=fs+'px'}
 function fitDeal(){const el=$('deal');if(!el)return;el.style.fontSize='';if(!PHONE.matches)return;
-  const cs=getComputedStyle(el);let fs=parseFloat(cs.fontSize);const avail=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4;
-  const w=f=>{_cv.font=`${cs.fontWeight} ${f}px ${cs.fontFamily}`;return _cv.measureText(el.value).width};
-  while(w(fs)>avail&&fs>16)fs-=1;el.style.fontSize=fs+'px'}
+  const cs=getComputedStyle(el),avail=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-8;let fs=parseFloat(cs.fontSize);
+  const m=fitDeal.m||(fitDeal.m=document.body.appendChild(Object.assign(document.createElement('span'),{ariaHidden:'true'})));
+  m.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;white-space:pre';
+  ['fontFamily','fontWeight','fontStyle','letterSpacing','fontVariantNumeric','fontFeatureSettings','fontStretch','textTransform'].forEach(k=>m.style[k]=cs[k]);m.textContent=el.value;
+  const w=f=>{m.style.fontSize=f+'px';m.style.letterSpacing=cs.letterSpacing.endsWith('px')?(parseFloat(cs.letterSpacing)*f/parseFloat(cs.fontSize))+'px':cs.letterSpacing;return m.getBoundingClientRect().width};
+  while(w(fs)>avail&&fs>16)fs-=1;if(fs<parseFloat(cs.fontSize))el.style.setProperty('font-size',fs+'px','important')}
 function setMoney(el,val,big){
   const draw=v=>{if(big){const s=nf2.format(v),k=s.lastIndexOf(',');el.innerHTML='<span class="cur">€</span>'+s.slice(0,k)+'<span class="cents">'+s.slice(k)+'</span>'}else if(DSP(el))el.innerHTML=dsp(money(v));else el.textContent=money(v);
     if(el.id==='hNet')fitHero();else fitGroup([el])};
@@ -1035,7 +1098,7 @@ function buildPartners(){
     h+=`<div class="cell" style="--pc:var(--pc${i+1})">
       <div class="p-top">
         ${i===0?`<span class="avatar me"><img src="${LOGO}" alt=""></span>`:`<span class="avatar" id="av${i}"></span>`}
-        <input class="p-name" id="pn${i}" data-p="${i}" type="text" autocomplete="off" enterkeyhint="done" value="${esc(p.name)}" placeholder="${esc(ph)}" aria-label="${esc(ph)}">
+        <input class="p-name" dir="auto" id="pn${i}" data-p="${i}" type="text" autocomplete="off" enterkeyhint="done" value="${esc(p.name)}" placeholder="${esc(ph)}" aria-label="${esc(ph)}">
         ${ed?`<label class="p-share"><input id="psi${i}" data-p="${i}" class="num" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" dir="ltr" aria-label="${esc(tr('share'))}"><span>%</span></label>`
         :`<span class="p-share ro"><b class="num" id="ps${i}"></b></span>`}
         ${i?`<button type="button" class="p-del" data-del="${i}" aria-label="${esc(tr('remove'))}">${ICON_DEL}</button>`:''}
@@ -1044,7 +1107,7 @@ function buildPartners(){
       <div class="p-tiles">
         <div><span>${esc(tr('pNet'))}</span><b class="num" id="pnet${i}"></b></div>
         <div><label class="vat-menu"><span id="pvl${i}"></span>${CHEV}<select id="pv${i}" data-p="${i}" aria-label="${esc(tr('pVat'))}">
-          <option value="same"></option><option value="20">20 %</option><option value="10">10 %</option><option value="0">${esc(tr('exempt'))}</option></select></label><b class="num" id="pvat${i}"></b></div>
+          <option value="same"></option><option value="20">${pct(20)}</option><option value="10">${pct(10)}</option><option value="0">${esc(tr('exempt'))}</option></select></label><b class="num" id="pvat${i}"></b></div>
         <div class="tot"><span>${esc(tr('pTotal'))}</span><b class="num" id="pgr${i}"></b></div>
       </div>
     </div>`;
@@ -1072,7 +1135,7 @@ function render(){
   if(n>1){
     const R=32,CIRC=2*Math.PI*R,GAP=n>1?2.4:0;let acc=0;
     $('ringSvg').innerHTML=`<circle cx="39" cy="39" r="${R}" fill="none" stroke="var(--hero-track)" stroke-width="9"/>`+c.rows.map((r,i)=>{const seg=CIRC*r.share/100,len=Math.max(0,seg-GAP),el=r.share>0?`<circle cx="39" cy="39" r="${R}" fill="none" stroke="var(--c${i+1})" stroke-width="9" stroke-dasharray="${len.toFixed(2)} ${CIRC.toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}"/>`:'';acc+=seg;return el}).join('');
-    $('ringPct').textContent=DM()?sharePct(c.rows[0].share):Math.round(c.rows[0].share)+' %';$('ringPct').classList.toggle('sm',$('ringPct').textContent.length>4);
+    $('ringPct').textContent=DM()?sharePct(c.rows[0].share):pct(Math.round(c.rows[0].share));$('ringPct').classList.toggle('sm',$('ringPct').textContent.length>4);
     $('splitSub').textContent=DM()?tr('dealNote')+' · '+tr('splitSub'):tr('splitSub');
     const pill=(v,cls)=>`<span class="pc${cls}"><small class="num">${v}</small></span>`;
     $('splitTbl').innerHTML=`<span class="h"></span><span class="h hp">${esc(DM()?tr('shareDealCol'):tr('share'))}</span><span class="h hn">${esc(tr('pNet'))}</span><span class="h">${esc(tr('grossCol'))}</span>`
@@ -1273,7 +1336,7 @@ async function runExport(kind){
   toast(tr('preparing'),null,true);
   let data;
   try{data=kind==='pdf'?await buildPdf():buildXlsx()}catch(err){console.error(err);toast(tr('exportFail'));return}
-  const base=S.project.trim().normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60);
+  const base=S.project.trim().normalize('NFC').replace(/\//g,'-').replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60);
   const name='BlackOak '+tr('docName')+(base?' '+base:'')+'.'+kind;
   if(!downloads){await saveLocal(name,data,kind==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return}
   try{await downloads.save({filename:name,data});toast(tr('saved'))}
@@ -1293,7 +1356,7 @@ async function saveLocal(name,data,mime){
 /* ---------- PDF: one A4 page, vector text like the Purchase Lab ----------
    Century Gothic is not licensed for embedding: TeX Gyre Adventor stands in (PDF_FONTS r/b),
    the wordmark is Montserrat Bold (m), Hebrew letters come from Open Sans Hebrew (HEB_FONTS hr/hb). */
-const APP='BlackOak Commission Studio';
+const APP='BlackOak Commission Lab';
 const STAMP=['BlackOak Solutions GmbH','Lichtenauergasse 6/8, 1020 Wien','FN 659435 h - UID ATU82434849'];
 const isHeb=c=>{const k=c.codePointAt(0);return k>=0x590&&k<=0x5FF};
 const pclean=s=>String(s).replace(/→/g,'->').replace(/[−]/g,'-').replace(/[   ]/g,' ').replace(/״/g,'"').replace(/׳/g,"'").replace(/[‎‏‪-‮]/g,'');
@@ -1333,13 +1396,23 @@ function buildPdf(){
       x+=ptw(part,size,f);i=j}
   }
   // x and align are given for German/English; Hebrew mirrors the page
-  function T(x,y,s,size,f,gray,align){f=f||'r';const v=visual(s,rtl),w=ptw(v,size,f);let a=align||'l';if(rtl)a=a==='r'?'l':'r';let ax=MX(x);if(a==='r')ax-=w;draw(ax,y,v,size,f,gray||0)}
+  function T(x,y,s,size,f,gray,align){f=f||'r';const v=visual(s,rtl&&/[\u0590-\u05FF]/.test(s)),w=ptw(v,size,f);let a=align||'l';if(rtl)a=a==='r'?'l':'r';let ax=MX(x);if(a==='r')ax-=w;draw(ax,y,v,size,f,gray||0)}
   function RECT(x,yTop,w,h,g){ops.push(g+' g '+f2(rtl?PW-x-w:x)+' '+f2(PH-yTop-h)+' '+f2(w)+' '+f2(h)+' re f')}
   function LN(yy,g,wd){ops.push(g+' G '+wd+' w '+L+' '+f2(PH-yy)+' m '+R+' '+f2(PH-yy)+' l S')}
   function IMG(x,yBottom,sz){ops.push('q '+sz+' 0 0 '+sz+' '+f2(rtl?PW-x-sz:x)+' '+f2(PH-yBottom)+' cm /Im1 Do Q')}
   const fit=(s,size,f,maxW,min)=>{while(ptw(s,size,f)>maxW&&size>min)size-=0.25;return size};
   const cut=(s,size,f,maxW)=>{if(ptw(s,size,f)<=maxW)return s;let t=[...s];while(t.length>1&&ptw(t.join('')+'…',size,f)>maxW)t.pop();return t.join('').trimEnd()+'…'};
   const UP=s=>rtl?s:s.toUpperCase();
+  // wrap a text into lines of at most maxW (long words are split); more than maxL lines: the last one is cut
+  const wrap=(s,size,f,maxW,maxL)=>{const lines=[];let cur='';
+    for(let w of String(s).split(/\s+/).filter(Boolean)){const t=cur?cur+' '+w:w;if(ptw(t,size,f)<=maxW){cur=t;continue}
+      if(cur)lines.push(cur);cur='';
+      while(ptw(w,size,f)>maxW&&w.length>1){let k=w.length;while(k>1&&ptw(w.slice(0,k),size,f)>maxW)k--;lines.push(w.slice(0,k));w=w.slice(k)}
+      cur=w}
+    if(cur)lines.push(cur);if(!lines.length)lines.push('');
+    if(lines.length>maxL){const keep=lines.slice(0,maxL);keep[maxL-1]=cut(lines.slice(maxL-1).join(' '),size,f,maxW);return keep}
+    return lines};
+  const LH=10.4;
   const jpg=logoJpeg(),dt=today().de;let y=68;const hx=jpg?L+46:L;
   const mode=(S.gross?tr('grossMode'):tr('netMode'))+(n>1&&dm?' · '+tr('modeDeal'):'');
   // header: logo, lab line, wordmark; date and mode on the other side; black line
@@ -1348,10 +1421,9 @@ function buildPdf(){
   ops.push('BT /F1 7.5 Tf 0.45 g 1.3 Tc '+f2(rtl?PW-hx-lw:hx)+' '+f2(PH-y+26.5)+' Td ('+lab+') Tj 0 Tc ET');
   T(hx,y,'BlackOak Solutions',15,'m');
   T(R,y-26.5,dt,8,'r',0.45,'r');
-  T(R,y,UP(mode),7.5,'b',0,'r');
   y+=11;LN(y,0,0.8);
   y+=29;T(L,y,UP(tr('sumTitle')),19,'b');
-  const pj=S.project.trim();if(pj){y+=16;const sz=fit(pj,10.5,'r',W,8.5);T(L,y,cut(pj,sz,'r',W),sz,'r',0.4)}
+  const pj=S.project.trim();if(pj)wrap(pj,10.5,'r',W,2).forEach((l,i)=>{y+=i?13:16;T(L,y,l,10.5,'r',0.4)});
   y+=14;
   // black band: net commission large, then three key values
   const bt=y,bh=127;RECT(L,bt,W,bh,0.043);
@@ -1378,8 +1450,8 @@ function buildPdf(){
     y+=8;RECT(L,y+0.4,W,14.6,0.95);y+=10.2;T(L+8,y,tr('partners'),7.3,'b',0.4);T(cS,y,dm?tr('shareDealCol'):tr('share'),7.3,'b',0.4,'r');T(cV,y,tr('pVat'),7.3,'b',0.4,'r');y+=4.8;LN(y,0.85,0.4);
     S.partners.forEach((p,i)=>{const shIn=n>2||i===0,vIn=p.vat!=='same';
       
-      y+=RH;T(L+8,y,cut(pname(i),FS,'r',300-L-14),FS,'r');T(cS,y,sharePct(p.share),FS,'r',shIn?0:0.45,'r');
-      T(cV,y,pct(pvat(p))+(vIn?'':' · '+tr('vatSame')),FS,'r',vIn?0:0.45,'r');y+=RG;LN(y,0.85,0.4)});
+      const nl=wrap(pname(i),FS,'r',300-L-14,3);y+=RH;T(L+8,y,nl[0],FS,'r');T(cS,y,sharePct(p.share),FS,'r',shIn?0:0.45,'r');
+      T(cV,y,pct(pvat(p))+(vIn?'':' · '+tr('vatSame')),FS,'r',vIn?0:0.45,'r');nl.slice(1).forEach(l=>{y+=LH;T(L+8,y,l,FS,'r')});y+=RG;LN(y,0.85,0.4)});
   }
   y+=9.5;T(L,y,tr('xNote'),7,'r',0.45);
   // II commission step by step
@@ -1400,7 +1472,7 @@ function buildPdf(){
     const cx=[L+8,0,0,0,R-8];for(let k=4;k>1;k--){const w=Math.max(ptw(hd[k],7.3,'b'),...body.map(r=>ptw(r[k],FS,'r')),ptw(foot[k],FS,'b'));cx[k-1]=cx[k]-w-16}
     const nameW=cx[1]-Math.max(ptw(hd[1],7.3,'b'),...body.map(r=>ptw(r[1],FS,'r')))-cx[0]-12;
     RECT(L,y+0.4,W,14.6,0.95);y+=10.2;hd.forEach((h,i)=>T(cx[i],y,h,7.3,'b',0.4,i?'r':'l'));y+=4.8;LN(y,0.85,0.4);
-    body.forEach((r,i)=>{const b=false;y+=RH;r.forEach((t,k)=>T(cx[k],y,k?t:cut(t,FS,b?'b':'r',nameW),FS,b?'b':'r',0,k?'r':'l'));y+=RG;LN(y,0.85,0.4)});
+    body.forEach((r,i)=>{const nl=wrap(r[0],FS,'r',nameW,3);y+=RH;r.forEach((t,k)=>T(cx[k],y,k?t:nl[0],FS,'r',0,k?'r':'l'));nl.slice(1).forEach(l=>{y+=LH;T(cx[0],y,l,FS,'r')});y+=RG;LN(y,0.85,0.4)});
     if(openRow){y+=RH;openRow.forEach((t,k)=>{if(t)T(cx[k],y,t,FS,'r',0.45,k?'r':'l')});y+=RG;LN(y,0.85,0.4)}
     LN(y,0,0.8);y+=RH+2.4;foot.forEach((t,k)=>T(cx[k],y,t,k?FS+0.6:9.6,'b',0,k?'r':'l'));y+=4.8;LN(y,0,0.8);
   }
@@ -1447,7 +1519,7 @@ function buildXlsx(){
   // the only cells to edit), II commission, III partner split. Every value outside I is a live formula on the inputs.
   const c=calc(),n=S.partners.length,rtl=lang==='he',dm=DM();
   const INK='0B0B0B',GREY='666561',LINE='D9D7D0',SOFT='F3F2EE',ON='F5F5F3',QUIET='B5AFA3',DLINE='3A3A38';
-  const EUR='"€ "#,##0.00',P2='0.00" %"',PV=Number.isInteger(S.vat)?'0" %"':'0.0" %"',YN='"'+tr('yes')+'";"'+tr('yes')+'";"'+tr('no')+'"';
+  const EUR='"€ "#,##0.00',P2=rtl?'General"%"':'General" %"',PV=P2,SHNF=dm?(rtl?'0.0##"%"':'0.0##" %"'):P2,YN='"'+tr('yes')+'";"'+tr('yes')+'";"'+tr('no')+'"';
   const fonts=[],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],borders=[],nfs=[],xfs=[],cache={};
   const ix=(a,x)=>{let i=a.indexOf(x);if(i<0){a.push(x);i=a.length-1}return i};
   const sd=(tag,cl)=>cl?'<'+tag+' style="'+(cl[1]||'thin')+'"><color rgb="FF'+cl[0]+'"/></'+tag+'>':'<'+tag+'/>';
@@ -1467,6 +1539,7 @@ function buildXlsx(){
   const heb=v=>typeof v==='string'&&/[֐-׿]/.test(v);
   function line(h,base,m){m=m||{};const cl={};COLS.forEach(Lc=>{const x=m[Lc]||{};let o=mix(base,x.o);if(heb(x.v)&&!o.f)o=mix(o,{f:'Arial'});cl[Lc]={v:x.v,f:x.f,s:st(o)}});rows.push({h,c:cl});return rows.length}
   const gap=h=>{rows.push({h,c:{}});return rows.length};
+  const nameH=t=>{const k=Math.max(1,Math.ceil(String(t).length/30));return k>1?13*k+8:22};
   const span=(rn,a,b)=>merges.push(a+rn+':'+b+rn);
   const R=k=>()=>typeof at[k]==='string'?at[k]:'$F$'+at[k];
   const Fm=fn=>()=>fn(k=>typeof at[k]==='string'?at[k]:'$F$'+at[k]);
@@ -1475,11 +1548,11 @@ function buildXlsx(){
 
   gap(10);
   line(17,{},{B:{v:'COMMISSION LAB',o:{sz:8,c:GREY,ind:7,v:'top',f:'Century Gothic'}},F:{v:dateS,o:{sz:8,c:GREY,h:'right',v:'top'}}});
-  line(23,{},{B:{v:'BlackOak Solutions',o:{sz:14,b:1,f:'Montserrat',ind:7,v:'bottom'}},F:{v:UP(mode),o:{sz:8,b:1,h:'right',v:'bottom'}}});
+  line(23,{},{B:{v:'BlackOak Solutions',o:{sz:14,b:1,f:'Montserrat',ind:7,v:'bottom'}}});
   line(9,{bot:[INK]});
   gap(18);
   span(line(32,{},{B:{v:UP(tr('sumTitle')),o:{sz:20,b:1}}}),'B','F');
-  span(line(18,{},{B:{v:S.project.trim(),o:{sz:11,c:GREY}}}),'B','F');
+  const pjx=S.project.trim();span(line(pjx.length>78?32:18,{},{B:{v:pjx,o:{sz:11,c:GREY,wrap:1,v:'top'}}}),'B','F');
   gap(12);
 
   const BAND={fill:INK,c:ON};
@@ -1491,7 +1564,7 @@ function buildXlsx(){
   const SB=mix(BAND,{top:[DLINE]});
   const stat=(lb,key,v,nf)=>line(22,SB,{B:{v:lb,o:{sz:9.5,c:QUIET,ind:1}},F:{v,f:R(key),o:{sz:11,b:1,h:'right',nf:nf||EUR,ind:1}}});
   stat(tr('vat')+' '+pct(S.vat),'vatAmt',c.vat);stat(tr('totalGross'),'gross',c.gross);
-  if(n>1)stat(pname(0)+' · '+tr('pNet'),'pnet0',c.rows[0].net);else stat(tr('eff'),'eff',c.eff,P2);
+  if(n>1)stat(pname(0)+' · '+tr('pNet'),'pnet0',c.rows[0].net);else stat(tr('eff'),'eff',r2(c.eff),P2);
   line(10,mix(BAND,{top:[DLINE]}));
   gap(20);
 
@@ -1513,8 +1586,8 @@ function buildXlsx(){
     line(22,TH,{B:{v:tr('partners'),o:{ind:1}},D:{v:dm?tr('shareDealCol'):tr('share'),o:{h:'right'}},F:{v:tr('pVat'),o:{h:'right',ind:1}}});
     S.partners.forEach((p,i)=>{const rn=rows.length+1,shIn=n>2||i===0,vIn=p.vat!=='same';
       const shF=shIn?null:(()=>(dm?'$F$'+at.rate:'100')+'-'+shCol[0]);
-      line(22,{bot:[LINE]},{B:{v:pname(i),o:{ind:1,shrink:1}},
-        D:{v:+(dm?toDeal(p.share):p.share).toFixed(dm?4:2),f:shF,o:shIn?{nf:P2,h:'right'}:{nf:P2,h:'right',c:GREY}},
+      line(nameH(pname(i)),{bot:[LINE]},{B:{v:pname(i),o:{ind:1,wrap:1}},
+        D:{v:+(dm?toDeal(p.share):p.share).toFixed(dm?4:2),f:shF,o:shIn?{nf:SHNF,h:'right'}:{nf:SHNF,h:'right',c:GREY}},
         F:{v:pvat(p),f:vIn?null:R('vat'),o:vIn?{nf:PV,h:'right',ind:1}:{nf:PV,h:'right',c:GREY,ind:1}}});
       nmCol.push('$B$'+rn);shCol.push('$D$'+rn);pvCol.push('$F$'+rn);
       if(shIn)valid.push(['D'+rn,0,100,dm?tr('shareDealCol'):tr('share')]);if(vIn)valid.push(['F'+rn,0,100,tr('pVat')]);});
@@ -1537,7 +1610,7 @@ function buildXlsx(){
     calcRow('vatAmt','+',vlb,c.vat,Fm(k=>'ROUND('+k('net')+'*'+k('vat')+'/100,2)'));
     calcRow('gross','',tr('totalGross'),c.gross,Fm(k=>k('net')+'+'+k('vatAmt')),EUR,1);
   }
-  calcRow('eff','',tr('eff'),c.eff,Fm(k=>'IF('+k('deal')+'=0,0,'+k('net')+'/'+k('deal')+'*100)'),P2);
+  calcRow('eff','',tr('eff'),r2(c.eff),Fm(k=>'IF('+k('deal')+'=0,0,ROUND('+k('net')+'/'+k('deal')+'*100,2))'),P2);
   gap(16);
 
   // III partner split (live formulas, the BlackOak row is marked by a rule that follows its name)
@@ -1553,14 +1626,14 @@ function buildXlsx(){
     c.rows.forEach((r,i)=>{const rn=rows.length+1;netRows.push('$D$'+rn);
       const netF=i===0?Fm(k=>'IF(ABS('+SH(0)+'+'+others(0)+'-100)<0.005,'+k('net')+'-('+c.rows.map((_,j)=>j?'ROUND('+k('net')+'*'+SH(j)+'/100,2)':null).filter(Boolean).join('+')+'),ROUND('+k('net')+'*'+SH(0)+'/100,2))')
                          :Fm(k=>'ROUND('+k('net')+'*'+SH(i)+'/100,2)');
-      line(22,{bot:[LINE],h:'right'},{B:{v:pname(i),f:()=>nmCol[i].replace(/\$/g,''),o:{h:'left',ind:1,shrink:1}},C:{v:+(dm?toDeal(r.share):r.share).toFixed(dm?4:2),f:()=>shCol[i],o:{nf:P2}},
+      line(nameH(pname(i)),{bot:[LINE],h:'right'},{B:{v:pname(i),f:()=>nmCol[i].replace(/\$/g,''),o:{h:'left',ind:1,wrap:1}},C:{v:+(dm?toDeal(r.share):r.share).toFixed(dm?4:2),f:()=>shCol[i],o:{nf:SHNF}},
         D:{v:r.net,f:netF,o:{nf:EUR}},E:{v:r.vat,f:()=>'ROUND(D'+rn+'*'+pvCol[i]+'/100,2)',o:{nf:EUR}},F:{v:r.gross,f:()=>'D'+rn+'+E'+rn,o:{nf:EUR,ind:1}}});
       if(i===0)at.pnet0='$D$'+rn;});
     t1=rows.length;
-    if(c.open>0){const rn=rows.length+1;line(22,{bot:[LINE],h:'right',c:GREY},{B:{v:tr('openShort'),o:{h:'left',ind:1}},C:{v:+(dm?toDeal(c.open):c.open).toFixed(dm?4:2),f:()=>(dm?'$F$'+at.rate:'100')+'-('+shCol.join('+')+')',o:{nf:P2}},
+    if(c.open>0){const rn=rows.length+1;line(22,{bot:[LINE],h:'right',c:GREY},{B:{v:tr('openShort'),o:{h:'left',ind:1}},C:{v:+(dm?toDeal(c.open):c.open).toFixed(dm?4:2),f:()=>(dm?'$F$'+at.rate:'100')+'-('+shCol.join('+')+')',o:{nf:SHNF}},
       D:{v:c.openNet,f:Fm(k=>k('net')+'-SUM(D'+t0+':D'+t1+')'),o:{nf:EUR}}})}
     const lastP=rows.length;
-    line(27,{top:[INK],bot:[INK],h:'right',b:1},{B:{v:tr('totalShort'),o:{h:'left',ind:1,sz:11}},C:{v:+(dm?toDeal(sumShares()):sumShares()).toFixed(dm?4:2),f:()=>'SUM(C'+t0+':C'+t1+')',o:{nf:P2}},
+    line(27,{top:[INK],bot:[INK],h:'right',b:1},{B:{v:tr('totalShort'),o:{h:'left',ind:1,sz:11}},C:{v:+(dm?toDeal(sumShares()):sumShares()).toFixed(dm?4:2),f:()=>'SUM(C'+t0+':C'+t1+')',o:{nf:SHNF}},
       D:{v:r2(c.rows.reduce((a,r)=>a+r.net,0)),f:()=>'SUM(D'+t0+':D'+t1+')',o:{nf:EUR}},E:{v:r2(c.rows.reduce((a,r)=>a+r.vat,0)),f:()=>'SUM(E'+t0+':E'+t1+')',o:{nf:EUR}},
       F:{v:r2(c.rows.reduce((a,r)=>a+r.gross,0)),f:()=>'SUM(F'+t0+':F'+t1+')',o:{nf:EUR,ind:1,sz:12}}});
     gap(16);
