@@ -768,7 +768,7 @@ body{font-family:var(--font)}
 .xbtn{height:46px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-width:0;padding:0 8px}
 .xbtn svg{flex:none}.xbtn span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:359px){.xbtn{font-size:10.5px;letter-spacing:.08em;gap:6px}.xrow{gap:8px}}
-@media (min-width:900px){.xrow{max-width:380px}}
+@media (min-width:900px){.xrow{max-width:none;width:100%;gap:12px}}
 /* small notes justified (Oz, 05.12.2026) */
 .foot{text-align:justify}
 /* euro sign in large figures: always inline, same size as the figure */
@@ -839,6 +839,129 @@ body{font-family:var(--font)}
   .p-share{height:36px}
   .side .field input{min-height:44px}
   #pList .add-row{min-height:44px}
+}
+
+/* ===== v19.2 motion (Honorarnote Lab + website buttons). Variables only: Void, Black, light and dark ===== */
+:root{--glide:cubic-bezier(.22,.9,.24,1);--spring:cubic-bezier(.34,1.45,.5,1);--sweep-ease:cubic-bezier(.2,.75,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(12px) scale(.994)}to{opacity:1;transform:none}}
+@keyframes pout{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes swap{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes tick{from{opacity:0;transform:rotate(-45deg) scale(.4)}to{opacity:1;transform:rotate(-45deg) scale(1)}}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sheetOut{to{opacity:0;transform:translateY(24px)}}
+@keyframes popOut{to{opacity:0;transform:translateY(-4px) scale(.97)}}
+@keyframes shadeOut{to{opacity:0}}
+
+/* buttons: the website's fill sweeps in from the reading side; the Honorarnote label rolls up and a copy in the
+   other colour rolls in; the icon moves on a little; a press gives */
+.xbtn,.tb-btn,#pList .add-row,.bbar .cta{position:relative;isolation:isolate}
+.xbtn::before,.tb-btn::before,#pList .add-row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sw,var(--tint));
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--sweep-ease);border-radius:inherit;pointer-events:none}
+[dir=rtl] .xbtn::before,[dir=rtl] .tb-btn::before,[dir=rtl] #pList .add-row::before{transform-origin:100% 50%}
+.xbtn{--t1:var(--label);--t2:var(--on-tint)}
+.tb-btn{--t1:var(--top-fg);--t2:var(--on-tint)}
+.tb-btn.primary{--t1:var(--on-tint);--t2:var(--tint);--sw:var(--card)}
+#pList .add-row{--t1:var(--label);--t2:var(--on-tint)}
+.xbtn>span,.tb-btn>span,#pList .add-row>span:not(.plus):not(.cnt){display:inline-block;overflow:hidden;vertical-align:middle;line-height:1.6;
+  color:transparent;text-shadow:0 0 0 var(--t1),0 1.6em 0 var(--t2);transition:text-shadow .28s var(--ease-out)}
+.xbtn svg,.tb-btn svg,#pList .add-row .plus{color:var(--t1);transition:transform .3s var(--sweep-ease),color .22s ease}
+.xbtn,.tb-btn,#pList .add-row{transition:transform .18s var(--ease-out),box-shadow .22s ease}
+/* hover (mouse) and press (finger): sweep, roll, icon moves on */
+@media (hover:hover) and (pointer:fine){
+  .xbtn:hover,#pList .add-row:not(:disabled):hover{background:transparent;color:inherit}
+  .tb-btn:hover{background:var(--top-chip)}.tb-btn.primary:hover{background:var(--tint);filter:none}
+  .xbtn:not(:disabled):hover::before,.tb-btn:not(:disabled):hover::before,#pList .add-row:not(:disabled):hover::before{transform:scaleX(1)}
+  .xbtn:not(:disabled):hover>span,.tb-btn:not(:disabled):hover>span,#pList .add-row:not(:disabled):hover>span:not(.plus):not(.cnt){text-shadow:0 -1.6em 0 var(--t1),0 0 0 var(--t2)}
+  .xbtn:not(:disabled):hover svg,.tb-btn:not(:disabled):hover svg,#pList .add-row:not(:disabled):hover .plus{color:var(--t2)}
+  .xbtn:not(:disabled):hover svg{transform:translateY(-2px)}
+  .tb-btn.primary:not(:disabled):hover{box-shadow:inset 0 0 0 1.5px var(--tint)}
+  #pList .add-row:not(:disabled):hover .cnt{color:var(--t2)}
+  #pList .add-row:not(:disabled):hover .plus{transform:rotate(90deg)}
+  .bbar .cta:hover{transform:scale(1.035)}
+}
+.xbtn:not(:disabled):active::before,.tb-btn:not(:disabled):active::before,#pList .add-row:not(:disabled):active::before{transform:scaleX(1);transition-duration:.16s}
+.xbtn:not(:disabled):active>span,.tb-btn:not(:disabled):active>span,#pList .add-row:not(:disabled):active>span:not(.plus):not(.cnt){text-shadow:0 -1.6em 0 var(--t1),0 0 0 var(--t2)}
+.xbtn:not(:disabled):active svg,.tb-btn:not(:disabled):active svg,#pList .add-row:not(:disabled):active .plus{color:var(--t2)}
+button:not(:disabled):active{transform:scale(.955);transition-duration:.09s}
+.chip:not(:disabled):active,.seg2 button:active{transform:scale(.94)}
+.as-item:not(:disabled):active{transform:scale(.985)}
+#pList .add-row:not(:disabled):active{transform:scale(.98)}
+.switch input:active{transform:scale(.92)}
+/* the export button that is open stays filled (like the website's Menu button) */
+.tb-btn[aria-expanded=true]::before{transform:scaleX(1)}
+.tb-btn[aria-expanded=true]>span{text-shadow:0 -1.6em 0 var(--t1),0 0 0 var(--t2)}
+.tb-btn[aria-expanded=true] svg{color:var(--t2)}
+.tb-btn.primary[aria-expanded=true]{box-shadow:inset 0 0 0 1.5px var(--tint)}
+/* website button size on touch: the two file buttons are as tall as the site's buttons */
+@media (pointer:coarse){.xbtn{height:52px}}
+/* saved: the label gives way to a tick that springs in */
+.okd>span,.okd>svg{opacity:0!important;transition:opacity .12s}
+.okmark{position:absolute;left:50%;top:50%;width:16px;height:8px;margin:-7px 0 0 -8px;border-left:2.4px solid var(--okc,var(--on-tint));border-bottom:2.4px solid var(--okc,var(--on-tint));
+  transform:rotate(-45deg);animation:tick .42s var(--spring) both;pointer-events:none;z-index:2}
+.okd::before{transform:scaleX(1)!important}
+.tb-btn.primary .okmark{--okc:var(--tint)}
+.bbar .cta.okd svg{opacity:0}
+/* the segment pill slides from one side to the other */
+.seg2{position:relative;isolation:isolate}
+.seg2::before{content:"";position:absolute;top:2px;bottom:2px;inset-inline-start:2px;width:calc((100% - 6px) / 2);background:var(--tint);border-radius:2px;
+  transition:transform .46s var(--glide);z-index:0;pointer-events:none}
+#pList>.seg2::before,.seg2::before{display:block!important}
+.seg2.still::before{transition:none!important}
+.seg2[data-on=deal]::before{transform:translateX(calc(100% + 2px))}
+[dir=rtl] .seg2[data-on=deal]::before{transform:translateX(calc(-100% - 2px))}
+.seg2 button,.seg2 button[aria-checked=true]{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;transition:color .3s ease,transform .16s var(--ease-out)}
+.seg2 button[aria-checked=true]{color:var(--on-tint)}
+/* partner cards come in softly and leave softly */
+#pList .cell.enter{animation:pin .32s var(--ease-out) both}
+#pList .cell.leave{animation:pout .18s ease-in forwards;pointer-events:none}
+/* figures that change by a tap swap in (not while dragging or typing) */
+.swap{animation:swap .36s var(--glide)}
+/* the first view comes in, one part after the other */
+.boot .hero h1,.boot .hero .sub,.boot .hcard,.boot .xrow,.boot .side,.boot .rest{animation:pin .32s var(--ease-out) both}
+.boot .hero .sub{animation-delay:.04s}.boot .hcard{animation-delay:.08s}.boot .xrow{animation-delay:.12s}.boot .side{animation-delay:.06s}.boot .rest{animation-delay:.16s}
+/* export window: on the PC it opens from the Export button; on the phone it is a sheet; both leave softly */
+@media (min-width:900px){.asheet .as-box{transform-origin:100% 0;animation:popIn .2s var(--ease-out)!important}[dir=rtl] .asheet .as-box{transform-origin:0 0}[dir=rtl] .asheet{align-items:flex-end}}
+.asheet.out{animation:shadeOut .2s ease forwards;pointer-events:none}
+.asheet.out .as-box,.asheet.out .as-cancel{animation:sheetOut .2s var(--ease-out) forwards!important}
+@media (min-width:900px){.asheet.out .as-box{animation:popOut .16s ease-in forwards!important}}
+/* sliding a finger over the choices marks the one under it, lifting the finger chooses (Honorarnote) */
+@media (pointer:coarse) and (max-width:899px){.as-box{touch-action:none}}
+.as-item.sl{background:var(--fill);transform:scale(1.015)}
+.as-item{transition:background-color .15s ease,transform .16s var(--ease-out)}
+/* the small − / + (deal, rate, partner shares): a press fills them with the tint from the middle, the sign turns light and
+   gives a little; held down for repeat they stay filled; with a mouse they fill on hover (website); a light pulse on the value */
+.round-btn,.stepper button{position:relative;isolation:isolate}
+#pList>.add-row::before{display:block!important}
+#pList .add-row:not(:disabled):hover .plus path,#pList .add-row:not(:disabled):active .plus path{stroke:var(--tint)}
+.round-btn::before,.stepper button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--tint);
+  opacity:0;transform:scale(.55);transition:transform .26s var(--spring),opacity .16s ease;pointer-events:none}
+.round-btn svg,.stepper button svg{transition:transform .16s var(--ease-out),color .12s ease}
+@media (hover:hover) and (pointer:fine){
+  .round-btn:not(:disabled):hover::before,.stepper button:not(:disabled):hover::before{opacity:1;transform:scale(1)}
+  .round-btn:not(:disabled):hover,.stepper button:not(:disabled):hover{color:var(--on-tint)}
+}
+.round-btn:not(:disabled):active::before,.stepper button:not(:disabled):active::before,.round-btn.prs::before,.stepper button.prs::before{opacity:1;transform:scale(1);transition-duration:.12s,.08s}
+.round-btn:not(:disabled):active,.stepper button:not(:disabled):active,.round-btn.prs,.stepper button.prs{color:var(--on-tint);background:var(--chipbg)}
+.round-btn:not(:disabled):active,.round-btn.prs{transform:scale(.9)}
+.stepper button:not(:disabled):active,.stepper button.prs{transform:scale(.92)}
+.round-btn.prs svg,.stepper button.prs svg,.round-btn:active svg,.stepper button:active svg{transform:scale(.86)}
+.round-btn:disabled,.stepper button:disabled{opacity:.35}
+@keyframes nudge{0%{transform:none}35%{transform:translateY(-2px)}100%{transform:none}}
+.nudge{animation:nudge .22s var(--ease-out)}
+/* forced colours (Windows high contrast): plain text, no roll */
+@media (forced-colors:active){.xbtn>span,.tb-btn>span,#pList .add-row>span{color:ButtonText;text-shadow:none}}
+/* reduced motion: colour and fade only */
+@media (prefers-reduced-motion:reduce){
+  .xbtn::before,.tb-btn::before,#pList .add-row::before{transition:none}
+  .xbtn>span,.tb-btn>span,#pList .add-row>span{transition:none}
+  button:not(:disabled):active,.chip:active,.seg2 button:active,.as-item:active,.switch input:active,.as-item.sl{transform:none}
+  .seg2::before{transition:none}
+  .round-btn::before,.stepper button::before{transform:none;transition:opacity .1s ease}
+  .round-btn:active,.round-btn.prs,.stepper button:active,.stepper button.prs,.round-btn svg,.stepper button svg{transform:none!important}
+  .nudge{animation:none}
+  #pList .cell.enter,#pList .cell.leave,.swap,.boot .hero h1,.boot .hero .sub,.boot .hcard,.boot .xrow,.boot .side,.boot .rest{animation:none}
+  .okmark{animation:none}
+  .asheet.out .as-box,.asheet.out .as-cancel{animation:shadeOut .15s ease forwards!important}
 }
 
 .side{--label2:#5A5347}
@@ -926,6 +1049,7 @@ body{font-family:var(--font)}
           <span class="ico" style="--ic:var(--i-indigo)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 2h6l3 3v9H4z"/><path d="M6.5 8.5h4M6.5 11h4" stroke-linecap="round"/></svg></span>
           <label class="lblw" for="vat"><span class="t" data-i="vatRate"></span></label>
           <div class="field"><input id="vat" class="w-vat" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" dir="ltr"><span class="unit">%</span></div>
+          <div class="stepper"><button type="button" id="vatDown" aria-label="−1 %"><svg width="13" height="13" viewBox="0 0 14 14"><path d="M2 7h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><i></i><button type="button" id="vatUp" aria-label="+1 %"><svg width="13" height="13" viewBox="0 0 14 14"><path d="M2 7h10M7 2v10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div>
         </div>
       </div>
     </div>
@@ -1114,7 +1238,7 @@ function buildPartners(){
   });
   const n=S.partners.length,full=n>=5;
   if(n>2)h+=`<div class="p-open" id="pOpen"></div>`;
-  if(n>1)h=`<div class="seg2" role="radiogroup" aria-label="${esc(tr('splitTitle'))}"><button type="button" role="radio" data-mode="share" aria-checked="${S.split!=='deal'}">${esc(tr('modeShare'))}</button><button type="button" role="radio" data-mode="deal" aria-checked="${S.split==='deal'}">${esc(tr('modeDeal'))}</button></div>`+h;
+  if(n>1)h=`<div class="seg2" role="radiogroup" data-on="${S.split==='deal'?'deal':'share'}" aria-label="${esc(tr('splitTitle'))}"><button type="button" role="radio" data-mode="share" aria-checked="${S.split!=='deal'}">${esc(tr('modeShare'))}</button><button type="button" role="radio" data-mode="deal" aria-checked="${S.split==='deal'}">${esc(tr('modeDeal'))}</button></div>`+h;
   h+=`<button type="button" class="add-row" id="addBtn" ${full?'disabled':''}><span class="plus">${ICON_ADD}</span><span>${esc(full?tr('full'):tr('add'))}</span><span class="cnt">${esc(tr('count').replace('{n}',n))}</span></button>`;
   $('pList').innerHTML=h;
   S.partners.forEach((p,i)=>{$('pv'+i).value=p.vat});
@@ -1283,16 +1407,18 @@ L.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'){S.part
 L.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()});
 L.addEventListener('click',e=>{
   const del=e.target.closest('[data-del]');
-  if(del){const i=+del.dataset.del,name=pname(i),snap=S.partners.map(p=>({...p}));S.partners.splice(i,1);equalSplit();buildPartners();render();
+  if(del){const cl=del.closest('.cell');if(cl&&!reduce&&!cl.classList.contains('leave')){cl.classList.add('leave');setTimeout(()=>del.click(),170);return}
+    const i=+del.dataset.del,name=pname(i),snap=S.partners.map(p=>({...p}));S.partners.splice(i,1);equalSplit();buildPartners();render();
     toast(tr('removed').replace('{name}',name),()=>{S.partners=snap;buildPartners();render()});return}
   if(e.target.closest('#addBtn')&&S.partners.length<5){
     S.partners.push({name:'',share:0,vat:'same'});equalSplit();buildPartners();render();
-    const cells=L.querySelectorAll('.cell');cells[cells.length-1].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+    const cells=L.querySelectorAll('.cell');cells[cells.length-1].classList.add('enter');cells[cells.length-1].scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
   }
 });
 $('equalBtn').addEventListener('click',()=>{equalSplit();render()});
 L.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;const m=b.dataset.mode;if(m===S.split)return;S.split=m;try{localStorage.setItem(KEY+':split',m)}catch(err){}
-  if(m==='share')normShares();buildPartners();render()});
+  if(m==='share')normShares();buildPartners();render();
+  const sg=L.querySelector('.seg2');if(sg&&!reduce){const cs=getComputedStyle(sg,'::before');sg.classList.add('still');sg.dataset.on=m==='deal'?'share':'deal';void cs.transform;sg.classList.remove('still');void cs.transform;sg.dataset.on=m==='deal'?'deal':'share'}});
 
 $('lang').addEventListener('change',e=>{lang=e.target.value;applyLang()});
 $('copyTop').addEventListener('click',copy);
@@ -1309,6 +1435,8 @@ function holdRepeat(btn,fn){
 }
 holdRepeat($('dealDown'),()=>stepDeal(-1));holdRepeat($('dealUp'),()=>stepDeal(1));
 holdRepeat($('rateDown'),()=>stepRate(-.25));holdRepeat($('rateUp'),()=>stepRate(.25));
+const stepVat=d=>{const v=d>0?Math.floor(S.vat+1e-9)+1:Math.ceil(S.vat-1e-9)-1;S.vat=Math.max(0,Math.min(100,v));render()};
+holdRepeat($('vatDown'),()=>stepVat(-1));holdRepeat($('vatUp'),()=>stepVat(1));
 
 /* ---------- Export sheet ---------- */
 let downloads=null;
@@ -1318,8 +1446,8 @@ let appSt='';const appLabel=()=>{if(appSt)$('exAppT').textContent=tr(appSt==='in
 if(IN_CLAUDE)window.claude.use('desktop').then(d=>{if(!d||!d.install||d.fs)return;return Promise.resolve(d.install.state()).then(st=>{if(st!=='available'&&st!=='installed')return;appSt=st;appLabel();$('exApp').hidden=false;
   $('exApp').addEventListener('click',()=>{closeSheet();try{const p=appSt==='installed'&&d.install.open?d.install.open():d.install.request();if(p&&p.catch)p.catch(()=>{})}catch(e){}})})}).catch(()=>{});
 function openSheet(){const na=!downloads&&IN_CLAUDE;$('exPdf').hidden=na;$('exXls').hidden=na;$('exNA').hidden=!na;$('asheet').hidden=false;setTimeout(()=>(na?$('exCopy'):$('exPdf')).focus(),30)}
-const closeSheet=()=>{$('asheet').hidden=true};
-$('exportTop').addEventListener('click',()=>$('asheet').hidden?openSheet():closeSheet());
+const closeSheet=()=>{const a=$('asheet');$('exportTop').setAttribute('aria-expanded','false');if(a.hidden||a.classList.contains('out'))return;a.classList.add('out');clearTimeout(a._t);a._t=setTimeout(()=>{a.hidden=true;a.classList.remove('out')},reduce?150:200)};const _openSheet=openSheet;openSheet=function(){const a=$('asheet');clearTimeout(a._t);a.classList.remove('out');_openSheet()};
+$('exportTop').addEventListener('click',()=>{if($('asheet').hidden||$('asheet').classList.contains('out')){openSheet();$('exportTop').setAttribute('aria-expanded','true')}else closeSheet()});
 $('exportBottom').addEventListener('click',openSheet);
 $('asheet').addEventListener('click',e=>{if(e.target===$('asheet'))closeSheet()});
 $('exCancel').addEventListener('click',closeSheet);
@@ -1517,7 +1645,7 @@ const xesc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,
 function buildXlsx(){
   // Built like the calculator's sheet (05.12.2026): one A4 page, header with the logo, black band, I inputs (shaded,
   // the only cells to edit), II commission, III partner split. Every value outside I is a live formula on the inputs.
-  const c=calc(),n=S.partners.length,rtl=lang==='he',dm=DM();
+  const c=calc(),n=S.partners.length,rtl=lang==='he',dm=DM(),png=logoPng();
   const INK='0B0B0B',GREY='666561',LINE='D9D7D0',SOFT='F3F2EE',ON='F5F5F3',QUIET='B5AFA3',DLINE='3A3A38';
   const EUR='"€ "#,##0.00',P2=rtl?'General"%"':'General" %"',PV=P2,SHNF=dm?(rtl?'0.0##"%"':'0.0##" %"'):P2,YN='"'+tr('yes')+'";"'+tr('yes')+'";"'+tr('no')+'"';
   const fonts=[],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],borders=[],nfs=[],xfs=[],cache={};
@@ -1547,8 +1675,11 @@ function buildXlsx(){
   const mode=(S.gross?tr('grossMode'):tr('netMode'))+(n>1&&dm?' · '+tr('modeDeal'):'');
 
   gap(10);
-  line(17,{},{B:{v:'COMMISSION LAB',o:{sz:8,c:GREY,ind:7,v:'top',f:'Century Gothic'}},F:{v:dateS,o:{sz:8,c:GREY,h:'right',v:'top'}}});
-  line(23,{},{B:{v:'BlackOak Solutions',o:{sz:14,b:1,f:'Montserrat',ind:7,v:'bottom'}}});
+  // label and wordmark merged across B:E, so a wider stand-in font in Excel (Montserrat not installed) never cuts the name
+  // with the logo, label and wordmark sit in two text boxes placed in points next to it (cell indents differ between
+  // Excel for Mac and Windows and pushed the name off its place); without a logo they stay in the cells
+  span(line(17,{},{B:{v:png?'':'COMMISSION LAB',o:{sz:8,c:GREY,v:'top',f:'Century Gothic'}},F:{v:dateS,o:{sz:8,c:GREY,h:'right',v:'top'}}}),'B','E');
+  span(line(23,{},{B:{v:png?'':'BlackOak Solutions',o:{sz:14,b:1,f:'Montserrat',v:'bottom'}}}),'B','E');
   line(9,{bot:[INK]});
   gap(18);
   span(line(32,{},{B:{v:UP(tr('sumTitle')),o:{sz:20,b:1}}}),'B','F');
@@ -1649,7 +1780,6 @@ function buildXlsx(){
     return '<c r="'+id+'" s="'+cl.s+'"/>'}).join('')+'</row>'}).join('');
   const qa=s=>xesc(s).replace(/"/g,'&quot;');
   const HX='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',O='http://schemas.openxmlformats.org/officeDocument/2006/relationships',K='http://schemas.openxmlformats.org/package/2006/';
-  const png=logoPng();
   const dv=valid.map(([ref,lo,hi,lb,whole])=>'<dataValidation type="'+(whole?'whole':'decimal')+'" operator="between" allowBlank="0" showErrorMessage="1" errorTitle="'+qa(lb)+'" error="'+qa(tr('xRange').replace('{a}',lo).replace('{b}',hi>=1e10?'10.000.000.000':hi))+'" sqref="'+ref+'"><formula1>'+lo+'</formula1><formula2>'+hi+'</formula2></dataValidation>').join('');
   const cf=false?'<conditionalFormatting sqref="B'+t0+':F'+t1+'"><cfRule type="expression" dxfId="0" priority="1"><formula>$B'+t0+'='+nmCol[0]+'</formula></cfRule></conditionalFormatting>':'';
   const sheet=HX+'<worksheet xmlns="'+M+'" xmlns:r="'+O+'"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0"'+(rtl?' rightToLeft="1"':'')+' workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>'+
@@ -1661,6 +1791,10 @@ function buildXlsx(){
     '<fonts count="'+fonts.length+'">'+fonts.join('')+'</fonts><fills count="'+fills.length+'">'+fills.join('')+'</fills><borders count="'+borders.length+'">'+borders.join('')+'</borders>'+
     '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+xfs.length+'">'+xfs.join('')+'</cellXfs>'+
     '<dxfs count="1"><dxf><font><b/></font><fill><patternFill><bgColor rgb="FFE9E7E0"/></patternFill></fill></dxf></dxfs></styleSheet>';
+  // a text box beside the logo: 12 pt gap, 40 pt tall like the logo, no fill, no line, no insets; mirrored in Hebrew
+  const TBOX=(id,t,sz,col,b,face,anc,dy)=>'<xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>660400</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>'+dy+'</xdr:rowOff></xdr:from><xdr:ext cx="3600000" cy="457200"/>'+
+    '<xdr:sp macro="" textlink=""><xdr:nvSpPr><xdr:cNvPr id="'+id+'" name="'+t+'"/><xdr:cNvSpPr txBox="1"/></xdr:nvSpPr><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="3600000" cy="457200"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></xdr:spPr>'+
+    '<xdr:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="'+anc+'"><a:noAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr algn="'+(rtl?'r':'l')+'"/><a:r><a:rPr lang="en-US" sz="'+sz+'"'+(b?' b="1"':'')+(sz<1000?' spc="80"':'')+'><a:solidFill><a:srgbClr val="'+col+'"/></a:solidFill><a:latin typeface="'+face+'"/></a:rPr><a:t>'+t+'</a:t></a:r></a:p></xdr:txBody></xdr:sp><xdr:clientData/></xdr:oneCellAnchor>';
   const files=[
     {name:'[Content_Types].xml',data:HX+'<Types xmlns="'+K+'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+(png?'<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>':'')+'</Types>'},
     {name:'_rels/.rels',data:HX+'<Relationships xmlns="'+K+'relationships"><Relationship Id="rId1" Type="'+O+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
@@ -1671,7 +1805,7 @@ function buildXlsx(){
   if(png){const DR='http://schemas.openxmlformats.org/drawingml/2006/';files.push(
     {name:'xl/worksheets/_rels/sheet1.xml.rels',data:HX+'<Relationships xmlns="'+K+'relationships"><Relationship Id="rId1" Type="'+O+'/drawing" Target="../drawings/drawing1.xml"/></Relationships>'},
     {name:'xl/drawings/_rels/drawing1.xml.rels',data:HX+'<Relationships xmlns="'+K+'relationships"><Relationship Id="rId1" Type="'+O+'/image" Target="../media/image1.png"/></Relationships>'},
-    {name:'xl/drawings/drawing1.xml',data:HX+'<xdr:wsDr xmlns:xdr="'+DR+'spreadsheetDrawing" xmlns:a="'+DR+'main" xmlns:r="'+O+'"><xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="508000" cy="508000"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="BlackOak Solutions" descr="BlackOak Solutions"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="508000" cy="508000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>'},
+    {name:'xl/drawings/drawing1.xml',data:HX+'<xdr:wsDr xmlns:xdr="'+DR+'spreadsheetDrawing" xmlns:a="'+DR+'main" xmlns:r="'+O+'"><xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="508000" cy="508000"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="BlackOak Solutions" descr="BlackOak Solutions"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="508000" cy="508000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>'+TBOX(3,'COMMISSION LAB',800,GREY,0,'Century Gothic','t','0')+TBOX(4,'BlackOak Solutions',1400,INK,1,'Montserrat','b','50800')+'</xdr:wsDr>'},
     {name:'xl/media/image1.png',data:png});}
   return zipStore(files);
 }
@@ -1708,6 +1842,66 @@ addEventListener('resize',fitTitle);$('lang').addEventListener('change',()=>setT
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',refit);
 addEventListener('load',refit);[300,1200,3000].forEach(ms=>setTimeout(refit,ms));fitTitle();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitAll());
+
+/* ===== v19.2 motion: haptic tick, saved tick, swapping figures, finger-slide in the export sheet, first view ===== */
+(function(){
+  /* a short tick in the hand: vibration where the browser has it, on iPhones the tick of a system switch (Honorarnote Lab) */
+  let hLab=null,hLast=0;
+  function haptic(){const n=performance.now();if(n-hLast<60)return;hLast=n;
+    try{if(navigator.vibrate){navigator.vibrate(8);return}}catch(e){}
+    try{if(!hLab){hLab=document.createElement('label');hLab.setAttribute('aria-hidden','true');hLab.style.cssText='position:fixed;left:-200px;top:-200px;opacity:0;pointer-events:none';
+      const hi=document.createElement('input');hi.type='checkbox';hi.setAttribute('switch','');hi.tabIndex=-1;hLab.appendChild(hi);document.body.appendChild(hLab)}
+      hLab.click()}catch(e){}}
+  window.boHaptic=haptic;
+  /* iOS Safari shows :active only with a touch listener */
+  document.addEventListener('touchstart',()=>{},{passive:true});
+  /* the small − / +: pressed state that a quick tap still shows for a moment; the value it changes nudges */
+  const PM='.round-btn,.stepper button';
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest(PM);if(!b||b.disabled)return;clearTimeout(b._pr);b.classList.add('prs');b._t0=performance.now();window.__boHeld=true;
+    const off=()=>{const left=Math.max(0,140-(performance.now()-b._t0));b._pr=setTimeout(()=>b.classList.remove('prs'),left);
+      ['pointerup','pointercancel','pointerleave'].forEach(t=>b.removeEventListener(t,off));setTimeout(()=>{window.__boHeld=false},350)};
+    ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,off))},true);
+  const TAP='.chip,.seg2 button,.p-del,#addBtn,.as-item,.xbtn,.tb-btn,.bbar .cta,#equalBtn,#exCancel';
+  document.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest(TAP))haptic()},true);
+  document.addEventListener('pointerdown',e=>{if(e.target.closest('.round-btn,.stepper button'))haptic()},true);
+  document.addEventListener('change',e=>{if(e.isTrusted&&(e.target.id==='grossSw'||e.target.matches('.vat-menu select')))haptic()},true);
+  /* the button that started a save gets a tick that springs in (Honorarnote "saved") */
+  let lastBtn=null;
+  document.addEventListener('click',e=>{const b=e.target.closest('#xPdf,#xXls,#exPdf,#exXls,#exCopy,#copyTop');if(!b)return;
+    lastBtn=b.id==='exPdf'||b.id==='exXls'||b.id==='exCopy'?($('exportTop').offsetParent?$('exportTop'):$('exportBottom')):b},true);
+  function okTick(b){if(!b||!b.offsetParent)return;b.classList.remove('okd');b.querySelectorAll('.okmark').forEach(x=>x.remove());void b.offsetWidth;
+    const m=document.createElement('i');m.className='okmark';b.appendChild(m);b.classList.add('okd');haptic();
+    clearTimeout(b._ok);b._ok=setTimeout(()=>{b.classList.remove('okd');m.remove()},1500)}
+  const _toast=toast;
+  toast=function(s,action,busy){_toast(s,action,busy);if(!busy&&(s===tr('saved')||s===tr('copied'))){okTick(lastBtn||null);lastBtn=null}};
+  /* figures that change by a tap swap in; not while the slider is dragged or a number is typed */
+  let lastInput=0,booted=false;
+  document.addEventListener('input',()=>{lastInput=performance.now()},true);
+  const FIG='#hNet,#hVat,#hGross,#hEff,#bMain,#bVat,#bGross,#sNet,#sVat,#sGross,#ringPct,[id^=pnet],[id^=pvat],[id^=pgr],#splitTbl b';
+  const _render=render;
+  render=function(){
+    const live=booted&&!reduce&&!window.__boHeld&&performance.now()-lastInput>400;let before=null;
+    if(live){before=new Map();document.querySelectorAll(FIG).forEach(el=>before.set(el,el.textContent))}
+    _render.apply(this,arguments);
+    if(!live)return;const now=performance.now();
+    document.querySelectorAll(FIG).forEach(el=>{if(!el.offsetParent)return;const b=before.get(el);if(b===undefined||b===el.textContent)return;
+      if(el._sw&&now-el._sw<300)return;el._sw=now;el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')})};
+  /* export sheet on the phone: slide a finger over the choices, the one under the finger is marked, lifting chooses */
+  const box=document.querySelector('#asheet .as-box');let cur=null,moved=false,x0=0,y0=0;
+  const mark=o=>{if(o===cur)return;if(cur)cur.classList.remove('sl');cur=o;if(o){o.classList.add('sl');haptic()}};
+  if(box){
+    box.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;moved=false;x0=e.clientX;y0=e.clientY;cur=null});
+    box.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||!e.buttons&&e.pointerType!=='touch')return;
+      if(!moved&&Math.hypot(e.clientX-x0,e.clientY-y0)<8)return;moved=true;
+      const h=document.elementFromPoint(e.clientX,e.clientY);mark(h&&h.closest('.as-item:not([hidden])'))});
+    let supp=0;box.addEventListener('click',e=>{if(e.isTrusted&&performance.now()-supp<400){e.stopPropagation();e.preventDefault()}},true);
+    box.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const o=cur;mark(null);if(moved&&o){e.preventDefault();supp=performance.now();o.click()}moved=false});
+    box.addEventListener('pointercancel',()=>{mark(null);moved=false});
+  }
+  /* the first view comes in once */
+  if(!reduce){document.documentElement.classList.add('boot');setTimeout(()=>document.documentElement.classList.remove('boot'),900)}
+  setTimeout(()=>{booted=true},700);
+})();
 </script>
 </body>
 </html>
